@@ -72,6 +72,19 @@ public class PlayerMovement : MonoBehaviour
                 movement.y += 1f;
         }
 
+        Vector2 input = movement;
+
+        if (TryGetBounds(out Vector2 minBounds, out Vector2 maxBounds))
+        {
+            const float edgeTolerance = 0.02f;
+            if ((movement.x < 0f && rb.position.x <= minBounds.x + edgeTolerance) ||
+                (movement.x > 0f && rb.position.x >= maxBounds.x - edgeTolerance))
+                movement.x = 0f;
+            if ((movement.y < 0f && rb.position.y <= minBounds.y + edgeTolerance) ||
+                (movement.y > 0f && rb.position.y >= maxBounds.y - edgeTolerance))
+                movement.y = 0f;
+        }
+
         if (movement.x != 0)
         {
             lastHorizontalDirection = movement.x;
@@ -89,6 +102,11 @@ public class PlayerMovement : MonoBehaviour
             if (previousMovement == Vector2.zero || heldTime >= facingHoldTime)
                 lastDirection = movement;
         }
+        else if (input != Vector2.zero)
+        {
+            lastDirection = input;
+            heldTime = 0f;
+        }
 
         previousMovement = movement;
         animator.speed = 1f;
@@ -99,14 +117,8 @@ public class PlayerMovement : MonoBehaviour
     {
         Vector2 velocity = movement * moveSpeed;
 
-        if (clampToCamera && cam != null)
+        if (TryGetBounds(out Vector2 min, out Vector2 max))
         {
-            float halfHeight = cam.orthographicSize;
-            float halfWidth = halfHeight * cam.aspect;
-            Vector2 center = cam.transform.position;
-            Vector2 min = center - new Vector2(halfWidth, halfHeight) + cameraPadding;
-            Vector2 max = center + new Vector2(halfWidth, halfHeight) - cameraPadding;
-
             Vector2 next = rb.position + velocity * Time.fixedDeltaTime;
             next.x = Mathf.Clamp(next.x, min.x, max.x);
             next.y = Mathf.Clamp(next.y, min.y, max.y);
@@ -114,6 +126,20 @@ public class PlayerMovement : MonoBehaviour
         }
 
         rb.linearVelocity = velocity;
+    }
+
+    private bool TryGetBounds(out Vector2 min, out Vector2 max)
+    {
+        min = max = Vector2.zero;
+        if (!clampToCamera || cam == null)
+            return false;
+
+        float halfHeight = cam.orthographicSize;
+        float halfWidth = halfHeight * cam.aspect;
+        Vector2 center = cam.transform.position;
+        min = center - new Vector2(halfWidth, halfHeight) + cameraPadding;
+        max = center + new Vector2(halfWidth, halfHeight) - cameraPadding;
+        return true;
     }
 
     private void UpdateAnimation(Vector2 direction, bool moving)
