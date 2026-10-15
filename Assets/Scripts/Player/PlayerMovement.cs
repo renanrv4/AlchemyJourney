@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField] private float moveSpeed = 5f; // deixar estático por enquanto
+    [SerializeField] private float moveSpeed = 5f; // deixar estï¿½tico por enquanto
 
     [Header("AnimationState")]
     [SerializeField] private string sideState = "Player_Walk_Side";
@@ -20,11 +20,16 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private string idleDiagonalBackState = "Player_Idle_Diagonal_Back";
 
     [Header("Idle")]
-    [SerializeField] private float facingHoldTime = 0.08f; // tempo segurando a direção p/ virar a direção do idle
+    [SerializeField] private float facingHoldTime = 0.08f; // tempo segurando a direï¿½ï¿½o p/ virar a direï¿½ï¿½o do idle
+
+    [Header("Bounds")]
+    [SerializeField] private bool clampToCamera = true;
+    [SerializeField] private Vector2 cameraPadding = new Vector2(0.9f, 1.65f); // meio tamanho do sprite, p/ ele nao sair da tela
 
     private Rigidbody2D rb;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+    private Camera cam;
 
     private Vector2 movement;
     private Vector2 lastDirection = Vector2.down;
@@ -39,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        cam = Camera.main;
     }
 
     // Update is called once per frame
@@ -79,7 +85,7 @@ public class PlayerMovement : MonoBehaviour
         {
             heldTime = movement == previousMovement ? heldTime + Time.deltaTime : 0f;
 
-            // soltar W+D com alguns frames de diferença não pode virar o idle para lado/costas
+            // soltar W+D com alguns frames de diferenï¿½a nï¿½o pode virar o idle para lado/costas
             if (previousMovement == Vector2.zero || heldTime >= facingHoldTime)
                 lastDirection = movement;
         }
@@ -91,7 +97,23 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = movement * moveSpeed;
+        Vector2 velocity = movement * moveSpeed;
+
+        if (clampToCamera && cam != null)
+        {
+            float halfHeight = cam.orthographicSize;
+            float halfWidth = halfHeight * cam.aspect;
+            Vector2 center = cam.transform.position;
+            Vector2 min = center - new Vector2(halfWidth, halfHeight) + cameraPadding;
+            Vector2 max = center + new Vector2(halfWidth, halfHeight) - cameraPadding;
+
+            Vector2 next = rb.position + velocity * Time.fixedDeltaTime;
+            next.x = Mathf.Clamp(next.x, min.x, max.x);
+            next.y = Mathf.Clamp(next.y, min.y, max.y);
+            velocity = (next - rb.position) / Time.fixedDeltaTime;
+        }
+
+        rb.linearVelocity = velocity;
     }
 
     private void UpdateAnimation(Vector2 direction, bool moving)
