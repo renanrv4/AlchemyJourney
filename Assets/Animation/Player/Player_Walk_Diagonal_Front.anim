@@ -22,14 +22,18 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -527640438432114431, guid: 2c0f3dc8c05069d44adb48ba9292c996, type: 3}
+    - time: 0.16666667
+      value: {fileID: 385998281983976, guid: 35dbe9d72e7b4ab1b5a90456ea04256e, type: 3}
     - time: 0.33333334
       value: {fileID: -6572797155060930399, guid: 7d7c9a8dca6eaf44fb36117c708c8368, type: 3}
+    - time: 0.5
+      value: {fileID: 385998281983976, guid: 35dbe9d72e7b4ab1b5a90456ea04256e, type: 3}
     attribute: m_Sprite
-    path: 
+    path:
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 3
+  m_SampleRate: 6
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -48,6 +52,7 @@ AnimationClip:
       metaData: 0
     pptrCurveMapping:
     - {fileID: -527640438432114431, guid: 2c0f3dc8c05069d44adb48ba9292c996, type: 3}
+    - {fileID: 385998281983976, guid: 35dbe9d72e7b4ab1b5a90456ea04256e, type: 3}
     - {fileID: -6572797155060930399, guid: 7d7c9a8dca6eaf44fb36117c708c8368, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2

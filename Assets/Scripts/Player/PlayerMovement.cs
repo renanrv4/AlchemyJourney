@@ -13,6 +13,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private string backState = "Player_Walk_Back";
     [SerializeField] private string diagonalFrontState = "Player_Walk_Diagonal_Front";
     [SerializeField] private string diagonalBackState = "Player_Walk_Diagonal_Back";
+    [SerializeField] private string idleSideState = "Player_Idle_Side";
+    [SerializeField] private string idleFrontState = "Player_Idle_Front";
+    [SerializeField] private string idleBackState = "Player_Idle_Back";
+    [SerializeField] private string idleDiagonalFrontState = "Player_Idle_Diagonal_Front";
+    [SerializeField] private string idleDiagonalBackState = "Player_Idle_Diagonal_Back";
+
+    [Header("Idle")]
+    [SerializeField] private float facingHoldTime = 0.08f; // tempo segurando a direção p/ virar a direção do idle
 
     private Rigidbody2D rb;
     private Animator animator;
@@ -20,6 +28,8 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector2 movement;
     private Vector2 lastDirection = Vector2.down;
+    private Vector2 previousMovement;
+    private float heldTime;
     private string currentState = "";
     private float lastHorizontalDirection = 1f;
 
@@ -63,16 +73,20 @@ public class PlayerMovement : MonoBehaviour
 
         movement = Vector2.ClampMagnitude(movement, 1f);
 
-        if (movement != Vector2.zero)
+        bool isMoving = movement != Vector2.zero;
+
+        if (isMoving)
         {
-            lastDirection = movement;
-            animator.speed = 1f;
-            UpdateAnimation();
+            heldTime = movement == previousMovement ? heldTime + Time.deltaTime : 0f;
+
+            // soltar W+D com alguns frames de diferença não pode virar o idle para lado/costas
+            if (previousMovement == Vector2.zero || heldTime >= facingHoldTime)
+                lastDirection = movement;
         }
-        else
-        {
-            animator.speed = 0f;
-        }
+
+        previousMovement = movement;
+        animator.speed = 1f;
+        UpdateAnimation(isMoving ? movement : lastDirection, isMoving);
     }
 
     private void FixedUpdate()
@@ -80,38 +94,32 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = movement * moveSpeed;
     }
 
-    private void UpdateAnimation()
+    private void UpdateAnimation(Vector2 direction, bool moving)
     {
         string state;
+        bool horizontal = Mathf.Abs(direction.x) > 0.1f;
 
-        if (Mathf.Abs(movement.x) > 0.1f &&
-            Mathf.Abs(movement.y) > 0.1f)
+        if (horizontal && Mathf.Abs(direction.y) > 0.1f)
         {
-            state = movement.y > 0
-                ? diagonalBackState
-                : diagonalFrontState;
+            if (direction.y > 0)
+                state = moving ? diagonalBackState : idleDiagonalBackState;
+            else
+                state = moving ? diagonalFrontState : idleDiagonalFrontState;
         }
-        else if (Mathf.Abs(movement.x) > 0.1f)
+        else if (horizontal)
         {
-            state = sideState;
+            state = moving ? sideState : idleSideState;
         }
-        else if (movement.y > 0)
+        else if (direction.y > 0)
         {
-            state = backState;
+            state = moving ? backState : idleBackState;
         }
         else
         {
-            state = frontState;
+            state = moving ? frontState : idleFrontState;
         }
 
-        if (Mathf.Abs(movement.x) > 0.1f)
-        {
-            spriteRenderer.flipX = movement.x < 0;
-        }
-        else if (state == frontState || state == backState)
-        {
-                spriteRenderer.flipX = movement.y != 0;
-        }
+        spriteRenderer.flipX = horizontal && direction.x < 0;
 
         if (state != currentState)
         {

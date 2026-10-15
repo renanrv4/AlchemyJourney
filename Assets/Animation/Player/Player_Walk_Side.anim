@@ -22,16 +22,20 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -2253906973018187753, guid: a0c026e8fb9272e4fa5711800f7f8fbd, type: 3}
-    - time: 0.33333334
+    - time: 0.16666667
       value: {fileID: 9024690506659833484, guid: a04252c8b233822449229c40beb07287, type: 3}
-    - time: 0.6666667
+    - time: 0.33333334
       value: {fileID: -6063533038088604812, guid: 9495d60fb5f010145860e45d584fb45b, type: 3}
+    - time: 0.5
+      value: {fileID: -347532129138368255, guid: 7abd68bd2f7e93645bba337b67eedd36, type: 3}
+    - time: 0.6666667
+      value: {fileID: 9221047361323978841, guid: cc464ffe685366d459352b68f88d7322, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 3
+  m_SampleRate: 6
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -52,12 +56,14 @@ AnimationClip:
     - {fileID: -2253906973018187753, guid: a0c026e8fb9272e4fa5711800f7f8fbd, type: 3}
     - {fileID: 9024690506659833484, guid: a04252c8b233822449229c40beb07287, type: 3}
     - {fileID: -6063533038088604812, guid: 9495d60fb5f010145860e45d584fb45b, type: 3}
+    - {fileID: -347532129138368255, guid: 7abd68bd2f7e93645bba337b67eedd36, type: 3}
+    - {fileID: 9221047361323978841, guid: cc464ffe685366d459352b68f88d7322, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1
+    m_StopTime: 0.8333333
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -76,18 +82,4 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events:
-  - time: 0
-    functionName: 
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
-  - time: 0.33333334
-    functionName: 
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
+  m_Events: []
