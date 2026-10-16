@@ -30,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
     private Animator animator;
     private SpriteRenderer spriteRenderer;
     private Camera cam;
+    private PlayerAttack playerAttack;
 
     private Vector2 movement;
     private Vector2 lastDirection = Vector2.down;
@@ -45,6 +46,8 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         cam = Camera.main;
+
+        playerAttack = GetComponent<PlayerAttack>();
     }
 
     // Update is called once per frame
@@ -89,6 +92,11 @@ public class PlayerMovement : MonoBehaviour
         {
             lastHorizontalDirection = movement.x;
         }
+
+        if (playerAttack != null)
+            playerAttack.SetFacingDirection(lastHorizontalDirection);
+        else
+            Debug.LogWarning("PlayerAttack not found on " + gameObject.name);
 
         movement = Vector2.ClampMagnitude(movement, 1f);
 
