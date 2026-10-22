@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -26,11 +25,10 @@ public class Enemy : MonoBehaviour
             player = playerObject.transform;
         
         float healthMultiplier = 1f;
-        /*
-            GameManager.Instance != null
-            ? GameManager.Instance.GetHealthMultiplier()
-            : 1f;
-        */
+        
+        GameManager.Instance != null
+        ? GameManager.Instance.GetHealthMultiplier()
+        : 1f;
 
         currentHealth = baseHealth * healthMultiplier;
     }

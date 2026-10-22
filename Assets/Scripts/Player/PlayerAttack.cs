@@ -13,6 +13,14 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Animator attackAnimator;
     [SerializeField] private SpriteRenderer attackRenderer;
 
+    [Header("Damage Settings")]
+    [SerializeField] private float damage = 25f;
+    [SerializeField] private LayerMask enemyLayers;
+
+    private Collider2D attackCollider;
+    private readonly System.Collections.Generic.List<Collider2D>
+    hitTargets = new System.Collections.Generic.List<Collider2D>();
+
     private float attackTimer;
     private bool isAttacking;
     private int facingDirection = 1;
@@ -20,13 +28,19 @@ public class PlayerAttack : MonoBehaviour
     private Vector3 originalPivotScale;
 
     private void Start()
-    {
-        rightPosition = attackPivot.transform.localPosition;
-        attackObject.SetActive(false);
-        attackTimer = attackInterval;
-        originalPivotScale = attackPivot.transform.localScale;
-        UpdateAttackDirection();
-    }
+{
+    rightPosition = attackPivot.transform.localPosition;
+    attackObject.SetActive(false);
+    attackTimer = attackInterval;
+    originalPivotScale = attackPivot.transform.localScale;
+
+    attackCollider = attackObject.GetComponent<Collider2D>();
+
+    if (attackCollider == null)
+        Debug.LogError("AttackObject needs a Collider2D component.");
+
+    UpdateAttackDirection();
+}
 
     public void SetFacingDirection(float direction)
     {
@@ -69,6 +83,28 @@ public class PlayerAttack : MonoBehaviour
 
         attackObject.SetActive(true);
         attackAnimator.Play(attackState, 0, 0f);
+    }
+    
+    public void DealDamage()
+    {
+        if (attackCollider == null)
+            return;
+
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(enemyLayers);
+        filter.useTriggers = true;
+
+        hitTargets.Clear();
+
+        attackCollider.OverlapCollider(filter, hitTargets);
+
+        foreach (Collider2D target in hitTargets)
+        {
+            Enemy enemy = target.GetComponentInParent<Enemy>();
+
+            if (enemy != null)
+                enemy.TakeDamage(damage);
+        }
     }
 
     public void FinishAttack()
