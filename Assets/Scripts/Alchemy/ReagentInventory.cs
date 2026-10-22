@@ -1,5 +1,5 @@
 using System; 
-using System.collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 // precisa adicionar reagentInventory ao gameobject do jogador

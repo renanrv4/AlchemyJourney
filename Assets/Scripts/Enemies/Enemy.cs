@@ -24,11 +24,13 @@ public class Enemy : MonoBehaviour
 
         if (playerObject != null)
             player = playerObject.transform;
-
-        float healthMultiplier =
+        
+        float healthMultiplier = 1f;
+        /*
             GameManager.Instance != null
             ? GameManager.Instance.GetHealthMultiplier()
             : 1f;
+        */
 
         currentHealth = baseHealth * healthMultiplier;
     }
