@@ -37,12 +37,12 @@ public class AlchemySystem : MonoBehaviour
             if (recipe == null || unlockedRecipes.Contains(recipe))
                 continue;
 
-            bool hasFirst = inventory.HasReagents(
+            bool hasFirst = inventory.HasReagent(
                 recipe.firstReagent,
                 recipe.firstAmount
             );
 
-            bool hasSecond = inventory.HasReagents(
+            bool hasSecond = inventory.HasReagent(
                 recipe.secondReagent,
                 recipe.secondAmount
             );
@@ -58,7 +58,7 @@ public class AlchemySystem : MonoBehaviour
                 if (recipe.firstAmount + recipe.secondAmount <= 0)
                     continue;
 
-                if (!inventory.HasReagents(
+                if (!inventory.HasReagent(
                     recipe.firstReagent,
                     recipe.firstAmount + recipe.secondAmount))
                     continue;
@@ -66,24 +66,24 @@ public class AlchemySystem : MonoBehaviour
 
             if (recipe.firstReagent == recipe.secondReagent)
             {
-                if (!inventory.ConsumeReagents(
+                if (!inventory.ConsumeReagent(
                     recipe.firstReagent,
                     recipe.firstAmount + recipe.secondAmount))
                     continue;
             }
             else
             {
-                if (!inventory.HasReagents(
+                if (!inventory.HasReagent(
                     recipe.firstReagent, recipe.firstAmount) ||
-                    !inventory.HasReagents(
+                    !inventory.HasReagent(
                     recipe.secondReagent, recipe.secondAmount))
                     continue;
 
-                if (!inventory.ConsumeReagents(
+                if (!inventory.ConsumeReagent(
                     recipe.firstReagent, recipe.firstAmount))
                     continue;
 
-                if (!inventory.ConsumeReagents(
+                if (!inventory.ConsumeReagent(
                     recipe.secondReagent, recipe.secondAmount))
                 {
                     inventory.AddReagent(

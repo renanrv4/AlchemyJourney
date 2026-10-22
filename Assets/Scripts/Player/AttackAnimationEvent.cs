@@ -9,6 +9,13 @@ public class AttackAnimationEvents : MonoBehaviour
         playerAttack = GetComponentInParent<PlayerAttack>();
     }
 
+    public void DealDamage() {
+        if (playerAttack != null)
+        {
+            playerAttack.DealDamage();
+        }
+    }
+
     public void FinishAttack()
     {
         if (playerAttack != null)

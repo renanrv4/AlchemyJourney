@@ -14,7 +14,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private SpriteRenderer attackRenderer;
 
     [Header("Damage Settings")]
-    [SerializeField] private float damage = 25f;
+    [SerializeField] private float damage = 200f;
     [SerializeField] private LayerMask enemyLayers;
 
     private Collider2D attackCollider;
@@ -87,8 +87,9 @@ public class PlayerAttack : MonoBehaviour
     
     public void DealDamage()
     {
-        if (attackCollider == null)
+        if (attackCollider == null) {
             return;
+        }
 
         ContactFilter2D filter = new ContactFilter2D();
         filter.SetLayerMask(enemyLayers);
@@ -97,7 +98,7 @@ public class PlayerAttack : MonoBehaviour
         hitTargets.Clear();
 
         attackCollider.OverlapCollider(filter, hitTargets);
-
+        Debug.Log($"Colliders encontrados: {hitTargets.Count}");
         foreach (Collider2D target in hitTargets)
         {
             Enemy enemy = target.GetComponentInParent<Enemy>();

@@ -24,9 +24,7 @@ public class Enemy : MonoBehaviour
         if (playerObject != null)
             player = playerObject.transform;
         
-        float healthMultiplier = 1f;
-        
-        GameManager.Instance != null
+        float healthMultiplier = GameManager.Instance != null
         ? GameManager.Instance.GetHealthMultiplier()
         : 1f;
 
@@ -55,6 +53,7 @@ public class Enemy : MonoBehaviour
         if (isDead || amount <= 0f)
             return;
 
+        Debug.Log($"{gameObject.name} took {amount} damage.");
         currentHealth -= amount;
 
         if (currentHealth <= 0f)
