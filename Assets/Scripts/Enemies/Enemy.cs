@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class Enemy : MonoBehaviour
 {
     [Header("Base Stats")]
@@ -15,11 +16,13 @@ public class Enemy : MonoBehaviour
     protected Transform player;
 
     private bool isDead;
+    private Rigidbody2D rb;
 
     protected virtual void Start()
     {
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
+        rb = GetComponent<Rigidbody2D>();
 
         if (playerObject != null)
             player = playerObject.transform;
@@ -32,7 +35,7 @@ public class Enemy : MonoBehaviour
         Debug.Log($"{gameObject.name} initialized with {currentHealth} health.");
     }
 
-    protected virtual void Update()
+    protected virtual void FixedUpdate()
     {
         if (player == null || isDead)
             return;
@@ -43,10 +46,11 @@ public class Enemy : MonoBehaviour
     protected virtual void MoveTowardsPlayer()
     {
         Vector2 direction =
-            (player.position - transform.position).normalized;
+            ((Vector2)player.position - rb.position).normalized;
 
-        transform.position +=
-            (Vector3)(direction * moveSpeed * Time.deltaTime);
+        rb.MovePosition(
+            rb.position + direction * moveSpeed * Time.fixedDeltaTime
+        );
     }
 
     public virtual void TakeDamage(float amount)
