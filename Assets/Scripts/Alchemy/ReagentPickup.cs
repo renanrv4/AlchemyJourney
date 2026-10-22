@@ -12,11 +12,16 @@ public class ReagentPickup : MonoBehaviour {
 
     // precisa configurar prefab com collider 2D e isTrigger = true e adicionar o script ReagentPickup
     private void OnTriggerEnter2D(Collider2D other) {
-        ReagentInventory inventory = other.GetComponent<ReagentInventory>();
+        Debug.Log($"Trigger detectado com: {other.name}");
 
-        if (inventory != null) {
-           return; 
+        ReagentInventory inventory =
+            other.GetComponentInParent<ReagentInventory>();
+        if (inventory == null) {
+            Debug.LogWarning("Não encontrou ReagentInventory!");
+            return; 
         }
+
+        Debug.Log($"Collected {quantity} of {reagentType}.");
 
         inventory.AddReagent(reagentType, quantity);
         Destroy(gameObject);

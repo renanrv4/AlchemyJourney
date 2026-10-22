@@ -10,15 +10,32 @@ public class ReagentInventory : MonoBehaviour {
 
     public event Action OnInventoryChanged;
 
+    [ContextMenu("Debug Inventory")]
+    public void DebugInventory()
+    {
+        Debug.Log("=== Inventário do Player ===");
+
+        if (reagents.Count == 0)
+        {
+            Debug.Log("Inventário vazio.");
+            return;
+        }
+
+        foreach (var reagent in reagents)
+        {
+            Debug.Log($"{reagent.Key}: {reagent.Value}");
+        }
+    }
+
     public int GetQuantity(ReagentType type) {
         return reagents.TryGetValue(type, out int quantity) ? quantity : 0; 
     }
 
     public void AddReagent(ReagentType type, int quantity) {
-        if (quantity <= 0) return; 
+        if (quantity <= 0) return;
 
         if (!reagents.ContainsKey(type)) {
-            reagents[type] = 0; 
+            reagents[type] = 0;
         }
         reagents[type] += quantity;
         OnInventoryChanged?.Invoke();

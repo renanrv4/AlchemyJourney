@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6689446621774892783}
   - component: {fileID: -8122451850637448268}
   - component: {fileID: 8211695474920737464}
+  - component: {fileID: -1499859179783655641}
   m_Layer: 6
   m_Name: FastEnemy
   m_TagString: Untagged
@@ -109,8 +110,16 @@ MonoBehaviour:
   baseHealth: 100
   moveSpeed: 2
   contactDamage: 10
-  reagentDrops: []
-  reagentPickupPrefab: {fileID: 0}
+  reagentDrops:
+  - reagentType: 2
+    minQuantity: 2
+    maxQuantity: 4
+    dropChance: 0.6
+  - reagentType: 3
+    minQuantity: 3
+    maxQuantity: 5
+    dropChance: 0.7
+  reagentPickupPrefab: {fileID: 3200143096070049254, guid: b3274097eb395ea4badc8309bb390b18, type: 3}
 --- !u!60 &8211695474920737464
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -161,3 +170,30 @@ PolygonCollider2D:
       - {x: -0.5, y: -0.28866667}
       - {x: 0.5, y: -0.28866667}
   m_UseDelaunayMesh: 1
+--- !u!50 &-1499859179783655641
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129895935330673213}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0

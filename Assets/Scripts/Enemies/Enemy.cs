@@ -29,6 +29,7 @@ public class Enemy : MonoBehaviour
         : 1f;
 
         currentHealth = baseHealth * healthMultiplier;
+        Debug.Log($"{gameObject.name} initialized with {currentHealth} health.");
     }
 
     protected virtual void Update()
@@ -53,7 +54,6 @@ public class Enemy : MonoBehaviour
         if (isDead || amount <= 0f)
             return;
 
-        Debug.Log($"{gameObject.name} took {amount} damage.");
         currentHealth -= amount;
 
         if (currentHealth <= 0f)
