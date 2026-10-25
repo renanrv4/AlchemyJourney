@@ -5,23 +5,45 @@ public class ReagentPickup : MonoBehaviour {
     [SerializeField] private ReagentType reagentType;
     [SerializeField] private int quantity = 1;
 
+    [Header("Pickup Settings")]
+    [SerializeField] private float pickupRadius = 1f;
+
+    private Transform playerTransform;
+
+    private void Start() {
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        if (playerObject != null) {
+            playerTransform = playerObject.transform;
+        } else {
+            Debug.LogWarning("Player object not found in the scene.");
+        }
+        playerTransform = playerObject.transform;
+    }
+
     public void Initialize(ReagentType type, int amount) {
         reagentType = type;
         quantity = amount;
     }
 
-    // precisa configurar prefab com collider 2D e isTrigger = true e adicionar o script ReagentPickup
-    private void OnTriggerEnter2D(Collider2D other) {
-        Debug.Log($"Trigger detectado com: {other.name}");
+    private void Update() {
+        if (playerTransform == null)
+            return;
 
-        ReagentInventory inventory =
-            other.GetComponentInParent<ReagentInventory>();
-        if (inventory == null) {
-            Debug.LogWarning("Não encontrou ReagentInventory!");
-            return; 
-        }
+        float distance = Vector2.Distance(
+            transform.position,
+            playerTransform.position
+        );
 
-        Debug.Log($"Collected {quantity} of {reagentType}.");
+        if (distance > pickupRadius)
+            return;
+
+        ReagentInventory inventory = playerTransform.GetComponentInChildren<ReagentInventory>();
+
+        if (inventory == null)
+            inventory = playerTransform.GetComponentInParent<ReagentInventory>();
+
+        if (inventory == null)
+            return;
 
         inventory.AddReagent(reagentType, quantity);
         Destroy(gameObject);
