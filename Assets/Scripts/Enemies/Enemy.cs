@@ -8,6 +8,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] protected float moveSpeed = 2f;
     [SerializeField] protected int contactDamage = 10;
 
+    [SerializeField] protected float contactDamageInterval = 1f;
+
     [Header("Reagent Drops")]
     [SerializeField] private ReagentDrop[] reagentDrops;
     [SerializeField] private GameObject reagentPickupPrefab;
@@ -17,6 +19,7 @@ public class Enemy : MonoBehaviour
 
     private bool isDead;
     private Rigidbody2D rb;
+    private float nextContactDamageTime; 
 
     protected virtual void Start()
     {
@@ -51,6 +54,29 @@ public class Enemy : MonoBehaviour
         rb.MovePosition(
             rb.position + direction * moveSpeed * Time.fixedDeltaTime
         );
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        TryDamagePlayer(collision.collider);
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        TryDamagePlayer(other);
+    }
+
+    protected virtual void TryDamagePlayer(Collider2D other)
+    {
+        if (isDead || Time.time < nextContactDamageTime)
+            return;
+
+        PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
+        if (playerHealth == null)
+            return;
+
+        playerHealth.TakeDamage(contactDamage);
+        nextContactDamageTime = Time.time + contactDamageInterval;
     }
 
     public virtual void TakeDamage(float amount)

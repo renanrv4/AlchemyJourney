@@ -97,7 +97,7 @@ public class PlayerAttack : MonoBehaviour
 
         hitTargets.Clear();
 
-        attackCollider.OverlapCollider(filter, hitTargets);
+        attackCollider.Overlap(filter, hitTargets);
         foreach (Collider2D target in hitTargets)
         {
             Enemy enemy = target.GetComponentInParent<Enemy>();
