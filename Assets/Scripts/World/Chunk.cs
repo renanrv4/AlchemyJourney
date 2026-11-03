@@ -13,12 +13,14 @@ public class Chunk : MonoBehaviour
     private bool isGenerated;
 
     private TerrainGenerator terrainGenerator;
+    private ChunkData chunkData;
 
     public Vector2Int ChunkPosition => chunkPosition;
     public int ChunkSize => chunkSize;
     public Tilemap GroundTilemap => groundTilemap;
     public bool IsGenerated => isGenerated;
     public TerrainGenerator TerrainGenerator => terrainGenerator;
+    public ChunkData ChunkData => chunkData;
 
     private void Awake()
     {
@@ -29,11 +31,12 @@ public class Chunk : MonoBehaviour
         }
     }
 
-    public void Initialize(Vector2Int position, int size)
+    public void Initialize(Vector2Int position, int size, ChunkData data)
     {
         chunkPosition = position;
         chunkSize = size;
         isGenerated = false;
+        chunkData = data;
 
         transform.position = new Vector3(chunkPosition.x * chunkSize, chunkPosition.y * chunkSize, 0);
     }

@@ -62,7 +62,12 @@ public class TerrainGenerator : MonoBehaviour
         occupiedPositions = new bool[chunk.ChunkSize, chunk.ChunkSize];
         
         GenerateGround();
-        GenerateObstacles();   
+        if(chunk.ChunkData.obstaclesGenerated) {
+            RegenerateObstaclesFromData();
+        } else {
+            GenerateObstacles();
+            chunk.ChunkData.obstaclesGenerated = true;
+        }
         chunk.SetGenerated(true);
     }
 
@@ -148,6 +153,7 @@ public class TerrainGenerator : MonoBehaviour
 
     private void GenerateObstacles()
     {
+        chunk.ChunkData.obstacles.Clear();
         for(int x = 0; x < chunk.ChunkSize; x++) {
             for(int y = 0; y < chunk.ChunkSize; y++) {
                 if(Random.value > obstacleProbability) {
@@ -157,7 +163,11 @@ public class TerrainGenerator : MonoBehaviour
                 if(IsInsideSafeZone(position)) {
                     continue;
                 }
-                WeightedObstaclePattern selectedPattern = GetRandomObstaclePattern();
+                int patternIndex = GetRandomObstaclePatternIndex();
+                if(patternIndex < 0) {
+                    continue;
+                }
+                WeightedObstaclePattern selectedPattern = obstaclePatterns[patternIndex];
                 if(selectedPattern == null || selectedPattern.prefab == null) {
                     continue;
                 }
@@ -165,7 +175,27 @@ public class TerrainGenerator : MonoBehaviour
                     continue;
                 }
                 PlacePattern(position, selectedPattern);
+                chunk.ChunkData.obstacles.Add(
+                    new ObstacleData(position, patternIndex)
+                );
             }
+        }
+    }
+
+    private void RegenerateObstaclesFromData()
+    {
+        foreach(ObstacleData obstacleData in chunk.ChunkData.obstacles) {
+            int index = obstacleData.patternIndex;
+            if(index < 0 || index >= obstaclePatterns.Length) {
+                Debug.LogWarning($"Invalid obstacle pattern index: {index}");
+                continue;
+            }
+            WeightedObstaclePattern pattern = obstaclePatterns[index];
+            if(pattern.prefab == null) {
+                Debug.LogWarning($"Obstacle prefab at index {index} is missing.");
+                continue;
+            }
+            PlacePattern(obstacleData.position, pattern);
         }
     }
 
@@ -176,7 +206,7 @@ public class TerrainGenerator : MonoBehaviour
         return difference.sqrMagnitude <= safeZoneRadius * safeZoneRadius;
     }
 
-    private WeightedObstaclePattern GetRandomObstaclePattern()
+    private int GetRandomObstaclePatternIndex()
     {
         float totalWeight = 0f;
         foreach(WeightedObstaclePattern pattern in obstaclePatterns) {
@@ -184,18 +214,18 @@ public class TerrainGenerator : MonoBehaviour
         }
 
         if(totalWeight <= 0f) {
-            return null;
+            return -1;
         }
 
         float randomValue = Random.Range(0f, totalWeight);
 
-        foreach(WeightedObstaclePattern pattern in obstaclePatterns) {
-            randomValue -= pattern.weight;
+        for(int i = 0; i < obstaclePatterns.Length; i++) {
+            randomValue -= obstaclePatterns[i].weight;
             if(randomValue <= 0f) {
-                return pattern;
+                return i;
             }
         }
-        return obstaclePatterns[obstaclePatterns.Length - 1];
+        return obstaclePatterns.Length - 1;
     }
 
     private bool CanPlaceObstacle(Vector2Int position, Vector2Int size)

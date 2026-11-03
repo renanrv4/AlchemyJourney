@@ -6,6 +6,7 @@ public class ChunkManager : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform playerTransform;
     [SerializeField] private GameObject chunkPrefab;
+    [SerializeField] private WorldManager worldManager;
 
     [Header("Settings")]
     [SerializeField] private int chunkSize = 32;
@@ -45,8 +46,6 @@ public class ChunkManager : MonoBehaviour
 
     private void GenerateChunksAroundPlayer()
     {
-        GetPlayerChunkCoord();
-
         for(int x = -viewDistance; x <= viewDistance; x++) {
             for(int y = -viewDistance; y <= viewDistance; y++) {
                 Vector2Int chunkCoord = new Vector2Int(currentChunkCoord.x + x, currentChunkCoord.y + y);
@@ -55,7 +54,10 @@ public class ChunkManager : MonoBehaviour
                 }
                 GameObject chunkObject = Instantiate(chunkPrefab, transform);
                 Chunk chunk = chunkObject.GetComponent<Chunk>();
-                chunk.Initialize(chunkCoord, chunkSize);
+                
+                ChunkData chunkData = worldManager.GetChunkData(chunkCoord);
+
+                chunk.Initialize(chunkCoord, chunkSize, chunkData);
                 chunks.Add(chunkCoord, chunk);
                 chunk.TerrainGenerator.Generate();
             }
@@ -66,18 +68,19 @@ public class ChunkManager : MonoBehaviour
     {
         List<Vector2Int> chunksToRemove = new List<Vector2Int>();
 
-        foreach (var entry in chunks) {
+        foreach(var entry in chunks) {
             Vector2Int coord = entry.Key;
 
             int distanceX = Mathf.Abs(coord.x - currentChunkCoord.x);
             int distanceY = Mathf.Abs(coord.y - currentChunkCoord.y);
 
-            if (distanceX > viewDistance || distanceY > viewDistance) {
+            if(distanceX > viewDistance || distanceY > viewDistance) {
                 chunksToRemove.Add(coord);
             }
         }
 
-        foreach (Vector2Int coord in chunksToRemove) {
+        foreach(Vector2Int coord in chunksToRemove) {
+            worldManager.SaveChunkData(chunks[coord].ChunkData);
             Destroy(chunks[coord].gameObject);
             chunks.Remove(coord);
         }
