@@ -462,6 +462,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a0dc2d4cc3aca849aceb8204e4dd776, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerrainGenerator
+  grid: {fileID: 1603545577}
   groundTilemap: {fileID: 345623058}
   groundTiles:
   - tile: {fileID: 11400000, guid: 3004fb14468de89488560476c1d4b238, type: 2}
@@ -483,6 +484,26 @@ MonoBehaviour:
   - tile: {fileID: 11400000, guid: 6991d33618e6472469320f4455f83db7, type: 2}
     weight: 2
   chunkSize: 32
+  obstaclePatterns:
+  - prefab: {fileID: 3883720009752186334, guid: 84539b1e766d0c949ab0cadad424ad84, type: 3}
+    size: {x: 5, y: 5}
+    weight: 7
+  - prefab: {fileID: 6432403690645912670, guid: 10effb092fcba004cbcf25af33262db3, type: 3}
+    size: {x: 5, y: 5}
+    weight: 5
+  - prefab: {fileID: 4051070985344310382, guid: 5b1a19e8c0ec9db4d867027eaa58754e, type: 3}
+    size: {x: 5, y: 5}
+    weight: 5
+  - prefab: {fileID: 110195541828531037, guid: 89c7845eea7898942bf27a449f903484, type: 3}
+    size: {x: 8, y: 8}
+    weight: 2
+  - prefab: {fileID: 8774129388790514430, guid: 6762a4256bb7d74499752c41bfc2600b, type: 3}
+    size: {x: 8, y: 8}
+    weight: 1
+  obstacleProbability: 0.2
+  safeZoneRadius: 5
+  playerStartPosition: {x: 0, y: 0}
+  obstacleSpacing: 12
 --- !u!4 &251535844
 Transform:
   m_ObjectHideFlags: 0
@@ -853,7 +874,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519420028}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b11f53c1da12fe469abbad8ef6da34f, type: 3}
   m_Name: 
@@ -1318,13 +1339,13 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 3bf9ed583766ba641839400e3ae6e931, type: 2}
   - serializedVersion: 2
     m_RefCount: 0
-    m_Data: {fileID: 11400000, guid: a4df427e76b7b5c4e8ee95b78f12f612, type: 2}
+    m_Data: {fileID: 11400000, guid: d4b006ced0fc9474a82f309fe1fc9199, type: 2}
   - serializedVersion: 2
     m_RefCount: 0
-    m_Data: {fileID: 11400000, guid: 8939bcf921aad404f9aae3185618f6d2, type: 2}
+    m_Data: {fileID: 11400000, guid: 6aa618b098015e646842382f743a165b, type: 2}
   - serializedVersion: 2
     m_RefCount: 0
-    m_Data: {fileID: 11400000, guid: 11cade6f23adb9a49b0b5aa095350404, type: 2}
+    m_Data: {fileID: 11400000, guid: fb0424fe7f7cfcb40a9b302d1357508c, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
     m_RefCount: 0
@@ -1349,13 +1370,13 @@ Tilemap:
     m_Data: {fileID: -122709741, guid: 771ddd0ecea37584eb9740180d1da692, type: 3}
   - serializedVersion: 2
     m_RefCount: 0
-    m_Data: {fileID: 906698444, guid: 771ddd0ecea37584eb9740180d1da692, type: 3}
+    m_Data: {fileID: -3098975258988056692, guid: 3e79a4122e1fc5743a8e7ede2e805640, type: 3}
   - serializedVersion: 2
     m_RefCount: 0
-    m_Data: {fileID: 1860041813, guid: 771ddd0ecea37584eb9740180d1da692, type: 3}
+    m_Data: {fileID: 5612484765665094206, guid: 3e79a4122e1fc5743a8e7ede2e805640, type: 3}
   - serializedVersion: 2
     m_RefCount: 0
-    m_Data: {fileID: 1282593029, guid: 771ddd0ecea37584eb9740180d1da692, type: 3}
+    m_Data: {fileID: 2881052565762558363, guid: 3e79a4122e1fc5743a8e7ede2e805640, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 0
@@ -1376,6 +1397,25 @@ Tilemap:
       e31: 0
       e32: 0
       e33: 1
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data:
+      e00: -1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: -1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
   m_TileColorArray:
   - serializedVersion: 2
     m_RefCount: 0
@@ -1383,8 +1423,8 @@ Tilemap:
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Origin: {x: -10, y: -6, z: 0}
-  m_Size: {x: 19, y: 11, z: 1}
+  m_Origin: {x: -11, y: -6, z: 0}
+  m_Size: {x: 30, y: 17, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
