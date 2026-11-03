@@ -22,38 +22,48 @@ public class WeightedObstaclePattern
 
 public class TerrainGenerator : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private Grid grid;
-    [SerializeField] private Tilemap groundTilemap;
     
     [Header("Ground Settings")]
     [SerializeField] private WeightedTile[] groundTiles;
-
-    [Header("Chunk Settings")]
-    [SerializeField] private int chunkSize = 32;
 
     [Header("Obstacle Settings")]
     [SerializeField] private WeightedObstaclePattern[] obstaclePatterns;
     [SerializeField, Range(0f, 1f)] private float obstacleProbability = 0.01f;
 
-    [SerializeField] private int safeZoneRadius = 5;
+    [SerializeField] private int safeZoneRadius = 10;
     [SerializeField] private Vector2Int playerStartPosition = Vector2Int.zero;
 
     private bool[,] occupiedPositions;
     [SerializeField] private int obstacleSpacing = 10;
 
-    private void Start()
+    private Chunk chunk;
+    
+    private void Awake()
     {
+        chunk = GetComponent<Chunk>();
+        if (chunk == null) {
+            Debug.LogError("Chunk component is missing on the GameObject.");
+        }
+    }
+
+    public void Generate()
+    {
+        if (chunk == null) {
+            Debug.LogError("Chunk reference is not assigned.");
+            return;
+        }
+
         foreach (WeightedObstaclePattern pattern in obstaclePatterns) {
             if(pattern.prefab != null) {
                 CalculatePatternSize(pattern);
             }
         }
 
-        occupiedPositions = new bool[chunkSize, chunkSize];
+        occupiedPositions = new bool[chunk.ChunkSize, chunk.ChunkSize];
         
         GenerateGround();
         GenerateObstacles();   
+        chunk.SetGenerated(true);
     }
 
     private void GenerateGround()
@@ -63,11 +73,11 @@ public class TerrainGenerator : MonoBehaviour
             Debug.LogError("Ground tiles are not assigned.");
             return;
         }
-        for(int x = 0; x < chunkSize; x++) {
-            for(int y = 0; y < chunkSize; y++) {
+        for(int x = 0; x < chunk.ChunkSize; x++) {
+            for(int y = 0; y < chunk.ChunkSize; y++) {
                 Vector3Int position = new Vector3Int(x, y, 0);
                 TileBase tile = GetRandomGroundTile();
-                groundTilemap.SetTile(position, tile);
+                chunk.GroundTilemap.SetTile(position, tile);
             }
         }
     }
@@ -134,26 +144,17 @@ public class TerrainGenerator : MonoBehaviour
             max.x - min.x + 1,
             max.y - min.y + 1
         );
-
-        Debug.Log($"{pattern.prefab.name} | " +
-            $"Real size: {pattern.size} | " +
-            $"Min position: {min}"
-        );
     }
 
     private void GenerateObstacles()
     {
-        if(grid == null) {
-            Debug.LogError("Grid reference is not assigned.");
-            return;
-        }
-        for(int x = 0; x < chunkSize; x++) {
-            for(int y = 0; y < chunkSize; y++) {
+        for(int x = 0; x < chunk.ChunkSize; x++) {
+            for(int y = 0; y < chunk.ChunkSize; y++) {
                 if(Random.value > obstacleProbability) {
                     continue;
                 }
                 Vector2Int position = new Vector2Int(x, y);
-                if(isInsideSafeZone(position)) {
+                if(IsInsideSafeZone(position)) {
                     continue;
                 }
                 WeightedObstaclePattern selectedPattern = GetRandomObstaclePattern();
@@ -168,9 +169,10 @@ public class TerrainGenerator : MonoBehaviour
         }
     }
 
-    private bool isInsideSafeZone(Vector2Int position)
+    private bool IsInsideSafeZone(Vector2Int position)
     {
-        Vector2Int difference = position - playerStartPosition;
+        Vector2Int worldPosition = chunk.ChunkPosition * chunk.ChunkSize + position;
+        Vector2Int difference = worldPosition - playerStartPosition;
         return difference.sqrMagnitude <= safeZoneRadius * safeZoneRadius;
     }
 
@@ -203,12 +205,12 @@ public class TerrainGenerator : MonoBehaviour
         int maxX = position.x + size.x + obstacleSpacing;
         int maxY = position.y + size.y + obstacleSpacing;
 
-        if(position.x < 0 || position.y < 0 || position.x + size.x > chunkSize || position.y + size.y > chunkSize) {
+        if(position.x < 0 || position.y < 0 || position.x + size.x > chunk.ChunkSize || position.y + size.y > chunk.ChunkSize) {
             return false;
         }
         for(int x = minX; x < maxX; x++) {
             for(int y = minY; y < maxY; y++) {
-                if (x < 0 || y < 0 || x >= chunkSize || y >= chunkSize) {
+                if (x < 0 || y < 0 || x >= chunk.ChunkSize || y >= chunk.ChunkSize) {
                     continue;
                 }
 
@@ -225,9 +227,9 @@ public class TerrainGenerator : MonoBehaviour
         Vector3Int cell = new Vector3Int(position.x, position.y, 0);
         Vector3Int origin = cell - pattern.minPosition;
 
-        Vector3 localPosition = grid.CellToLocal(origin);
+        Vector3 localPosition = chunk.GroundTilemap.CellToLocal(origin);
 
-        GameObject obstacle = Instantiate(pattern.prefab, grid.transform);
+        GameObject obstacle = Instantiate(pattern.prefab, chunk.transform);
         obstacle.transform.localPosition = localPosition;
         for(int x = position.x; x < position.x + pattern.size.x; x++) {
             for(int y = position.y; y < position.y + pattern.size.y; y++) {
