@@ -203,11 +203,15 @@ public class TerrainGenerator : MonoBehaviour
         int maxX = position.x + size.x + obstacleSpacing;
         int maxY = position.y + size.y + obstacleSpacing;
 
-        if(minX < 0 || minY < 0 || maxX > chunkSize || maxY > chunkSize) {
+        if(position.x < 0 || position.y < 0 || position.x + size.x > chunkSize || position.y + size.y > chunkSize) {
             return false;
         }
         for(int x = minX; x < maxX; x++) {
             for(int y = minY; y < maxY; y++) {
+                if (x < 0 || y < 0 || x >= chunkSize || y >= chunkSize) {
+                    continue;
+                }
+
                 if(occupiedPositions[x, y]) {
                     return false;
                 }
@@ -219,8 +223,9 @@ public class TerrainGenerator : MonoBehaviour
     private void PlacePattern(Vector2Int position, WeightedObstaclePattern pattern)
     {
         Vector3Int cell = new Vector3Int(position.x, position.y, 0);
+        Vector3Int origin = cell - pattern.minPosition;
 
-        Vector3 localPosition = grid.CellToLocal(cell);
+        Vector3 localPosition = grid.CellToLocal(origin);
 
         GameObject obstacle = Instantiate(pattern.prefab, grid.transform);
         obstacle.transform.localPosition = localPosition;
