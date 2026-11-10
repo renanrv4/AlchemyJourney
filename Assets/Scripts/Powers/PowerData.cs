@@ -1,0 +1,58 @@
+using UnityEngine;
+
+// Ficha de um poder. Para criar um novo:
+// botão direito na pasta do Project > Create > Alchemy > Power
+[CreateAssetMenu(fileName = "NewPower", menuName = "Alchemy/Power")]
+public class PowerData : ScriptableObject
+{
+    [Header("Identidade")]
+    public string powerName = "Novo Poder";
+    public Sprite icon;
+    [TextArea(2, 4)] public string description = "O que o poder faz.";
+    [TextArea(3, 6)] public string lore = "A história do poder.";
+
+    [Header("Efeito (prefab que tem um script herdando de PowerEffect)")]
+    public PowerEffect effectPrefab;
+
+    [Header("Força (nível 1 = valores base)")]
+    public float baseDamage = 50f;
+    public float damagePerLevel = 20f;      // quanto de dano ganha por nível
+    public float baseCooldown = 8f;         // segundos para poder usar de novo
+    public float cooldownReductionPerLevel = 0.3f;
+    public float minCooldown = 2f;
+    public int maxLevel = 10;
+
+    [Header("Custo do upgrade (mistura de dois reagentes)")]
+    public ReagentType firstReagent = ReagentType.Sulfur;
+    public int firstBaseAmount = 3;
+    public ReagentType secondReagent = ReagentType.Salt;
+    public int secondBaseAmount = 1;
+    [Range(1f, 3f)] public float costGrowth = 1.5f; // a cada nível o custo é multiplicado por isso
+
+    public float GetDamage(int level)
+    {
+        return baseDamage + damagePerLevel * (level - 1);
+    }
+
+    public float GetCooldown(int level)
+    {
+        return Mathf.Max(minCooldown, baseCooldown - cooldownReductionPerLevel * (level - 1));
+    }
+
+    // custo para sair de "level" e ir para "level + 1"
+    public int GetFirstCost(int level)
+    {
+        return ScaleCost(firstBaseAmount, level);
+    }
+
+    public int GetSecondCost(int level)
+    {
+        return ScaleCost(secondBaseAmount, level);
+    }
+
+    private int ScaleCost(int baseAmount, int level)
+    {
+        float scaled = baseAmount * Mathf.Pow(costGrowth, level - 1);
+        return Mathf.Max(1, Mathf.CeilToInt(scaled));
+    }
+}

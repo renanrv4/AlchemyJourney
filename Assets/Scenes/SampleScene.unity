@@ -136,6 +136,7 @@ GameObject:
   - component: {fileID: 30914461}
   - component: {fileID: 30914462}
   - component: {fileID: 30914463}
+  - component: {fileID: 30914464}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -378,6 +379,22 @@ CapsuleCollider2D:
   m_Offset: {x: -0.077800035, y: 0.09282899}
   m_Size: {x: 2, y: 3.19}
   m_Direction: 0
+--- !u!114 &30914464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 30914454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ff3a3c85f8401ffda68f4638c99585b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerManager
+  inventory: {fileID: 0}
+  powers:
+  - {fileID: 11400000, guid: 56ecd8b406073772d8e84e63abcec6a3, type: 2}
+  - {fileID: 11400000, guid: f40fb9c437890a8db98da139e4cf9321, type: 2}
 --- !u!1 &40696574
 GameObject:
   m_ObjectHideFlags: 0
@@ -920,6 +937,66 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1056685299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1056685301}
+  - component: {fileID: 1056685300}
+  m_Layer: 0
+  m_Name: PowerUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1056685300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056685299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3dfd18e82757359d85d30fdcbc51d64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUI
+  powerManager: {fileID: 0}
+  toggleKey: 3
+  font: {fileID: 0}
+  panelSprite: {fileID: 0}
+  slotSprite: {fileID: 0}
+  buttonSprite: {fileID: 0}
+  paperColor: {r: 0.93, g: 0.86, b: 0.7, a: 1}
+  inkColor: {r: 0.2, g: 0.12, b: 0.07, a: 1}
+  readyColor: {r: 1, g: 0.82, b: 0.3, a: 1}
+  notReadyColor: {r: 0.35, g: 0.28, b: 0.2, a: 1}
+  buttonColor: {r: 0.42, g: 0.1, b: 0.15, a: 1}
+  windowTitle: Alchemical Grimoire
+  openButtonLabel: Grimoire
+  upgradeButtonLabel: Melhorar
+  maxLevelLabel: "N\xEDvel m\xE1ximo"
+  closeHint: Tab ou Esc para fechar
+--- !u!4 &1056685301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056685299}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1603545576
 GameObject:
   m_ObjectHideFlags: 0
@@ -1115,3 +1192,4 @@ SceneRoots:
   - {fileID: 1735049734}
   - {fileID: 1603545578}
   - {fileID: 2063645959}
+  - {fileID: 1056685301}

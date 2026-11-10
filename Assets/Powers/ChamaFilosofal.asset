@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28f37f006f3aea1f7ba7d6a92ce43286, type: 3}
+  m_Name: ChamaFilosofal
+  m_EditorClassIdentifier: Assembly-CSharp::PowerData
+  powerName: Chama Filosofal
+  icon: {fileID: 0}
+  description: Queima todos os inimigos ao redor
+  lore: Queima apenas aquilo que deve ser purificado.
+  effectPrefab: {fileID: 1208508240204678048, guid: 27ce6212b8e228236883a6026fef94ff, type: 3}
+  baseDamage: 60
+  damagePerLevel: 25
+  baseCooldown: 8
+  cooldownReductionPerLevel: 0.3
+  minCooldown: 2
+  maxLevel: 10
+  firstReagent: 0
+  firstBaseAmount: 3
+  secondReagent: 2
+  secondBaseAmount: 1
+  costGrowth: 1.5
