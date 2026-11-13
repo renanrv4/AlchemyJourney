@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: OrvalhoMercurial
   m_EditorClassIdentifier: Assembly-CSharp::PowerData
   powerName: Orvalho Mercurial
+  castSound: ice
   icon: {fileID: 21300000, guid: 37267fe5c8f8481db20740b96475889d, type: 3}
   description: "Uma n\xE9voa de merc\xFArio se espalha num c\xEDrculo amplo e fere
     todos os inimigos que tocar."

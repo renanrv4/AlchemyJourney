@@ -46,6 +46,7 @@ public class ReagentPickup : MonoBehaviour {
             return;
 
         inventory.AddReagent(reagentType, quantity);
+        Sound.Play("pickup");
         Destroy(gameObject);
     }
 }

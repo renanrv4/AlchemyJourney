@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ChamaFilosofal
   m_EditorClassIdentifier: Assembly-CSharp::PowerData
   powerName: Chama Filosofal
+  castSound: fire
   icon: {fileID: 21300000, guid: 7a6e50434863426aa0dfd8f8b75f2473, type: 3}
   description: "Uma explos\xE3o de chamas ao redor do alquimista queima todos os
     inimigos pr\xF3ximos."

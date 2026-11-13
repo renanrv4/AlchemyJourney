@@ -21,6 +21,7 @@ public class PlayerHealth : MonoBehaviour
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
 
         Debug.Log($"Player health: {CurrentHealth}/{maxHealth}");
+        Sound.Play("player_hurt");
 
         if (CurrentHealth <= 0f)
             Die();
@@ -29,6 +30,8 @@ public class PlayerHealth : MonoBehaviour
     private void Die()
     {
         isDead = true;
+        Sound.StopMusic(2f);
+        Sound.Play("game_over");
 
         if (GameManager.Instance != null)
             GameManager.Instance.EndGame();

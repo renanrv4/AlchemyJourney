@@ -13,6 +13,8 @@ public class PowerData : ScriptableObject
 
     [Header("Efeito (prefab que tem um script herdando de PowerEffect)")]
     public PowerEffect effectPrefab;
+    [Tooltip("Som ao usar o poder: fire, ice... (nomes da tabela em Sound.cs). Vazio = sem som.")]
+    public string castSound;
 
     [Header("Força (nível 1 = valores base)")]
     public float baseDamage = 50f;

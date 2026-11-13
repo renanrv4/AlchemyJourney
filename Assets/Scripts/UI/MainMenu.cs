@@ -146,6 +146,7 @@ public class MainMenu : MonoBehaviour
     {
         if (starting) return;
         starting = true;
+        Sound.Play("start");
         StartCoroutine(Fade(0f, 1f, 0.6f, () => SceneManager.LoadScene(gameSceneName)));
     }
 
@@ -434,6 +435,7 @@ public class MainMenu : MonoBehaviour
 
             // 3) skill de fogo em cima dos slimes: eles queimam e morrem
             yield return Pulse(0.35f);
+            Sound.Play("fire");
             if (fireFrames != null && fireFrames.Length > 0)
                 yield return PlayFrames(fxImage, fireFrames, new Vector2(-690f, -400f), 6f, 0.07f, false, 4, BurnSlimes);
             else
@@ -485,6 +487,7 @@ public class MainMenu : MonoBehaviour
 
     private IEnumerator Teleport(Vector2 to, bool sideAfter, float sizeAfter)
     {
+        Sound.Play("teleport", 0.7f);
         StartCoroutine(Flash(heroBase));
 
         float t = 0f;
@@ -552,6 +555,7 @@ public class MainMenu : MonoBehaviour
 
     private void KillSlimes()
     {
+        Sound.Play("slime_die");
         for (int i = 0; i < slimes.Count; i++)
             StartCoroutine(Die(i));
     }
@@ -640,9 +644,9 @@ public class MainMenu : MonoBehaviour
 
         MakeText(panel, "Configurações", titleFont, 84, TextAnchor.MiddleCenter, GoldLight, new Vector2(0f, 290f), new Vector2(900f, 110f), true);
 
-        MakeSliderRow(panel, "Volume geral", new Vector2(0f, 150f), KeyMaster, 1f, v => AudioListener.volume = v);
-        MakeSliderRow(panel, "Música", new Vector2(0f, 40f), KeyMusic, 0.8f, null);
-        MakeSliderRow(panel, "Efeitos sonoros", new Vector2(0f, -70f), KeySfx, 0.8f, null);
+        MakeSliderRow(panel, "Volume geral", new Vector2(0f, 150f), KeyMaster, 1f, v => Sound.ApplyVolumes());
+        MakeSliderRow(panel, "Música", new Vector2(0f, 40f), KeyMusic, 0.8f, v => Sound.ApplyVolumes());
+        MakeSliderRow(panel, "Efeitos sonoros", new Vector2(0f, -70f), KeySfx, 0.8f, v => Sound.ApplyVolumes());
 
         Button fs = MakeButton(panel, "", new Vector2(0f, -190f), false, ToggleFullscreen);
         fullscreenLabel = fs.GetComponentInChildren<Text>();
@@ -755,7 +759,9 @@ public class MainMenu : MonoBehaviour
             pressedSprite = btnPressed,
             disabledSprite = btnDisabled,
         };
+        b.onClick.AddListener(() => Sound.Play("click"));
         b.onClick.AddListener(onClick);
+        rt.gameObject.AddComponent<UiHoverSound>();
 
         Text t = MakeText(rt, label, titleFont, big ? 64 : 38, TextAnchor.MiddleCenter, big ? Color.white : Paper, Vector2.zero, size, true);
         Stretch(t.rectTransform);

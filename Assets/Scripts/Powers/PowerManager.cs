@@ -226,6 +226,7 @@ public class PowerManager : MonoBehaviour
         inventory.ConsumeReagent(data.secondReagent, second);
 
         levels[index] = 1;
+        Sound.Play("upgrade");
         unlockedPowers.Add(index);
         OnPowersChanged?.Invoke();
         return true;
@@ -243,6 +244,7 @@ public class PowerManager : MonoBehaviour
         inventory.ConsumeReagent(data.secondReagent, second);
 
         levels[index]++;
+        Sound.Play("upgrade");
 
         // se o novo cooldown for menor, o que falta nunca passa dele
         cooldownRemaining[index] = Mathf.Min(cooldownRemaining[index], GetCooldown(index));
@@ -268,6 +270,7 @@ public class PowerManager : MonoBehaviour
         effect.Activate(transform, GetDamage(index));
 
         cooldownRemaining[index] = GetCooldown(index);
+        Sound.Play(data.castSound);
         return true;
     }
 

@@ -291,6 +291,8 @@ public class PowerUI : MonoBehaviour
 
     private void Toggle()
     {
+        if (PauseMenu.IsPaused) return;
+
         if (IsOpen && anim != WindowAnim.Closing) Close();
         else Open();
     }
@@ -305,6 +307,7 @@ public class PowerUI : MonoBehaviour
             previousTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
             Time.timeScale = 0f;
             windowRoot.SetActive(true);
+            Sound.PlayBookOpen();
         }
 
         anim = WindowAnim.Opening;
@@ -323,6 +326,7 @@ public class PowerUI : MonoBehaviour
 
         anim = WindowAnim.Closing;
         animTime = 0f;
+        Sound.PlayBookClose();
     }
 
     private void FinishClose()
@@ -1034,7 +1038,10 @@ public class PowerUI : MonoBehaviour
             bool ready = remaining <= 0f;
 
             if (ready && !slot.wasReady)
+            {
                 slot.pulse = 1f;
+                Sound.Play("ready");
+            }
             slot.wasReady = ready;
 
             slot.pulse = Mathf.Max(0f, slot.pulse - Time.unscaledDeltaTime * 4f);
@@ -1052,7 +1059,9 @@ public class PowerUI : MonoBehaviour
         if (powerManager.PowerCount == 0)
             return;
 
-        selectedIndex = Mathf.Clamp(index, 0, powerManager.PowerCount - 1);
+        int newIndex = Mathf.Clamp(index, 0, powerManager.PowerCount - 1);
+        if (newIndex != selectedIndex) Sound.Play("page");
+        selectedIndex = newIndex;
         RefreshAll();
     }
 
