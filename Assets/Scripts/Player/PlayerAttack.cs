@@ -26,7 +26,7 @@ public class PlayerAttack : MonoBehaviour
 
     private float attackTimer;
     private bool isAttacking;
-    private int facingDirection = 1;
+    private Vector2 aimDirection = Vector2.right;
     private Vector3 rightPosition;
 
     private void Start()
@@ -44,23 +44,42 @@ public class PlayerAttack : MonoBehaviour
         UpdateAttackDirection();
     }
 
+    // compatibilidade: so esquerda/direita
     public void SetFacingDirection(float direction)
     {
         if (Mathf.Approximately(direction, 0f)) return;
+        SetAimDirection(new Vector2(direction, 0f));
+    }
 
-        int newDir = direction > 0 ? 1 : -1;
-        if (newDir == facingDirection) return;
-        facingDirection = newDir;
+    // para onde o ataque aponta: qualquer direcao (cima, baixo, diagonais...)
+    public void SetAimDirection(Vector2 direction)
+    {
+        if (direction.sqrMagnitude < 0.01f) return;
+
+        direction.Normalize();
+        if ((direction - aimDirection).sqrMagnitude < 0.0001f) return;
+
+        aimDirection = direction;
         UpdateAttackDirection();
     }
 
     private void UpdateAttackDirection()
     {
-        Vector3 pos = rightPosition;
-        pos.x = Mathf.Abs(rightPosition.x) * facingDirection;
-        attackPivot.transform.localPosition = pos;
+        // o sprite do corte aponta para a direita; para a esquerda ele e espelhado
+        // (assim nunca fica de cabeca para baixo) e girado ate a direcao desejada
+        float reach = Mathf.Abs(rightPosition.x);
+        attackPivot.transform.localPosition = new Vector3(
+            aimDirection.x * reach,
+            aimDirection.y * reach + rightPosition.y,
+            rightPosition.z
+        );
 
-        attackRenderer.flipX = facingDirection < 0;
+        bool left = aimDirection.x < -0.1f;
+        float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
+        if (left) angle -= 180f;
+
+        attackPivot.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+        attackRenderer.flipX = left;
     }
 
     private void Update()
@@ -85,6 +104,7 @@ public class PlayerAttack : MonoBehaviour
 
         attackObject.SetActive(true);
         attackAnimator.Play(attackState, 0, 0f);
+        Sound.Play("sword");
         StartCoroutine(AttackRoutine());
     }
 
