@@ -17,7 +17,7 @@ MonoBehaviour:
   description: O que o poder faz.
   lore: "A hist\xF3ria do poder."
   effectPrefab: {fileID: 1208508240204678048, guid: bd5c4db7461a734e3b6fd9626630da58, type: 3}
-  baseDamage: 35
+  baseDamage: 200
   damagePerLevel: 15
   baseCooldown: 5
   cooldownReductionPerLevel: 0.3
