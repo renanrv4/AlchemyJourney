@@ -1,4 +1,6 @@
 
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
@@ -6,6 +8,8 @@ public class PlayerAttack : MonoBehaviour
     [Header("Attack Settings")]
     [SerializeField] private float attackInterval = 5.5f;
     [SerializeField] private string attackState = "SwordCut";
+    [SerializeField] private float damageDelay = 0.2f;
+    [SerializeField] private float attackDuration = 0.6f;
 
     [Header("References")]
     [SerializeField] private GameObject attackPivot;
@@ -18,29 +22,27 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private LayerMask enemyLayers;
 
     private Collider2D attackCollider;
-    private readonly System.Collections.Generic.List<Collider2D>
-    hitTargets = new System.Collections.Generic.List<Collider2D>();
+    private readonly List<Collider2D> hitTargets = new List<Collider2D>();
 
     private float attackTimer;
     private bool isAttacking;
     private int facingDirection = 1;
     private Vector3 rightPosition;
-    private Vector3 originalPivotScale;
 
     private void Start()
-{
-    rightPosition = attackPivot.transform.localPosition;
-    attackObject.SetActive(false);
-    attackTimer = attackInterval;
-    originalPivotScale = attackPivot.transform.localScale;
+    {
+        rightPosition = attackPivot.transform.localPosition;
 
-    attackCollider = attackObject.GetComponent<Collider2D>();
+        attackObject.SetActive(false);
+        attackTimer = attackInterval;
 
-    if (attackCollider == null)
-        Debug.LogError("AttackObject needs a Collider2D component.");
+        attackCollider = attackObject.GetComponent<Collider2D>();
 
-    UpdateAttackDirection();
-}
+        if (attackCollider == null)
+            Debug.LogError("AttackObject needs a Collider2D component.");
+
+        UpdateAttackDirection();
+    }
 
     public void SetFacingDirection(float direction)
     {
@@ -83,8 +85,25 @@ public class PlayerAttack : MonoBehaviour
 
         attackObject.SetActive(true);
         attackAnimator.Play(attackState, 0, 0f);
+        StartCoroutine(AttackRoutine());
     }
-    
+
+    private IEnumerator AttackRoutine()
+    {
+        // Aguarda o momento do impacto
+        yield return new WaitForSeconds(damageDelay);
+
+        DealDamage();
+
+        // Aguarda o restante da animação
+        yield return new WaitForSeconds(
+            Mathf.Max(0f, attackDuration - damageDelay)
+        );
+
+        attackObject.SetActive(false);
+        isAttacking = false;
+    }
+
     public void DealDamage()
     {
         if (attackCollider == null) {
@@ -105,11 +124,5 @@ public class PlayerAttack : MonoBehaviour
             if (enemy != null)
                 enemy.TakeDamage(damage);
         }
-    }
-
-    public void FinishAttack()
-    {
-        attackObject.SetActive(false);
-        isAttacking = false;
     }
 }

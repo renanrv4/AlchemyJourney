@@ -12,12 +12,13 @@ public class AreaBlastPowerEffect : PowerEffect
 
     [Header("Visual (opcional)")]
     [SerializeField] private SpriteRenderer visual; // um sprite redondo que cresce e some
-    [SerializeField] private float visualDuration = 0.4f;
+    [SerializeField] private float growDuration = 0.15f;
+    [SerializeField] private float visualDuration = 1.0f;
 
     public override void Activate(Transform caster, float damage)
     {
         transform.position = caster.position;
-
+        
         if (enemyLayers.value == 0)
             Debug.LogWarning("AreaBlastPowerEffect: 'Enemy Layers' está vazio, ninguém vai levar dano.");
 
@@ -47,18 +48,47 @@ public class AreaBlastPowerEffect : PowerEffect
         }
 
         Transform visualTransform = visual.transform;
+
         float spriteSize = Mathf.Max(0.01f, visual.sprite.bounds.size.x);
         float targetScale = (radius * 2f) / spriteSize;
+
         Color baseColor = visual.color;
+
         float elapsed = 0f;
+
+        // Começa um pouco maior
+        visualTransform.localScale = Vector3.one * targetScale * 0.3f;
+
+        // Crescimento rápido
+        while (elapsed < growDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(elapsed / growDuration);
+
+            visualTransform.localScale = Vector3.one *
+                Mathf.Lerp(targetScale * 0.3f, targetScale, progress);
+
+            yield return null;
+        }
+
+        visualTransform.localScale = Vector3.one * targetScale;
+
+        // Mantém e desaparece gradualmente
+        elapsed = 0f;
 
         while (elapsed < visualDuration)
         {
             elapsed += Time.deltaTime;
+
             float progress = Mathf.Clamp01(elapsed / visualDuration);
 
-            visualTransform.localScale = Vector3.one * Mathf.Lerp(0.1f, targetScale, progress);
-            visual.color = new Color(baseColor.r, baseColor.g, baseColor.b, 1f - progress);
+            visual.color = new Color(
+                baseColor.r,
+                baseColor.g,
+                baseColor.b,
+                1f - progress
+            );
 
             yield return null;
         }

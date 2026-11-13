@@ -17,7 +17,7 @@ MonoBehaviour:
   description: Queima todos os inimigos ao redor
   lore: Queima apenas aquilo que deve ser purificado.
   effectPrefab: {fileID: 1208508240204678048, guid: 27ce6212b8e228236883a6026fef94ff, type: 3}
-  baseDamage: 60
+  baseDamage: 200
   damagePerLevel: 25
   baseCooldown: 8
   cooldownReductionPerLevel: 0.3
