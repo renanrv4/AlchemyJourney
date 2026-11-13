@@ -22,6 +22,10 @@ public class PowerData : ScriptableObject
     public float minCooldown = 2f;
     public int maxLevel = 10;
 
+    [Header("Custo de desbloqueio")]
+    public int firstUnlockAmount = 5;
+    public int secondUnlockAmount = 2;
+
     [Header("Custo do upgrade (mistura de dois reagentes)")]
     public ReagentType firstReagent = ReagentType.Sulfur;
     public int firstBaseAmount = 3;

@@ -274,6 +274,21 @@ public class PowerUI : MonoBehaviour
         RefreshDetail();
     }
 
+    private void HandlePowersChanged()
+    {
+        RebuildHotbar();
+    }
+
+    private void OnEnable()
+    {
+        powerManager.OnPowersChanged += HandlePowersChanged;
+    }
+
+    private void OnDisable()
+    {
+        powerManager.OnPowersChanged -= HandlePowersChanged;
+    }
+
     private void Toggle()
     {
         if (IsOpen && anim != WindowAnim.Closing) Close();
@@ -567,9 +582,21 @@ public class PowerUI : MonoBehaviour
         BuildHotbar();
     }
 
+    private void RebuildHotbar()
+    {
+        hotbarSlots.Clear();
+
+        Transform oldHotbar = canvasRoot.Find("Hotbar");
+
+        if (oldHotbar != null)
+            Destroy(oldHotbar.gameObject);
+
+        BuildHotbar();
+    }
+
     private void BuildHotbar()
     {
-        int count = powerManager.PowerCount;
+        int count = powerManager.UnlockedPowerCount;
         const float size = 110f;
         const float gap = 18f;
         float inset = artSlots ? 15f : 9f;
@@ -592,7 +619,7 @@ public class PowerUI : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             int index = i;
-            PowerData data = powerManager.GetPower(i);
+            PowerData data = powerManager.GetUnlockedPower(i);
 
             Image border = NewImage("Slot" + (i + 1), bar, SlotTint(false), slotSprite);
             float x = (i - (count - 1) / 2f) * (size + gap);
@@ -944,7 +971,13 @@ public class PowerUI : MonoBehaviour
 
         upgradeButton = NewButton("UpgradeButton", page, upgradeButtonLabel, 32, out upgradeLabel);
         PlaceFixed((RectTransform)upgradeButton.transform, top, top, new Vector2(0f, UpgradeButtonY), new Vector2(290f, 76f));
-        upgradeButton.onClick.AddListener(() => powerManager.TryUpgrade(selectedIndex));
+        upgradeButton.onClick.AddListener(() =>
+        {
+            if (powerManager.IsUnlocked(selectedIndex))
+                powerManager.TryUpgrade(selectedIndex);
+            else
+                powerManager.TryPurchase(selectedIndex);
+        });
     }
 
     private const int DescriptionSize = 29;
@@ -996,8 +1029,8 @@ public class PowerUI : MonoBehaviour
         for (int i = 0; i < hotbarSlots.Count; i++)
         {
             HotbarSlot slot = hotbarSlots[i];
-            float remaining = powerManager.GetCooldownRemaining(i);
-            float total = Mathf.Max(0.01f, powerManager.GetCooldown(i));
+            float remaining = powerManager.GetUnlockedCooldownRemaining(i);
+            float total = Mathf.Max(0.01f, powerManager.GetUnlockedCooldown(i));
             bool ready = remaining <= 0f;
 
             if (ready && !slot.wasReady)
@@ -1026,13 +1059,16 @@ public class PowerUI : MonoBehaviour
     private void RefreshAll()
     {
         for (int i = 0; i < hotbarSlots.Count; i++)
-            hotbarSlots[i].levelText.text = "Nv " + powerManager.GetLevel(i);
+            hotbarSlots[i].levelText.text = "Nv " + powerManager.GetUnlockedPowerLevel(i);
 
         for (int i = 0; i < listSlots.Count; i++)
         {
             ListSlot slot = listSlots[i];
             bool selected = i == selectedIndex;
-            slot.levelText.text = "Nv " + powerManager.GetLevel(i);
+
+            int level = powerManager.GetLevel(i);
+
+            slot.levelText.text = level > 0 ? "Nv " + level : "Bloqueado";
 
             if (slot.glow != null)
                 slot.glow.enabled = selected;
@@ -1076,45 +1112,70 @@ public class PowerUI : MonoBehaviour
             return;
 
         int i = selectedIndex;
+
         PowerData data = powerManager.GetPower(i);
         int level = powerManager.GetLevel(i);
-        bool max = powerManager.IsMaxLevel(i);
 
-        levelLabel.text = "Nível " + level + " de " + data.maxLevel;
+        bool unlocked = powerManager.IsUnlocked(i);
+        bool max = unlocked && powerManager.IsMaxLevel(i);
+
+        levelLabel.text = unlocked
+            ? "Nível " + level + " de " + data.maxLevel
+            : "Bloqueado";
+
         nameText.text = data.powerName;
         loreText.text = data.lore;
         descText.text = data.description;
 
-        string stats =
-            "Dano:  <b>" + Format(data.GetDamage(level)) + "</b>" +
-            (max ? "" : "   →   " + Format(data.GetDamage(level + 1))) + "\n" +
-            "Recarga:  <b>" + Format(data.GetCooldown(level)) + "s</b>" +
-            (max ? "" : "   →   " + Format(data.GetCooldown(level + 1)) + "s") + "\n";
+        string stats = "";
 
-        if (max)
+        if (!unlocked)
         {
-            stats += "<b>" + maxLevelLabel + "!</b>";
-            upgradeButton.interactable = false;
-            upgradeLabel.text = maxLevelLabel;
+            stats =
+                "Dano:  <b>" + Format(data.baseDamage) + "</b>\n" +
+                "Recarga:  <b>" + Format(data.baseCooldown) + "s</b>\n" +
+                "<i>Custo para desbloquear:</i>\n";
+
+            powerManager.GetUpgradeCost(i, out int first, out int second);
+
+            if (data.firstReagent == data.secondReagent)
+                stats += CostLine(data.firstReagent, first + second);
+            else
+                stats += CostLine(data.firstReagent, first) + "\n" +
+                        CostLine(data.secondReagent, second);
+
+            upgradeButton.interactable = powerManager.CanAffordPurchase(i);
+            upgradeLabel.text = "Comprar";
         }
         else
         {
-            powerManager.GetUpgradeCost(i, out int first, out int second);
+            stats =
+                "Dano:  <b>" + Format(data.GetDamage(level)) + "</b>" +
+                (max ? "" : "   →   " + Format(data.GetDamage(level + 1))) + "\n" +
+                "Recarga:  <b>" + Format(data.GetCooldown(level)) + "s</b>" +
+                (max ? "" : "   →   " + Format(data.GetCooldown(level + 1)) + "s") + "\n";
 
-            stats += "<i>Custo do próximo nível:</i>\n";
-
-            if (data.firstReagent == data.secondReagent)
+            if (max)
             {
-                stats += CostLine(data.firstReagent, first + second);
+                stats += "<b>" + maxLevelLabel + "!</b>";
+                upgradeButton.interactable = false;
+                upgradeLabel.text = maxLevelLabel;
             }
             else
             {
-                stats += CostLine(data.firstReagent, first) + "\n";
-                stats += CostLine(data.secondReagent, second);
-            }
+                powerManager.GetUpgradeCost(i, out int first, out int second);
 
-            upgradeButton.interactable = powerManager.CanAffordUpgrade(i);
-            upgradeLabel.text = upgradeButtonLabel;
+                stats += "<i>Custo do próximo nível:</i>\n";
+
+                if (data.firstReagent == data.secondReagent)
+                    stats += CostLine(data.firstReagent, first + second);
+                else
+                    stats += CostLine(data.firstReagent, first) + "\n" +
+                            CostLine(data.secondReagent, second);
+
+                upgradeButton.interactable = powerManager.CanAffordUpgrade(i);
+                upgradeLabel.text = upgradeButtonLabel;
+            }
         }
 
         statsText.text = stats;

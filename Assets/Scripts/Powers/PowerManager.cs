@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +12,7 @@ public class PowerManager : MonoBehaviour
     [SerializeField] private ReagentInventory inventory;
     [SerializeField] private PowerData[] powers;
 
+    private readonly List<int> unlockedPowers = new List<int>();
     private int[] levels;
     private float[] cooldownRemaining;
 
@@ -42,7 +44,7 @@ public class PowerManager : MonoBehaviour
         cooldownRemaining = new float[powers.Length];
 
         for (int i = 0; i < levels.Length; i++)
-            levels[i] = 1;
+            levels[i] = 0;
     }
 
     private void Update()
@@ -61,14 +63,52 @@ public class PowerManager : MonoBehaviour
             return;
 
         // teclas 1 a 9 usam o poder do slot correspondente
-        for (int i = 0; i < powers.Length && i < 9; i++)
+        for (int i = 0; i < unlockedPowers.Count && i < 9; i++)
         {
             if (Keyboard.current[Key.Digit1 + i].wasPressedThisFrame)
-                TryUse(i);
+                TryUse(unlockedPowers[i]);
         }
     }
 
     // ---------- consultas (a interface usa estas) ----------
+
+    public int UnlockedPowerCount => unlockedPowers.Count;
+
+    public PowerData GetUnlockedPower(int index)
+    {
+        if (index < 0 || index >= unlockedPowers.Count)
+            return null;
+
+        return powers[unlockedPowers[index]];
+    }
+
+    public int GetUnlockedPowerLevel(int index)
+    {
+        if (index < 0 || index >= unlockedPowers.Count)
+            return 0;
+
+        return levels[unlockedPowers[index]];
+    }
+
+    public float GetUnlockedCooldown(int index)
+    {
+        return index >= 0 && index < unlockedPowers.Count
+            ? GetCooldown(unlockedPowers[index])
+            : 0f;
+    }
+
+    public float GetUnlockedCooldownRemaining(int index)
+    {
+        return index >= 0 && index < unlockedPowers.Count
+            ? GetCooldownRemaining(unlockedPowers[index])
+            : 0f;
+    }
+
+    public bool IsUnlockedPowerReady(int index)
+    {
+        return index >= 0 && index < unlockedPowers.Count
+            && IsReady(unlockedPowers[index]);
+    }
 
     public PowerData GetPower(int index)
     {
@@ -80,6 +120,11 @@ public class PowerManager : MonoBehaviour
         return IsValid(index) ? levels[index] : 0;
     }
 
+    public bool IsUnlocked(int index)
+    {
+        return IsValid(index) && levels[index] > 0;
+    }
+    
     public bool IsMaxLevel(int index)
     {
         return IsValid(index) && levels[index] >= powers[index].maxLevel;
@@ -118,11 +163,29 @@ public class PowerManager : MonoBehaviour
         secondAmount = powers[index].GetSecondCost(levels[index]);
     }
 
+    public bool CanAffordPurchase(int index)
+    {
+        if (!IsValid(index) || IsUnlocked(index) || inventory == null)
+            return false;
+
+        PowerData data = powers[index];
+
+        int first = data.GetFirstCost(0);
+        int second = data.GetSecondCost(0);
+
+        if (data.firstReagent == data.secondReagent)
+            return inventory.HasReagent(data.firstReagent, first + second);
+
+        return inventory.HasReagent(data.firstReagent, first)
+            && inventory.HasReagent(data.secondReagent, second);
+    }
+
     public bool CanAffordUpgrade(int index)
     {
         if (!IsValid(index) || inventory == null)
             return false;
-
+        if (!IsUnlocked(index) || inventory == null)
+            return false;
         GetUpgradeCost(index, out int first, out int second);
         PowerData data = powers[index];
 
@@ -136,9 +199,41 @@ public class PowerManager : MonoBehaviour
 
     // ---------- ações ----------
 
+    public bool TryPurchase(int index)
+    {
+        if (!IsValid(index) || IsUnlocked(index) || inventory == null)
+            return false;
+
+        // Usamos o custo do nível 0 como custo de desbloqueio.
+        int first = powers[index].GetFirstCost(0);
+        int second = powers[index].GetSecondCost(0);
+
+        PowerData data = powers[index];
+
+        bool canAfford;
+
+        if (data.firstReagent == data.secondReagent)
+            canAfford = inventory.HasReagent(data.firstReagent, first + second);
+        else
+            canAfford =
+                inventory.HasReagent(data.firstReagent, first) &&
+                inventory.HasReagent(data.secondReagent, second);
+
+        if (!canAfford)
+            return false;
+
+        inventory.ConsumeReagent(data.firstReagent, first);
+        inventory.ConsumeReagent(data.secondReagent, second);
+
+        levels[index] = 1;
+        unlockedPowers.Add(index);
+        OnPowersChanged?.Invoke();
+        return true;
+    }
+
     public bool TryUpgrade(int index)
     {
-        if (!IsValid(index) || IsMaxLevel(index) || !CanAffordUpgrade(index))
+        if (!IsUnlocked(index) || IsMaxLevel(index) || !CanAffordUpgrade(index))
             return false;
 
         GetUpgradeCost(index, out int first, out int second);
@@ -158,7 +253,7 @@ public class PowerManager : MonoBehaviour
 
     public bool TryUse(int index)
     {
-        if (Time.timeScale == 0f || !IsReady(index))
+        if (!IsUnlocked(index) || Time.timeScale == 0f || !IsReady(index))
             return false;
 
         PowerData data = powers[index];

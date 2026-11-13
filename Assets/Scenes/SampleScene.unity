@@ -315,7 +315,7 @@ MonoBehaviour:
   attackObject: {fileID: 538861054}
   attackAnimator: {fileID: 538861056}
   attackRenderer: {fileID: 538861057}
-  damage: 50
+  damage: 75
   enemyLayers:
     serializedVersion: 2
     m_Bits: 64
@@ -615,7 +615,6 @@ GameObject:
   - component: {fileID: 538861055}
   - component: {fileID: 538861057}
   - component: {fileID: 538861056}
-  - component: {fileID: 538861058}
   - component: {fileID: 538861059}
   m_Layer: 0
   m_Name: Attack
@@ -721,18 +720,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &538861058
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 538861054}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fee2457e7b4d51429be0d77073578de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AttackAnimationEvents
 --- !u!61 &538861059
 BoxCollider2D:
   m_ObjectHideFlags: 0
