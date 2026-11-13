@@ -968,15 +968,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerUI
   powerManager: {fileID: 0}
   toggleKey: 3
-  font: {fileID: 0}
-  panelSprite: {fileID: 0}
-  slotSprite: {fileID: 0}
-  buttonSprite: {fileID: 0}
+  font: {fileID: 12800000, guid: d3a9574a761648d6ba83eea3544253bc, type: 3}
+  panelSprite: {fileID: 21300000, guid: 1c9c7cfef1264e8aab34e02014b25254, type: 3}
+  slotSprite: {fileID: 21300000, guid: 852e56ccf4214803801a881d1a36d0f5, type: 3}
+  buttonSprite: {fileID: 21300000, guid: abb9b744886143d9ad2ae7309296146d, type: 3}
   paperColor: {r: 0.93, g: 0.86, b: 0.7, a: 1}
   inkColor: {r: 0.2, g: 0.12, b: 0.07, a: 1}
   readyColor: {r: 1, g: 0.82, b: 0.3, a: 1}
   notReadyColor: {r: 0.35, g: 0.28, b: 0.2, a: 1}
   buttonColor: {r: 0.42, g: 0.1, b: 0.15, a: 1}
+  coverSprite: {fileID: 21300000, guid: 5b45678dbf534818ab8600a1c8f0e87d, type: 3}
+  ribbonSprite: {fileID: 21300000, guid: 5bf678e0adad43e4ba259e3174b25019, type: 3}
+  dividerSprite: {fileID: 21300000, guid: 830a2137486941b3a6b179ad8cc03389, type: 3}
+  boxSprite: {fileID: 21300000, guid: 8c6c45dbed8248cbb178e74d12abf949, type: 3}
+  glowSprite: {fileID: 21300000, guid: 95e047b19bbe4774a358a4d9dd001159, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 91d4a6eef1164c5b88dffe9875542f4a, type: 3}
+  spineX: 0.5
   windowTitle: Alchemical Grimoire
   openButtonLabel: Grimoire
   upgradeButtonLabel: Melhorar

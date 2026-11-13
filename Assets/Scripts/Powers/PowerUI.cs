@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -5,29 +6,50 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
-// Cria TODA a interface de poderes por código, então não precisa montar Canvas no Unity:
-//  - botão "Poderes" no canto superior direito (abre a janela e pausa o jogo)
-//  - barra de poderes embaixo da tela (acende quando o poder está pronto)
-//  - janela com a lista de poderes, história, status, custo e botão "Melhorar"
-// Coloque este script em um GameObject vazio chamado "PowerUI".
 public class PowerUI : MonoBehaviour
 {
     [Header("Referências")]
-    [SerializeField] private PowerManager powerManager; // se ficar vazio, procura sozinho
+    [SerializeField] private PowerManager powerManager;
 
     [Header("Teclas")]
-    [SerializeField] private Key toggleKey = Key.Tab;   // abre/fecha a janela (Esc também fecha)
+    [SerializeField] private Key toggleKey = Key.Tab;
 
     [Header("Aparência (tudo opcional)")]
-    [SerializeField] private Font font;                 // vazio = fonte padrão do Unity
-    [SerializeField] private Sprite panelSprite;        // fundo do livro/janela
-    [SerializeField] private Sprite slotSprite;         // moldura dos slots
-    [SerializeField] private Sprite buttonSprite;       // fundo dos botões
+    [SerializeField] private Font font;
+    [SerializeField] private Font bodyFont;
+    [SerializeField] private Sprite panelSprite;
+    [SerializeField] private Sprite slotSprite;
+    [SerializeField] private Sprite buttonSprite;
     [SerializeField] private Color paperColor = new Color(0.93f, 0.86f, 0.70f);
     [SerializeField] private Color inkColor = new Color(0.20f, 0.12f, 0.07f);
     [SerializeField] private Color readyColor = new Color(1f, 0.82f, 0.30f);
     [SerializeField] private Color notReadyColor = new Color(0.35f, 0.28f, 0.20f);
     [SerializeField] private Color buttonColor = new Color(0.42f, 0.10f, 0.15f);
+
+    [Header("Enfeites do livro (tudo opcional)")]
+    [SerializeField] private Sprite coverSprite;
+    [SerializeField] private Sprite coverInsideSprite;
+    [SerializeField] private Sprite[] writtenPageFronts;
+    [SerializeField] private Sprite[] writtenPageBacks;
+    [SerializeField] private Sprite ribbonSprite;
+    [SerializeField] private Sprite dividerSprite;
+    [SerializeField] private Sprite boxSprite;
+    [SerializeField] private Sprite glowSprite;
+    [SerializeField] private Sprite shadowSprite;
+
+    [Header("Livro")]
+    [SerializeField] private float bookWidth = 1500f;
+    [Range(0f, 1f)]
+    [SerializeField] private float spineX = 0.5f;
+    [Tooltip("Área útil da página esquerda dentro da imagem do livro (0 a 1, a partir do canto inferior esquerdo).")]
+    [SerializeField] private Rect leftPage = new Rect(0.11f, 0.16f, 0.36f, 0.78f);
+    [Tooltip("Área útil da página direita dentro da imagem do livro (0 a 1, a partir do canto inferior esquerdo).")]
+    [SerializeField] private Rect rightPage = new Rect(0.55f, 0.16f, 0.35f, 0.78f);
+    [SerializeField] private int bookSlots = 9;
+    [SerializeField] private float openDuration = 1.4f;
+    [SerializeField] private float closeDuration = 0.75f;
+    [SerializeField] private int flippingPages = 3;
+    [SerializeField] private float perspective = 3800f;
 
     [Header("Textos")]
     [SerializeField] private string windowTitle = "Livro de Poderes";
@@ -35,6 +57,7 @@ public class PowerUI : MonoBehaviour
     [SerializeField] private string upgradeButtonLabel = "Melhorar";
     [SerializeField] private string maxLevelLabel = "Nível máximo";
     [SerializeField] private string closeHint = "Tab ou Esc para fechar";
+    [SerializeField] private string reagentsTitle = "Reagentes";
 
     private class HotbarSlot
     {
@@ -42,37 +65,68 @@ public class PowerUI : MonoBehaviour
         public Image cooldownOverlay;
         public Text cooldownText;
         public Text levelText;
+        public bool wasReady = true;
+        public float pulse;
     }
 
     private class ListSlot
     {
         public Image border;
+        public Image glow;
         public Text levelText;
     }
 
+    private enum WindowAnim { None, Opening, Closing }
+
+    private static readonly ReagentType[] AllReagents =
+        (ReagentType[])Enum.GetValues(typeof(ReagentType));
+
     private readonly List<HotbarSlot> hotbarSlots = new List<HotbarSlot>();
     private readonly List<ListSlot> listSlots = new List<ListSlot>();
+    private readonly List<RectTransform> gridCells = new List<RectTransform>();
 
     private Transform canvasRoot;
     private GameObject windowRoot;
     private Sprite whiteSprite;
+    private Sprite plainFrame;
+    private bool artSlots;
+    private bool artButtons;
+
+    private CanvasGroup windowGroup;
+    private RectTransform bookRoot;
+    private Image leftHalf;
+    private Image inkLeft;
+    private Image inkRight;
+    private RectTransform leavesRoot;
+    private BookLeaf coverLeaf;
+    private RectTransform shadow;
+    private readonly List<BookLeaf> pageLeaves = new List<BookLeaf>();
+    private RectTransform ribbon;
+    private CanvasGroup pagesGroup;
+    private CanvasGroup decorGroup;
+    private float closedOffsetX;
+    private float fitScale = 1f;
+    private float ribbonRestY;
+
+    private WindowAnim anim = WindowAnim.None;
+    private float animTime;
 
     private Text levelLabel;
     private Text nameText;
     private Text loreText;
     private Text descText;
     private Text statsText;
+    private Image statsBox;
     private Text upgradeLabel;
     private Button upgradeButton;
+    private Text bookReagentsText;
+    private Text hudReagentsText;
 
     private int selectedIndex;
     private float previousTimeScale = 1f;
 
     private bool IsOpen => windowRoot != null && windowRoot.activeSelf;
-
-    // ------------------------------------------------------------------
-    // Ciclo de vida
-    // ------------------------------------------------------------------
+    private ReagentInventory Inventory => powerManager != null ? powerManager.Inventory : null;
 
     private void Awake()
     {
@@ -80,7 +134,70 @@ public class PowerUI : MonoBehaviour
             powerManager = FindAnyObjectByType<PowerManager>();
 
         if (font == null)
+            font = Resources.Load<Font>("Fonts/IMFellEnglish-Regular");
+
+        if (font == null)
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+
+        if (bodyFont == null)
+            bodyFont = Resources.Load<Font>("Fonts/CrimsonText-Regular");
+
+        if (bodyFont == null)
+            bodyFont = font;
+    }
+
+    private void LoadDefaultArt()
+    {
+        panelSprite = LoadArt(panelSprite, "GrimoireBook");
+        slotSprite = LoadArt(slotSprite, "Frame_Slot");
+        buttonSprite = LoadArt(buttonSprite, "Button_Red");
+        coverSprite = LoadArt(coverSprite, "Cover");
+        coverInsideSprite = LoadArt(coverInsideSprite, "CoverInside");
+        writtenPageFronts = LoadSeries(writtenPageFronts, "PageFront");
+        writtenPageBacks = LoadSeries(writtenPageBacks, "PageBack");
+        ribbonSprite = LoadArt(ribbonSprite, "Ribbon");
+        dividerSprite = LoadArt(dividerSprite, "Divider");
+        boxSprite = LoadArt(boxSprite, "Frame_Box");
+        glowSprite = LoadArt(glowSprite, "Frame_Glow");
+        shadowSprite = LoadArt(shadowSprite, "Shadow");
+    }
+
+    private static Sprite[] LoadSeries(Sprite[] current, string prefix)
+    {
+        if (current != null && current.Length > 0)
+            return current;
+
+        List<Sprite> found = new List<Sprite>();
+        for (int i = 1; i <= 20; i++)
+        {
+            Sprite sprite = Resources.Load<Sprite>("Grimoire/" + prefix + i);
+            if (sprite == null)
+                break;
+            found.Add(sprite);
+        }
+
+        return found.ToArray();
+    }
+
+    private static Sprite PickPage(Sprite[] series, int index, Sprite fallback)
+    {
+        if (series == null || series.Length == 0)
+            return fallback;
+
+        Sprite sprite = series[index % series.Length];
+        return sprite != null ? sprite : fallback;
+    }
+
+    private static Sprite LoadArt(Sprite current, string fileName)
+    {
+        if (current != null)
+            return current;
+
+        Sprite loaded = Resources.Load<Sprite>("Grimoire/" + fileName);
+        if (loaded == null)
+            Debug.LogWarning("PowerUI: não achei Resources/Grimoire/" + fileName + ".png");
+
+        return loaded;
     }
 
     private void Start()
@@ -98,17 +215,26 @@ public class PowerUI : MonoBehaviour
             new Vector2(0.5f, 0.5f)
         );
 
+        LoadDefaultArt();
+
+        plainFrame = PowerUIArt.CreateFrame();
+        artSlots = slotSprite != null;
+        artButtons = buttonSprite != null;
+        if (!artSlots) slotSprite = plainFrame;
+        if (!artButtons) buttonSprite = plainFrame;
+
         EnsureEventSystem();
         BuildCanvas();
         BuildHud();
         BuildWindow();
 
         powerManager.OnPowersChanged += RefreshAll;
-        if (powerManager.Inventory != null)
-            powerManager.Inventory.OnInventoryChanged += RefreshDetail;
+        if (Inventory != null)
+            Inventory.OnInventoryChanged += OnInventoryChanged;
 
         SelectPower(0);
         RefreshAll();
+        RefreshReagents();
 
         windowRoot.SetActive(false);
     }
@@ -118,8 +244,8 @@ public class PowerUI : MonoBehaviour
         if (powerManager != null)
         {
             powerManager.OnPowersChanged -= RefreshAll;
-            if (powerManager.Inventory != null)
-                powerManager.Inventory.OnInventoryChanged -= RefreshDetail;
+            if (Inventory != null)
+                Inventory.OnInventoryChanged -= OnInventoryChanged;
         }
 
         if (IsOpen)
@@ -129,6 +255,9 @@ public class PowerUI : MonoBehaviour
     private void Update()
     {
         UpdateHotbar();
+        UpdateFit();
+        UpdateWindowAnimation();
+        UpdateIdle();
 
         if (Keyboard.current == null)
             return;
@@ -139,44 +268,250 @@ public class PowerUI : MonoBehaviour
             Close();
     }
 
-    // ------------------------------------------------------------------
-    // Abrir / fechar (pausa o jogo)
-    // ------------------------------------------------------------------
+    private void OnInventoryChanged()
+    {
+        RefreshReagents();
+        RefreshDetail();
+    }
 
     private void Toggle()
     {
-        if (IsOpen) Close();
+        if (IsOpen && anim != WindowAnim.Closing) Close();
         else Open();
     }
 
     private void Open()
     {
-        if (IsOpen)
+        if (IsOpen && anim != WindowAnim.Closing)
             return;
 
-        previousTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
-        Time.timeScale = 0f;
+        if (!IsOpen)
+        {
+            previousTimeScale = Time.timeScale > 0f ? Time.timeScale : 1f;
+            Time.timeScale = 0f;
+            windowRoot.SetActive(true);
+        }
 
-        windowRoot.SetActive(true);
+        anim = WindowAnim.Opening;
+        animTime = 0f;
+        UpdateFit();
+        ApplyOpening(0f);
+
         RefreshAll();
+        RefreshReagents();
     }
 
     private void Close()
     {
-        if (!IsOpen)
+        if (!IsOpen || anim == WindowAnim.Closing)
             return;
 
+        anim = WindowAnim.Closing;
+        animTime = 0f;
+    }
+
+    private void FinishClose()
+    {
+        anim = WindowAnim.None;
         windowRoot.SetActive(false);
         Time.timeScale = previousTimeScale;
     }
 
-    // ------------------------------------------------------------------
-    // Construção da interface
-    // ------------------------------------------------------------------
+    private void UpdateWindowAnimation()
+    {
+        if (!IsOpen || anim == WindowAnim.None)
+            return;
+
+        animTime += Time.unscaledDeltaTime;
+
+        if (anim == WindowAnim.Opening)
+        {
+            ApplyOpening(animTime);
+            if (animTime >= openDuration)
+                anim = WindowAnim.None;
+        }
+        else
+        {
+            ApplyClosing(animTime);
+            if (animTime >= closeDuration)
+                FinishClose();
+        }
+    }
+
+    private void ApplyOpening(float time)
+    {
+        float t = openDuration <= 0f ? 1f : Mathf.Clamp01(time / openDuration);
+        bool hasCover = coverLeaf != null;
+
+        float arrive = EaseOut(Mathf.InverseLerp(0f, 0.15f, t));
+        windowGroup.alpha = arrive;
+        bookRoot.localScale = Vector3.one * (Mathf.Lerp(0.92f, 1f, arrive) * fitScale);
+
+        float coverProgress = EaseInOut(Mathf.InverseLerp(0.12f, 0.55f, t));
+        float slide = hasCover ? coverProgress : 1f;
+        bookRoot.anchoredPosition = new Vector2(Mathf.Lerp(closedOffsetX, 0f, slide), Mathf.Lerp(-70f, 0f, arrive)) * fitScale;
+        ApplyShadow(slide);
+
+        if (hasCover)
+            coverLeaf.Angle = 180f * coverProgress;
+
+        float lastPageEnd = 0f;
+        for (int i = 0; i < pageLeaves.Count; i++)
+        {
+            float start = 0.36f + i * 0.10f;
+            float end = start + 0.28f;
+            lastPageEnd = end;
+            pageLeaves[i].Angle = 180f * EaseInOut(Mathf.InverseLerp(start, end, t));
+        }
+
+        float settleTime = Mathf.Max(0.55f, lastPageEnd);
+        bool settled = !hasCover || t >= settleTime;
+        SetLeavesVisible(!settled);
+        leftHalf.enabled = settled;
+        SortLeaves();
+
+        float content = Mathf.InverseLerp(Mathf.Min(settleTime, 0.84f), 1f, t);
+        float ink = 1f - EaseInOut(Mathf.InverseLerp(0f, 0.65f, content));
+        SetInk(inkLeft, ink, settled);
+        SetInk(inkRight, ink, true);
+
+        ApplyContent(content, true);
+    }
+
+    private void ApplyClosing(float time)
+    {
+        float t = closeDuration <= 0f ? 1f : Mathf.Clamp01(time / closeDuration);
+        bool hasCover = coverLeaf != null;
+
+        float fadeOut = Mathf.InverseLerp(0f, 0.25f, t);
+        ApplyContent(1f - fadeOut, false);
+        SetInk(inkLeft, 0f, false);
+        SetInk(inkRight, EaseInOut(fadeOut), true);
+
+        for (int i = 0; i < pageLeaves.Count; i++)
+            pageLeaves[i].gameObject.SetActive(false);
+
+        float coverProgress = EaseInOut(Mathf.InverseLerp(0.15f, 0.7f, t));
+        if (hasCover)
+        {
+            coverLeaf.gameObject.SetActive(true);
+            coverLeaf.Angle = 180f * (1f - coverProgress);
+            leftHalf.enabled = false;
+            SortLeaves();
+        }
+
+        float leave = Mathf.InverseLerp(0.7f, 1f, t);
+        float leaveEased = leave * leave;
+        windowGroup.alpha = 1f - leaveEased;
+        bookRoot.localScale = Vector3.one * (Mathf.Lerp(1f, 0.92f, leaveEased) * fitScale);
+        float x = hasCover ? Mathf.Lerp(0f, closedOffsetX, coverProgress) : 0f;
+        bookRoot.anchoredPosition = new Vector2(x, Mathf.Lerp(0f, -70f, leaveEased)) * fitScale;
+        ApplyShadow(hasCover ? 1f - coverProgress : 1f);
+    }
+
+    private void ApplyContent(float progress, bool animateIn)
+    {
+        float content = EaseOut(progress);
+        pagesGroup.alpha = content;
+        pagesGroup.interactable = content > 0.5f;
+        pagesGroup.blocksRaycasts = content > 0.5f;
+        decorGroup.alpha = content;
+
+        if (!animateIn)
+            return;
+
+        if (ribbon != null)
+            ribbon.anchoredPosition = new Vector2(0f, Mathf.Lerp(ribbonRestY + 140f, ribbonRestY, EaseOutBack(progress)));
+
+        for (int i = 0; i < gridCells.Count; i++)
+        {
+            float start = i * 0.05f;
+            float pop = EaseOutBack(Mathf.InverseLerp(start, start + 0.5f, progress));
+            gridCells[i].localScale = Vector3.one * Mathf.Max(0f, pop);
+        }
+    }
+
+    private void SetLeavesVisible(bool visible)
+    {
+        if (coverLeaf != null)
+            coverLeaf.gameObject.SetActive(visible);
+
+        for (int i = 0; i < pageLeaves.Count; i++)
+            pageLeaves[i].gameObject.SetActive(visible);
+    }
+
+    private void SortLeaves()
+    {
+        if (leavesRoot == null)
+            return;
+
+        int index = 0;
+
+        if (coverLeaf != null && coverLeaf.Angle >= 90f)
+            coverLeaf.transform.SetSiblingIndex(index++);
+
+        for (int i = 0; i < pageLeaves.Count; i++)
+        {
+            if (pageLeaves[i].Angle >= 90f)
+                pageLeaves[i].transform.SetSiblingIndex(index++);
+        }
+
+        for (int i = pageLeaves.Count - 1; i >= 0; i--)
+        {
+            if (pageLeaves[i].Angle < 90f)
+                pageLeaves[i].transform.SetSiblingIndex(index++);
+        }
+
+        if (coverLeaf != null && coverLeaf.Angle < 90f)
+            coverLeaf.transform.SetSiblingIndex(index);
+    }
+
+    private void UpdateFit()
+    {
+        if (!IsOpen || bookRoot == null)
+            return;
+
+        Rect screen = ((RectTransform)canvasRoot).rect;
+        Vector2 book = bookRoot.sizeDelta;
+        float available = Mathf.Min((screen.width - 60f) / book.x, (screen.height - 90f) / book.y);
+        fitScale = Mathf.Clamp(available, 0.3f, 1f);
+
+        if (anim == WindowAnim.None)
+        {
+            bookRoot.localScale = Vector3.one * fitScale;
+            bookRoot.anchoredPosition = Vector2.zero;
+        }
+    }
+
+    private void UpdateIdle()
+    {
+        if (!IsOpen)
+            return;
+
+        if (ribbon != null && anim == WindowAnim.None)
+            ribbon.localEulerAngles = new Vector3(0f, 0f, Mathf.Sin(Time.unscaledTime * 1.3f) * 1.6f);
+
+        float alpha = 0.65f + 0.35f * Mathf.Sin(Time.unscaledTime * 4f);
+        for (int i = 0; i < listSlots.Count; i++)
+        {
+            Image glow = listSlots[i].glow;
+            if (glow != null && glow.enabled)
+                glow.color = new Color(1f, 1f, 1f, alpha);
+        }
+    }
+
+    private static float EaseOut(float x) => 1f - (1f - x) * (1f - x) * (1f - x);
+    private static float EaseInOut(float x) => x * x * (3f - 2f * x);
+
+    private static float EaseOutBack(float x)
+    {
+        const float c1 = 1.70158f;
+        const float c3 = c1 + 1f;
+        return 1f + c3 * Mathf.Pow(x - 1f, 3f) + c1 * Mathf.Pow(x - 1f, 2f);
+    }
 
     private void EnsureEventSystem()
     {
-        // sem EventSystem os botões não recebem clique
         if (FindAnyObjectByType<EventSystem>() != null)
             return;
 
@@ -214,33 +549,52 @@ public class PowerUI : MonoBehaviour
 
     private void BuildHud()
     {
-        // botão que abre a janela
-        Button openButton = NewButton("OpenButton", canvasRoot, openButtonLabel, 30, out _);
-        PlaceFixed(
-            (RectTransform)openButton.transform,
-            new Vector2(1f, 1f), new Vector2(1f, 1f),
-            new Vector2(-30f, -30f), new Vector2(300f, 80f)
-        );
+        Vector2 topRight = new Vector2(1f, 1f);
+
+        Button openButton = NewButton("OpenButton", canvasRoot, openButtonLabel, 32, out _);
+        PlaceFixed((RectTransform)openButton.transform, topRight, topRight, new Vector2(-30f, -30f), new Vector2(300f, 80f));
         openButton.onClick.AddListener(Open);
 
-        // barra de poderes
+        Image reagentPlate = NewImage("ReagentCounter", canvasRoot, new Color(0.09f, 0.06f, 0.05f, 0.92f), plainFrame);
+        PlaceFixed(reagentPlate.rectTransform, topRight, topRight, new Vector2(-30f, -122f), new Vector2(300f, 158f));
+        reagentPlate.raycastTarget = false;
+
+        hudReagentsText = NewText("Text", reagentPlate.transform, "", 25, new Color(1f, 0.93f, 0.75f), TextAnchor.MiddleLeft);
+        Stretch(hudReagentsText.rectTransform, 20f);
+        hudReagentsText.lineSpacing = 0.95f;
+        AddOutline(hudReagentsText);
+
+        BuildHotbar();
+    }
+
+    private void BuildHotbar()
+    {
         int count = powerManager.PowerCount;
         const float size = 110f;
         const float gap = 18f;
+        float inset = artSlots ? 15f : 9f;
 
         RectTransform bar = NewRect("Hotbar", canvasRoot);
         PlaceFixed(
             bar,
             new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
-            new Vector2(0f, 30f), new Vector2(Mathf.Max(1, count) * (size + gap), size)
+            new Vector2(0f, 42f), new Vector2(Mathf.Max(1, count) * (size + gap), size)
         );
+
+        Image plate = NewImage("Plate", bar, new Color(0.09f, 0.06f, 0.05f, 0.95f), plainFrame);
+        PlaceFixed(
+            plate.rectTransform,
+            new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
+            Vector2.zero, new Vector2(Mathf.Max(1, count) * (size + gap) + 24f, size + 36f)
+        );
+        plate.raycastTarget = false;
 
         for (int i = 0; i < count; i++)
         {
             int index = i;
             PowerData data = powerManager.GetPower(i);
 
-            Image border = NewImage("Slot" + (i + 1), bar, notReadyColor, slotSprite);
+            Image border = NewImage("Slot" + (i + 1), bar, SlotTint(false), slotSprite);
             float x = (i - (count - 1) / 2f) * (size + gap);
             PlaceFixed(
                 border.rectTransform,
@@ -253,28 +607,17 @@ public class PowerUI : MonoBehaviour
             button.transition = Selectable.Transition.None;
             button.onClick.AddListener(() => powerManager.TryUse(index));
 
-            Image background = NewImage("Bg", border.transform, new Color(0.10f, 0.08f, 0.06f));
-            Stretch(background.rectTransform, 6f);
-            background.raycastTarget = false;
-
-            bool hasIcon = data.icon != null;
-            Image icon = NewImage(
-                "Icon", border.transform,
-                hasIcon ? Color.white : new Color(0.55f, 0.25f, 0.12f),
-                data.icon
-            );
-            Stretch(icon.rectTransform, 12f);
-            icon.preserveAspect = true;
-            icon.raycastTarget = false;
-
-            if (!hasIcon)
+            if (!artSlots)
             {
-                Text fallback = NewText("NameFallback", border.transform, data.powerName, 16, Color.white, TextAnchor.MiddleCenter);
-                Stretch(fallback.rectTransform, 8f);
+                Image background = NewImage("Bg", border.transform, new Color(0.10f, 0.08f, 0.06f));
+                Stretch(background.rectTransform, 6f);
+                background.raycastTarget = false;
             }
 
-            Image overlay = NewImage("Cooldown", border.transform, new Color(0f, 0f, 0f, 0.65f), whiteSprite);
-            Stretch(overlay.rectTransform, 6f);
+            AddIcon(border.transform, data, inset, 16);
+
+            Image overlay = NewImage("Cooldown", border.transform, new Color(0f, 0f, 0f, 0.68f), whiteSprite);
+            Stretch(overlay.rectTransform, inset - 2f);
             overlay.type = Image.Type.Filled;
             overlay.fillMethod = Image.FillMethod.Radial360;
             overlay.fillOrigin = (int)Image.Origin360.Top;
@@ -282,17 +625,23 @@ public class PowerUI : MonoBehaviour
             overlay.fillAmount = 0f;
             overlay.raycastTarget = false;
 
-            Text cooldownText = NewText("CooldownText", border.transform, "", 34, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Text cooldownText = NewText("CooldownText", border.transform, "", 36, Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
             Stretch(cooldownText.rectTransform);
             AddOutline(cooldownText);
 
-            Text keyText = NewText("Key", border.transform, i < 9 ? (i + 1).ToString() : "", 22, readyColor, TextAnchor.LowerLeft, FontStyle.Bold);
-            Stretch(keyText.rectTransform, 8f);
-            AddOutline(keyText);
+            Text levelText = AddLevelBadge(border.transform, new Vector2(1f, 1f), new Vector2(10f, 10f));
 
-            Text levelText = NewText("Level", border.transform, "", 20, Color.white, TextAnchor.UpperRight, FontStyle.Bold);
-            Stretch(levelText.rectTransform, 8f);
-            AddOutline(levelText);
+            Image keyBadge = NewImage("KeyBadge", border.transform, new Color(0.30f, 0.22f, 0.14f), plainFrame);
+            PlaceFixed(
+                keyBadge.rectTransform,
+                new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f),
+                new Vector2(0f, -8f), new Vector2(40f, 40f)
+            );
+            keyBadge.raycastTarget = false;
+
+            Text keyText = NewText("Key", keyBadge.transform, i < 9 ? (i + 1).ToString() : "", 25, readyColor, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Stretch(keyText.rectTransform);
+            AddOutline(keyText);
 
             hotbarSlots.Add(new HotbarSlot
             {
@@ -306,120 +655,341 @@ public class PowerUI : MonoBehaviour
 
     private void BuildWindow()
     {
-        Vector2 topLeft = new Vector2(0f, 1f);
         Vector2 center = new Vector2(0.5f, 0.5f);
 
-        // fundo escurecido (também bloqueia cliques no resto do jogo)
-        Image dim = NewImage("Window", canvasRoot, new Color(0f, 0f, 0f, 0.65f));
+        Image dim = NewImage("Window", canvasRoot, new Color(0.04f, 0.02f, 0.02f, 0.78f));
         Stretch(dim.rectTransform);
         windowRoot = dim.gameObject;
+        windowGroup = windowRoot.AddComponent<CanvasGroup>();
 
-        Image panel = NewImage("Panel", windowRoot.transform, paperColor, panelSprite);
-        PlaceFixed(panel.rectTransform, center, center, Vector2.zero, new Vector2(1200f, 700f));
+        bool hasBook = panelSprite != null;
+        float aspect = hasBook ? panelSprite.rect.height / panelSprite.rect.width : 0.6f;
+        Vector2 bookSize = new Vector2(bookWidth, bookWidth * aspect);
 
-        Text title = NewText("Title", panel.transform, windowTitle, 40, inkColor, TextAnchor.MiddleLeft, FontStyle.Bold);
-        PlaceFixed(title.rectTransform, topLeft, topLeft, new Vector2(50f, -30f), new Vector2(520f, 60f));
+        bookRoot = NewRect("Book", windowRoot.transform);
+        PlaceFixed(bookRoot, center, center, Vector2.zero, bookSize);
 
-        Text hint = NewText("Hint", panel.transform, closeHint, 20, inkColor, TextAnchor.MiddleLeft);
-        PlaceFixed(hint.rectTransform, Vector2.zero, Vector2.zero, new Vector2(50f, 25f), new Vector2(520f, 40f));
+        closedOffsetX = coverSprite != null ? -spineX * 0.5f * bookWidth : 0f;
 
-        Button closeButton = NewButton("CloseButton", panel.transform, "X", 32, out _);
+        if (shadowSprite != null)
+        {
+            Image shadowImage = NewImage("Shadow", bookRoot, new Color(1f, 1f, 1f, 0.8f), shadowSprite);
+            PlaceFixed(shadowImage.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0f, 6f), new Vector2(bookSize.x * 1.02f, 110f));
+            shadowImage.raycastTarget = false;
+            shadow = shadowImage.rectTransform;
+        }
+
+        leftHalf = NewBookHalf("LeftHalf", 0f, spineX);
+        NewBookHalf("RightHalf", spineX, 1f);
+
+        Sprite coverBack = coverInsideSprite != null ? coverInsideSprite : leftHalf.sprite;
+        Sprite lastBack = coverBack;
+        Sprite underRight = null;
+
+        bool hasPages = coverSprite != null && flippingPages > 0
+            && writtenPageFronts.Length > 0 && writtenPageBacks.Length > 0;
+
+        if (hasPages)
+        {
+            lastBack = PickPage(writtenPageBacks, flippingPages - 1, null);
+            underRight = PickPage(writtenPageFronts, flippingPages, null);
+        }
+
+        if (coverSprite != null)
+        {
+            inkLeft = NewInkPage("InkLeft", 0f, spineX, lastBack);
+            inkRight = NewInkPage("InkRight", spineX, 1f, underRight);
+        }
+
+        leavesRoot = NewRect("Leaves", bookRoot);
+        Stretch(leavesRoot);
+
+        if (coverSprite != null)
+        {
+            if (hasPages)
+            {
+                for (int i = 0; i < flippingPages; i++)
+                {
+                    Sprite front = PickPage(writtenPageFronts, i, null);
+                    Sprite back = PickPage(writtenPageBacks, i, null);
+                    pageLeaves.Add(NewLeaf("Page" + (i + 1), front, back));
+                }
+            }
+
+            coverLeaf = NewLeaf("Cover", coverSprite, coverBack);
+        }
+
+        RectTransform pages = NewRect("Pages", bookRoot);
+        Stretch(pages);
+        pagesGroup = pages.gameObject.AddComponent<CanvasGroup>();
+
+        RectTransform left = NewPage("LeftPage", pages, leftPage);
+        RectTransform right = NewPage("RightPage", pages, rightPage);
+        BuildPowerList(left);
+        BuildDetail(right);
+
+        RectTransform decor = NewRect("Decor", bookRoot);
+        Stretch(decor);
+        decorGroup = decor.gameObject.AddComponent<CanvasGroup>();
+
+        if (ribbonSprite != null)
+        {
+            Image ribbonImage = NewImage("Ribbon", decor, Color.white, ribbonSprite);
+            float ribbonWidth = 72f;
+            float ribbonHeight = ribbonWidth * ribbonSprite.rect.height / ribbonSprite.rect.width;
+            ribbonRestY = 14f;
+            PlaceFixed(ribbonImage.rectTransform, new Vector2(spineX, 1f), new Vector2(0.5f, 1f), new Vector2(0f, ribbonRestY), new Vector2(ribbonWidth, ribbonHeight));
+            ribbonImage.raycastTarget = false;
+            ribbon = ribbonImage.rectTransform;
+        }
+
+        Button closeButton = NewButton("CloseButton", decor, "X", 30, out _);
         PlaceFixed(
             (RectTransform)closeButton.transform,
-            new Vector2(1f, 1f), new Vector2(1f, 1f),
-            new Vector2(-20f, -20f), new Vector2(60f, 60f)
+            new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
+            new Vector2(-104f, -96f), new Vector2(56f, 56f)
         );
         closeButton.onClick.AddListener(Close);
-
-        BuildPowerList(panel.transform);
-        BuildDetail(panel.transform);
     }
 
-    private void BuildPowerList(Transform parent)
+    private BookLeaf NewLeaf(string objectName, Sprite frontSprite, Sprite backSprite)
     {
-        Vector2 topLeft = new Vector2(0f, 1f);
+        RectTransform rect = NewRect(objectName, leavesRoot);
+        rect.anchorMin = new Vector2(spineX, 0f);
+        rect.anchorMax = new Vector2(1f, 1f);
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
 
-        RectTransform grid = NewRect("PowerList", parent);
-        PlaceFixed(grid, topLeft, topLeft, new Vector2(50f, -110f), new Vector2(520f, 520f));
+        BookLeaf leaf = rect.gameObject.AddComponent<BookLeaf>();
+        leaf.SetSprites(frontSprite, backSprite);
+        leaf.CameraDistance = perspective;
+        leaf.raycastTarget = false;
+        return leaf;
+    }
+
+    private void ApplyShadow(float openAmount)
+    {
+        if (shadow == null)
+            return;
+
+        float closedWidth = bookRoot.sizeDelta.x * (1f - spineX);
+        float width = Mathf.Lerp(closedWidth, bookRoot.sizeDelta.x, openAmount) * 1.02f;
+        float x = Mathf.Lerp(bookRoot.sizeDelta.x * spineX * 0.5f, 0f, openAmount);
+        shadow.sizeDelta = new Vector2(width, shadow.sizeDelta.y);
+        shadow.anchoredPosition = new Vector2(x, shadow.anchoredPosition.y);
+    }
+
+    private Image NewInkPage(string objectName, float fromX, float toX, Sprite sprite)
+    {
+        if (sprite == null)
+            return null;
+
+        Image image = NewImage(objectName, bookRoot, Color.white, sprite);
+        RectTransform rect = image.rectTransform;
+        rect.anchorMin = new Vector2(fromX, 0f);
+        rect.anchorMax = new Vector2(toX, 1f);
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    private static void SetInk(Image ink, float alpha, bool visible)
+    {
+        if (ink == null)
+            return;
+
+        ink.enabled = visible && alpha > 0.001f;
+        ink.color = new Color(1f, 1f, 1f, alpha);
+    }
+
+    private Image NewBookHalf(string objectName, float fromX, float toX)
+    {
+        Sprite half = null;
+
+        if (panelSprite != null)
+        {
+            Rect r = panelSprite.textureRect;
+            half = Sprite.Create(
+                panelSprite.texture,
+                new Rect(r.x + r.width * fromX, r.y, r.width * (toX - fromX), r.height),
+                new Vector2(0.5f, 0.5f),
+                panelSprite.pixelsPerUnit
+            );
+        }
+
+        Image image = NewImage(objectName, bookRoot, half != null ? Color.white : paperColor, half);
+        RectTransform rect = image.rectTransform;
+        rect.anchorMin = new Vector2(fromX, 0f);
+        rect.anchorMax = new Vector2(toX, 1f);
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    private void BuildPowerList(RectTransform page)
+    {
+        Vector2 top = new Vector2(0.5f, 1f);
+
+        Text title = NewText("Title", page, windowTitle, 48, inkColor, TextAnchor.MiddleCenter, FontStyle.Bold, font);
+        PlaceTop(title.rectTransform, 0f, 62f);
+
+        AddDivider(page, -60f);
+
+        const float cell = 128f;
+        const float spacing = 22f;
+        const int columns = 3;
+        float gridWidth = columns * cell + (columns - 1) * spacing;
+        float inset = artSlots ? 17f : 9f;
+
+        RectTransform grid = NewRect("PowerList", page);
+        PlaceFixed(grid, top, top, new Vector2(0f, -94f), new Vector2(gridWidth, gridWidth));
 
         GridLayoutGroup layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-        layout.cellSize = new Vector2(140f, 140f);
-        layout.spacing = new Vector2(24f, 24f);
+        layout.cellSize = new Vector2(cell, cell);
+        layout.spacing = new Vector2(spacing, spacing);
         layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        layout.constraintCount = 3;
+        layout.constraintCount = columns;
+        layout.childAlignment = TextAnchor.UpperCenter;
 
-        for (int i = 0; i < powerManager.PowerCount; i++)
+        int total = Mathf.Max(bookSlots, powerManager.PowerCount);
+
+        for (int i = 0; i < total; i++)
         {
+            if (i >= powerManager.PowerCount)
+            {
+                Color lockedTint = artSlots ? new Color(0.62f, 0.55f, 0.48f, 0.55f) : new Color(0.45f, 0.36f, 0.25f, 0.45f);
+                Image empty = NewImage("Locked" + i, grid, lockedTint, slotSprite);
+                empty.raycastTarget = false;
+
+                Text mark = NewText("Mark", empty.transform, "?", 44, artSlots ? new Color(0.85f, 0.75f, 0.55f, 0.6f) : new Color(0.30f, 0.21f, 0.13f, 0.55f), TextAnchor.MiddleCenter, FontStyle.Bold);
+                Stretch(mark.rectTransform);
+                gridCells.Add(empty.rectTransform);
+                continue;
+            }
+
             int index = i;
             PowerData data = powerManager.GetPower(i);
 
-            Image border = NewImage("Power" + i, grid, notReadyColor, slotSprite);
+            Image border = NewImage("Power" + i, grid, Color.white, slotSprite);
             Button button = border.gameObject.AddComponent<Button>();
             button.targetGraphic = border;
+            ColorBlock colors = button.colors;
+            colors.normalColor = new Color(0.86f, 0.86f, 0.86f);
+            colors.highlightedColor = Color.white;
+            colors.selectedColor = Color.white;
+            colors.pressedColor = new Color(0.7f, 0.7f, 0.7f);
+            button.colors = colors;
             button.onClick.AddListener(() => SelectPower(index));
 
-            bool hasIcon = data.icon != null;
-            Image icon = NewImage(
-                "Icon", border.transform,
-                hasIcon ? Color.white : new Color(0.55f, 0.25f, 0.12f),
-                data.icon
-            );
-            Stretch(icon.rectTransform, 10f);
-            icon.preserveAspect = true;
-            icon.raycastTarget = false;
-
-            if (!hasIcon)
+            if (!artSlots)
             {
-                Text fallback = NewText("NameFallback", border.transform, data.powerName, 18, Color.white, TextAnchor.MiddleCenter);
-                Stretch(fallback.rectTransform, 10f);
+                Image background = NewImage("Bg", border.transform, new Color(0.10f, 0.08f, 0.06f));
+                Stretch(background.rectTransform, 6f);
+                background.raycastTarget = false;
             }
 
-            Text levelText = NewText("Level", border.transform, "", 22, Color.white, TextAnchor.LowerRight, FontStyle.Bold);
-            Stretch(levelText.rectTransform, 10f);
-            AddOutline(levelText);
+            AddIcon(border.transform, data, inset, 18);
 
-            listSlots.Add(new ListSlot { border = border, levelText = levelText });
+            Image glow = null;
+            if (glowSprite != null)
+            {
+                glow = NewImage("Glow", border.transform, Color.white, glowSprite);
+                Stretch(glow.rectTransform, -16f);
+                glow.raycastTarget = false;
+            }
+
+            Text levelText = AddLevelBadge(border.transform, new Vector2(1f, 0f), new Vector2(10f, -10f));
+
+            listSlots.Add(new ListSlot { border = border, glow = glow, levelText = levelText });
+            gridCells.Add(border.rectTransform);
         }
+
+        Text reagentsHeader = NewText("ReagentsTitle", page, reagentsTitle, 32, inkColor, TextAnchor.MiddleCenter, FontStyle.Bold, font);
+        PlaceTop(reagentsHeader.rectTransform, -540f, 38f);
+
+        bookReagentsText = NewText("Reagents", page, "", 27, inkColor, TextAnchor.UpperCenter);
+        PlaceTop(bookReagentsText.rectTransform, -580f, 76f);
+
+        Text hint = NewText("Hint", page, closeHint, 22, new Color(inkColor.r, inkColor.g, inkColor.b, 0.75f), TextAnchor.MiddleCenter, FontStyle.Italic);
+        PlaceFixed(hint.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(500f, 30f));
     }
 
-    private void BuildDetail(Transform parent)
+    private void BuildDetail(RectTransform page)
     {
-        Vector2 topLeft = new Vector2(0f, 1f);
+        Vector2 top = new Vector2(0.5f, 1f);
 
-        RectTransform detail = NewRect("Detail", parent);
-        PlaceFixed(detail, topLeft, topLeft, new Vector2(620f, -40f), new Vector2(530f, 620f));
+        levelLabel = NewText("LevelLabel", page, "", 26, inkColor, TextAnchor.MiddleCenter, FontStyle.Italic);
+        PlaceTop(levelLabel.rectTransform, 0f, 34f);
 
-        levelLabel = NewText("LevelLabel", detail, "", 28, inkColor, TextAnchor.MiddleCenter);
-        PlaceFixed(levelLabel.rectTransform, topLeft, topLeft, new Vector2(0f, 0f), new Vector2(530f, 36f));
+        nameText = NewText("Name", page, "", 50, inkColor, TextAnchor.MiddleCenter, FontStyle.Bold, font);
+        PlaceTop(nameText.rectTransform, -30f, 64f);
 
-        nameText = NewText("Name", detail, "", 46, inkColor, TextAnchor.MiddleCenter, FontStyle.Bold);
-        PlaceFixed(nameText.rectTransform, topLeft, topLeft, new Vector2(0f, -36f), new Vector2(530f, 64f));
+        AddDivider(page, -94f);
 
-        loreText = NewText("Lore", detail, "", 22, inkColor, TextAnchor.UpperCenter, FontStyle.Italic);
-        PlaceFixed(loreText.rectTransform, topLeft, topLeft, new Vector2(0f, -115f), new Vector2(530f, 120f));
+        descText = NewText("Description", page, "", DescriptionSize, inkColor, TextAnchor.UpperCenter);
+        descText.lineSpacing = 0.95f;
 
-        descText = NewText("Description", detail, "", 24, inkColor, TextAnchor.UpperCenter);
-        PlaceFixed(descText.rectTransform, topLeft, topLeft, new Vector2(0f, -240f), new Vector2(530f, 90f));
+        loreText = NewText("Lore", page, "", LoreSize, new Color(inkColor.r, inkColor.g, inkColor.b, 0.72f), TextAnchor.UpperCenter, FontStyle.Italic);
+        loreText.lineSpacing = 0.95f;
 
-        Image statsBox = NewImage("StatsBox", detail, new Color(0.35f, 0.25f, 0.12f, 0.15f));
-        PlaceFixed(statsBox.rectTransform, topLeft, topLeft, new Vector2(0f, -340f), new Vector2(530f, 190f));
+        statsBox = boxSprite != null
+            ? NewImage("StatsBox", page, Color.white, boxSprite)
+            : NewImage("StatsBox", page, new Color(0.40f, 0.26f, 0.12f, 0.14f));
         statsBox.raycastTarget = false;
 
-        statsText = NewText("Stats", statsBox.transform, "", 25, inkColor, TextAnchor.UpperLeft);
-        Stretch(statsText.rectTransform, 14f);
+        statsText = NewText("Stats", statsBox.transform, "", StatsSize, inkColor, TextAnchor.UpperLeft);
+        Stretch(statsText.rectTransform, 22f);
 
-        upgradeButton = NewButton("UpgradeButton", detail, upgradeButtonLabel, 30, out upgradeLabel);
-        PlaceFixed(
-            (RectTransform)upgradeButton.transform,
-            topLeft, topLeft,
-            new Vector2(135f, -545f), new Vector2(260f, 70f)
-        );
+        upgradeButton = NewButton("UpgradeButton", page, upgradeButtonLabel, 32, out upgradeLabel);
+        PlaceFixed((RectTransform)upgradeButton.transform, top, top, new Vector2(0f, UpgradeButtonY), new Vector2(290f, 76f));
         upgradeButton.onClick.AddListener(() => powerManager.TryUpgrade(selectedIndex));
     }
 
-    // ------------------------------------------------------------------
-    // Atualização da interface
-    // ------------------------------------------------------------------
+    private const int DescriptionSize = 29;
+    private const int LoreSize = 25;
+    private const int StatsSize = 27;
+    private const float DetailTop = -122f;
+    private const float UpgradeButtonY = -584f;
+
+    private void LayoutDetail()
+    {
+        float limit = UpgradeButtonY - 16f;
+
+        for (int shrink = 0; shrink <= 6; shrink++)
+        {
+            descText.fontSize = DescriptionSize - shrink;
+            loreText.fontSize = LoreSize - shrink;
+            statsText.fontSize = StatsSize - Mathf.Min(shrink, 3);
+
+            float y = DetailTop;
+            y = PlaceFlow(descText, y, 6f) - 12f;
+            y = string.IsNullOrEmpty(loreText.text) ? y : PlaceFlow(loreText, y, 22f) - 18f;
+
+            float statsHeight = statsText.preferredHeight + 44f;
+            PlaceTop(statsBox.rectTransform, y, statsHeight);
+
+            if (y - statsHeight >= limit)
+                return;
+        }
+    }
+
+    private static float PlaceFlow(Text text, float y, float sideInset)
+    {
+        PlaceTop(text.rectTransform, y, 10f, sideInset);
+        float height = text.preferredHeight;
+        text.rectTransform.sizeDelta = new Vector2(-2f * sideInset, height);
+        return y - height;
+    }
+
+    private Color SlotTint(bool ready)
+    {
+        if (artSlots)
+            return ready ? Color.white : new Color(0.5f, 0.5f, 0.5f);
+
+        return ready ? readyColor : notReadyColor;
+    }
 
     private void UpdateHotbar()
     {
@@ -430,10 +1000,17 @@ public class PowerUI : MonoBehaviour
             float total = Mathf.Max(0.01f, powerManager.GetCooldown(i));
             bool ready = remaining <= 0f;
 
+            if (ready && !slot.wasReady)
+                slot.pulse = 1f;
+            slot.wasReady = ready;
+
+            slot.pulse = Mathf.Max(0f, slot.pulse - Time.unscaledDeltaTime * 4f);
+            slot.border.rectTransform.localScale = Vector3.one * (1f + 0.15f * slot.pulse);
+
             slot.cooldownOverlay.enabled = !ready;
             slot.cooldownOverlay.fillAmount = ready ? 0f : Mathf.Clamp01(remaining / total);
-            slot.cooldownText.text = ready ? "" : remaining.ToString("0.0");
-            slot.border.color = ready ? readyColor : notReadyColor;
+            slot.cooldownText.text = ready ? "" : remaining.ToString(remaining >= 10f ? "0" : "0.0");
+            slot.border.color = SlotTint(ready);
         }
     }
 
@@ -449,15 +1026,48 @@ public class PowerUI : MonoBehaviour
     private void RefreshAll()
     {
         for (int i = 0; i < hotbarSlots.Count; i++)
-            hotbarSlots[i].levelText.text = "Lv" + powerManager.GetLevel(i);
+            hotbarSlots[i].levelText.text = "Nv " + powerManager.GetLevel(i);
 
         for (int i = 0; i < listSlots.Count; i++)
         {
-            listSlots[i].levelText.text = "Lv" + powerManager.GetLevel(i);
-            listSlots[i].border.color = i == selectedIndex ? readyColor : notReadyColor;
+            ListSlot slot = listSlots[i];
+            bool selected = i == selectedIndex;
+            slot.levelText.text = "Nv " + powerManager.GetLevel(i);
+
+            if (slot.glow != null)
+                slot.glow.enabled = selected;
+            else
+                slot.border.color = selected ? readyColor : notReadyColor;
         }
 
         RefreshDetail();
+    }
+
+    private void RefreshReagents()
+    {
+        if (hudReagentsText != null)
+            hudReagentsText.text = ReagentList(true, "\n");
+
+        if (bookReagentsText != null)
+            bookReagentsText.text = ReagentList(false, "     ");
+    }
+
+    private string ReagentList(bool onDark, string separator)
+    {
+        string result = "";
+
+        for (int i = 0; i < AllReagents.Length; i++)
+        {
+            ReagentType type = AllReagents[i];
+            int have = Inventory != null ? Inventory.GetQuantity(type) : 0;
+
+            if (i > 0)
+                result += (!onDark && i % 2 == 0) ? "\n" : separator;
+
+            result += "<color=" + ReagentColor(type, onDark) + ">" + ReagentName(type) + "</color>  " + have;
+        }
+
+        return result;
     }
 
     private void RefreshDetail()
@@ -468,21 +1078,22 @@ public class PowerUI : MonoBehaviour
         int i = selectedIndex;
         PowerData data = powerManager.GetPower(i);
         int level = powerManager.GetLevel(i);
+        bool max = powerManager.IsMaxLevel(i);
 
-        levelLabel.text = "Nv " + level;
+        levelLabel.text = "Nível " + level + " de " + data.maxLevel;
         nameText.text = data.powerName;
         loreText.text = data.lore;
         descText.text = data.description;
 
         string stats =
-            "Dano: " + Format(data.GetDamage(level)) +
-            (powerManager.IsMaxLevel(i) ? "" : "  →  " + Format(data.GetDamage(level + 1))) + "\n" +
-            "Recarga: " + Format(data.GetCooldown(level)) + "s" +
-            (powerManager.IsMaxLevel(i) ? "" : "  →  " + Format(data.GetCooldown(level + 1)) + "s") + "\n";
+            "Dano:  <b>" + Format(data.GetDamage(level)) + "</b>" +
+            (max ? "" : "   →   " + Format(data.GetDamage(level + 1))) + "\n" +
+            "Recarga:  <b>" + Format(data.GetCooldown(level)) + "s</b>" +
+            (max ? "" : "   →   " + Format(data.GetCooldown(level + 1)) + "s") + "\n";
 
-        if (powerManager.IsMaxLevel(i))
+        if (max)
         {
-            stats += "\n" + maxLevelLabel + "!";
+            stats += "<b>" + maxLevelLabel + "!</b>";
             upgradeButton.interactable = false;
             upgradeLabel.text = maxLevelLabel;
         }
@@ -490,7 +1101,7 @@ public class PowerUI : MonoBehaviour
         {
             powerManager.GetUpgradeCost(i, out int first, out int second);
 
-            stats += "Custo do próximo nível:\n";
+            stats += "<i>Custo do próximo nível:</i>\n";
 
             if (data.firstReagent == data.secondReagent)
             {
@@ -507,14 +1118,15 @@ public class PowerUI : MonoBehaviour
         }
 
         statsText.text = stats;
+        LayoutDetail();
     }
 
     private string CostLine(ReagentType type, int needed)
     {
-        int have = powerManager.Inventory != null ? powerManager.Inventory.GetQuantity(type) : 0;
-        string color = have >= needed ? "#2E6B2E" : "#B00020";
+        int have = Inventory != null ? Inventory.GetQuantity(type) : 0;
+        string color = have >= needed ? "#2E6B2E" : "#A01828";
 
-        return "<color=" + color + ">   " + needed + "x " + ReagentName(type) +
+        return "<color=" + color + ">   • " + needed + " " + ReagentName(type) +
                "  (você tem " + have + ")</color>";
     }
 
@@ -530,14 +1142,83 @@ public class PowerUI : MonoBehaviour
         }
     }
 
+    private static string ReagentColor(ReagentType type, bool onDark)
+    {
+        switch (type)
+        {
+            case ReagentType.Sulfur: return onDark ? "#F2CF4A" : "#8A5A00";
+            case ReagentType.Mercury: return onDark ? "#C9D6E2" : "#3F4E5E";
+            case ReagentType.Salt: return onDark ? "#F4EFE6" : "#6B5A45";
+            case ReagentType.Dew: return onDark ? "#7FD8FF" : "#17607E";
+            default: return onDark ? "#FFFFFF" : "#000000";
+        }
+    }
+
     private static string Format(float value)
     {
         return value.ToString("0.#");
     }
 
-    // ------------------------------------------------------------------
-    // Ajudantes para criar elementos de UI
-    // ------------------------------------------------------------------
+    private void AddIcon(Transform slot, PowerData data, float inset, int fallbackFontSize)
+    {
+        bool hasIcon = data.icon != null;
+
+        Image icon = NewImage(
+            "Icon", slot,
+            hasIcon ? Color.white : new Color(0.55f, 0.25f, 0.12f),
+            data.icon
+        );
+        Stretch(icon.rectTransform, inset);
+        icon.preserveAspect = true;
+        icon.raycastTarget = false;
+
+        if (!hasIcon)
+        {
+            Text fallback = NewText("NameFallback", slot, data.powerName, fallbackFontSize, Color.white, TextAnchor.MiddleCenter);
+            Stretch(fallback.rectTransform, inset);
+            AddOutline(fallback);
+        }
+    }
+
+    private Text AddLevelBadge(Transform slot, Vector2 corner, Vector2 offset)
+    {
+        Image badge = NewImage("LevelBadge", slot, new Color(0.22f, 0.14f, 0.09f), plainFrame);
+        PlaceFixed(badge.rectTransform, corner, corner, offset, new Vector2(72f, 38f));
+        badge.raycastTarget = false;
+
+        Text text = NewText("Level", badge.transform, "", 26, readyColor, TextAnchor.MiddleCenter, FontStyle.Bold);
+        Stretch(text.rectTransform);
+        text.horizontalOverflow = HorizontalWrapMode.Overflow;
+        AddOutline(text);
+        return text;
+    }
+
+    private void AddDivider(RectTransform page, float y)
+    {
+        Vector2 top = new Vector2(0.5f, 1f);
+
+        if (dividerSprite != null)
+        {
+            Image ornament = NewImage("Divider", page, Color.white, dividerSprite);
+            PlaceFixed(ornament.rectTransform, top, top, new Vector2(0f, y), new Vector2(340f, 30f));
+            ornament.raycastTarget = false;
+            return;
+        }
+
+        Image line = NewImage("Divider", page, new Color(inkColor.r, inkColor.g, inkColor.b, 0.35f));
+        PlaceTop(line.rectTransform, y - 12f, 3f, 70f);
+        line.raycastTarget = false;
+    }
+
+    private RectTransform NewPage(string objectName, Transform parent, Rect area)
+    {
+        RectTransform page = NewRect(objectName, parent);
+        page.anchorMin = new Vector2(area.xMin, area.yMin);
+        page.anchorMax = new Vector2(area.xMax, area.yMax);
+        page.offsetMin = Vector2.zero;
+        page.offsetMax = Vector2.zero;
+        return page;
+    }
 
     private RectTransform NewRect(string objectName, Transform parent)
     {
@@ -552,16 +1233,20 @@ public class PowerUI : MonoBehaviour
         Image image = rect.gameObject.AddComponent<Image>();
         image.color = color;
         image.sprite = sprite;
+
+        if (sprite != null && sprite.border.sqrMagnitude > 0f)
+            image.type = Image.Type.Sliced;
+
         return image;
     }
 
     private Text NewText(
         string objectName, Transform parent, string content, int fontSize,
-        Color color, TextAnchor anchor, FontStyle style = FontStyle.Normal)
+        Color color, TextAnchor anchor, FontStyle style = FontStyle.Normal, Font textFont = null)
     {
         RectTransform rect = NewRect(objectName, parent);
         Text text = rect.gameObject.AddComponent<Text>();
-        text.font = font;
+        text.font = textFont != null ? textFont : bodyFont;
         text.text = content;
         text.fontSize = fontSize;
         text.fontStyle = style;
@@ -576,12 +1261,23 @@ public class PowerUI : MonoBehaviour
 
     private Button NewButton(string objectName, Transform parent, string label, int fontSize, out Text labelText)
     {
-        Image image = NewImage(objectName, parent, buttonColor, buttonSprite);
+        Image image = NewImage(objectName, parent, artButtons ? Color.white : buttonColor, buttonSprite);
         Button button = image.gameObject.AddComponent<Button>();
         button.targetGraphic = image;
 
-        labelText = NewText("Label", image.transform, label, fontSize, new Color(1f, 0.93f, 0.75f), TextAnchor.MiddleCenter, FontStyle.Bold);
+        if (artButtons)
+        {
+            ColorBlock colors = button.colors;
+            colors.normalColor = new Color(0.92f, 0.92f, 0.92f);
+            colors.highlightedColor = Color.white;
+            colors.pressedColor = new Color(0.72f, 0.72f, 0.72f);
+            colors.disabledColor = new Color(0.55f, 0.5f, 0.5f, 0.75f);
+            button.colors = colors;
+        }
+
+        labelText = NewText("Label", image.transform, label, fontSize, new Color(1f, 0.93f, 0.75f), TextAnchor.MiddleCenter, FontStyle.Bold, font);
         Stretch(labelText.rectTransform);
+        AddOutline(labelText);
 
         return button;
     }
@@ -599,6 +1295,15 @@ public class PowerUI : MonoBehaviour
         rect.anchorMax = Vector2.one;
         rect.offsetMin = new Vector2(inset, inset);
         rect.offsetMax = new Vector2(-inset, -inset);
+    }
+
+    private static void PlaceTop(RectTransform rect, float y, float height, float sideInset = 0f)
+    {
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(1f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = new Vector2(0f, y);
+        rect.sizeDelta = new Vector2(-2f * sideInset, height);
     }
 
     private static void PlaceFixed(RectTransform rect, Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 size)
