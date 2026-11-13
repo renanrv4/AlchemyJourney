@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 7d1aeffe458f4adeb6262764069d29b6
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Crimson Text
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 6d79e0750ce84ef79031120aee722fa9, type: 3}
+  - {fileID: 12800000, guid: 0ff1a368b6b6457098b313487e12995f, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
