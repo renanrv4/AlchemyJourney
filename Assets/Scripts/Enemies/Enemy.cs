@@ -7,6 +7,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] protected float baseHealth = 100f;
     [SerializeField] protected float moveSpeed = 2f;
     [SerializeField] protected int contactDamage = 10;
+    [Tooltip("Peso do inimigo. Leve = o jogador consegue empurrar os inimigos em vez de travar neles.")]
+    [SerializeField] private float bodyMass = 1f;
 
     [Header("Reagent Drops")]
     [SerializeField] private ReagentDrop[] reagentDrops;
@@ -33,6 +35,7 @@ public class Enemy : MonoBehaviour
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
         rb = GetComponent<Rigidbody2D>();
+        rb.mass = bodyMass;
 
         if (playerObject != null)
             player = playerObject.transform;
@@ -48,7 +51,10 @@ public class Enemy : MonoBehaviour
     protected virtual void FixedUpdate()
     {
         if (player == null || isDead)
+        {
+            if (rb != null) rb.linearVelocity = Vector2.zero;
             return;
+        }
 
         MoveTowardsPlayer();
     }
@@ -58,9 +64,8 @@ public class Enemy : MonoBehaviour
         Vector2 direction =
             ((Vector2)player.position - rb.position).normalized;
 
-        rb.MovePosition(
-            rb.position + direction * moveSpeed * Time.fixedDeltaTime
-        );
+        // velocidade fisica: o motor resolve a colisao com o jogador e com outros inimigos
+        rb.linearVelocity = direction * moveSpeed;
     }
 
     public virtual void TakeDamage(float amount)
@@ -70,6 +75,7 @@ public class Enemy : MonoBehaviour
 
         currentHealth -= amount;
         StartHitFlash();
+        Sound.Play(currentHealth <= 0f ? "slime_die" : "slime_hit");
 
         if (currentHealth <= 0f)
             Die();
