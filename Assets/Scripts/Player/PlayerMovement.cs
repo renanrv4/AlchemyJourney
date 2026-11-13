@@ -7,6 +7,19 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f; // deixar est�tico por enquanto
 
+    [Header("Physics")]
+    [Tooltip("Peso do jogador. Bem maior que o dos inimigos, para eles nao conseguirem travar ou arrastar o personagem.")]
+    [SerializeField] private float bodyMass = 40f;
+
+    [Header("Walk Animation")]
+    [Tooltip("Distancia (unidades) percorrida a cada ciclo completo da animacao de andar. Menor = animacao mais rapida / pes menos deslizando.")]
+    [SerializeField] private float distancePerWalkCycle = 1.6f;
+    [Tooltip("Multiplicador da velocidade da animacao ao andar para cima (W / diagonais de costas). A capa balanca muito nessas poses, entao fica mais lenta. 1 = igual aos outros lados.")]
+    [Range(0.3f, 1f)]
+    [SerializeField] private float backWalkSpeedScale = 0.6f;
+    [Tooltip("Suaviza a troca de velocidade da animacao ao comecar/parar de andar.")]
+    [SerializeField] private float animSpeedSmoothing = 14f;
+
     [Header("AnimationState")]
     [SerializeField] private string sideState = "Player_Walk_Side";
     [SerializeField] private string frontState = "Player_Walk_Front";
@@ -38,14 +51,23 @@ public class PlayerMovement : MonoBehaviour
     private float heldTime;
     private string currentState = "";
     private float lastHorizontalDirection = 1f;
+    private readonly System.Collections.Generic.Dictionary<string, float> clipLengths = new System.Collections.Generic.Dictionary<string, float>();
+    private float animSpeed = 1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        rb.mass = bodyMass;
+
+        if (GetComponent<PlayerPushFeedback>() == null)
+            gameObject.AddComponent<PlayerPushFeedback>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         cam = Camera.main;
+
+        foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
+            clipLengths[clip.name] = clip.length;
 
         playerAttack = GetComponent<PlayerAttack>();
     }
@@ -94,7 +116,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         if (playerAttack != null)
-            playerAttack.SetFacingDirection(lastHorizontalDirection);
+            playerAttack.SetAimDirection(lastDirection);
         else
             Debug.LogWarning("PlayerAttack not found on " + gameObject.name);
 
@@ -117,8 +139,9 @@ public class PlayerMovement : MonoBehaviour
         }
 
         previousMovement = movement;
-        animator.speed = 1f;
         UpdateAnimation(isMoving ? movement : lastDirection, isMoving);
+        UpdateAnimationSpeed(isMoving);
+        UpdateFootsteps(isMoving);
     }
 
     private void FixedUpdate()
@@ -148,6 +171,44 @@ public class PlayerMovement : MonoBehaviour
         min = center - new Vector2(halfWidth, halfHeight) + cameraPadding;
         max = center + new Vector2(halfWidth, halfHeight) - cameraPadding;
         return true;
+    }
+
+    // O ciclo de andar precisa acompanhar a velocidade real: uma volta completa
+    // do clipe a cada distancePerWalkCycle unidades percorridas.
+    // um passo a cada meio ciclo de andar (2 passos por ciclo)
+    private float stepDistance;
+
+    private void UpdateFootsteps(bool moving)
+    {
+        if (!moving)
+        {
+            stepDistance = 0f;
+            return;
+        }
+
+        stepDistance += moveSpeed * movement.magnitude * Time.deltaTime;
+        if (stepDistance >= distancePerWalkCycle * 0.5f)
+        {
+            stepDistance = 0f;
+            Sound.Play("step");
+        }
+    }
+
+    private void UpdateAnimationSpeed(bool moving)
+    {
+        float target = 1f;
+
+        if (moving && distancePerWalkCycle > 0.01f && clipLengths.TryGetValue(currentState, out float length) && length > 0f)
+        {
+            float cycleTime = distancePerWalkCycle / Mathf.Max(0.01f, moveSpeed * movement.magnitude);
+            target = length / cycleTime;
+
+            if (currentState == backState || currentState == diagonalBackState)
+                target *= backWalkSpeedScale;
+        }
+
+        animSpeed = Mathf.Lerp(animSpeed, target, 1f - Mathf.Exp(-animSpeedSmoothing * Time.deltaTime));
+        animator.speed = animSpeed;
     }
 
     private void UpdateAnimation(Vector2 direction, bool moving)
