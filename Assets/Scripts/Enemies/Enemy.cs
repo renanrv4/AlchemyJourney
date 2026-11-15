@@ -19,7 +19,14 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float hitFlashDuration = 0.2f;
     [SerializeField, Range(0f, 1f)] private float hitFlashStrength = 0.75f;
 
+    [Header("Health Bar")]
+    [SerializeField] private bool showHealthBar = true;
+    [SerializeField] private float barWidth = 1f;
+    [SerializeField] private float barHeight = 0.12f;
+    [SerializeField] private float barOffset = 0.1f;
+
     protected float currentHealth;
+    private float maxHealth;
     protected Transform player;
 
     private bool isDead;
@@ -29,6 +36,9 @@ public class Enemy : MonoBehaviour
     private SpriteRenderer bodyRenderer;
     private SpriteRenderer flashRenderer;
     private float hitFlashTimer;
+    private Transform healthBar;
+    private SpriteRenderer healthBarFill;
+    private Collider2D bodyCollider;
 
     protected virtual void Start()
     {
@@ -45,6 +55,7 @@ public class Enemy : MonoBehaviour
         : 1f;
 
         currentHealth = baseHealth * healthMultiplier;
+        maxHealth = currentHealth;
         Debug.Log($"{gameObject.name} initialized with {currentHealth} health.");
     }
 
@@ -75,6 +86,8 @@ public class Enemy : MonoBehaviour
 
         currentHealth -= amount;
         StartHitFlash();
+        UpdateHealthBar();
+        DamageNumber.Spawn(transform.position + Vector3.up * 0.6f, amount, currentHealth <= 0f);
         Sound.Play(currentHealth <= 0f ? "slime_die" : "slime_hit");
 
         if (currentHealth <= 0f)
@@ -83,6 +96,8 @@ public class Enemy : MonoBehaviour
 
     protected virtual void LateUpdate()
     {
+        FollowHealthBar();
+
         if (flashRenderer == null || !flashRenderer.enabled)
             return;
 
@@ -102,12 +117,82 @@ public class Enemy : MonoBehaviour
         flashRenderer.flipY = bodyRenderer.flipY;
         flashRenderer.sortingLayerID = bodyRenderer.sortingLayerID;
         flashRenderer.sortingOrder = bodyRenderer.sortingOrder + 1;
+        Color tint = Color.Lerp(hitFlashColor, Color.white, Mathf.Clamp01((t - 0.55f) / 0.45f));
         flashRenderer.color = new Color(
-            hitFlashColor.r,
-            hitFlashColor.g,
-            hitFlashColor.b,
+            tint.r,
+            tint.g,
+            tint.b,
             hitFlashColor.a * alpha * bodyRenderer.color.a
         );
+    }
+
+    private static Sprite barSprite;
+
+    private static Sprite GetBarSprite()
+    {
+        if (barSprite == null)
+        {
+            Texture2D tex = new Texture2D(1, 1);
+            tex.SetPixel(0, 0, Color.white);
+            tex.Apply();
+            barSprite = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0f, 0.5f), 1f);
+        }
+
+        return barSprite;
+    }
+
+    private SpriteRenderer CreateBarPart(string partName, Color color, int order)
+    {
+        GameObject go = new GameObject(partName);
+        go.transform.SetParent(healthBar, false);
+
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = GetBarSprite();
+        sr.color = color;
+        sr.sortingLayerName = "Default";
+        sr.sortingOrder = order;
+
+        return sr;
+    }
+
+    private void UpdateHealthBar()
+    {
+        if (!showHealthBar)
+            return;
+
+        if (healthBar == null)
+        {
+            healthBar = new GameObject("HealthBar").transform;
+
+            SpriteRenderer back = CreateBarPart("Back", new Color(0f, 0f, 0f, 0.7f), 900);
+            back.transform.localPosition = new Vector3(-barWidth * 0.5f - 0.03f, 0f, 0f);
+            back.transform.localScale = new Vector3(barWidth + 0.06f, barHeight + 0.06f, 1f);
+
+            healthBarFill = CreateBarPart("Fill", new Color(0.85f, 0.15f, 0.15f, 1f), 901);
+            healthBarFill.transform.localPosition = new Vector3(-barWidth * 0.5f, 0f, 0f);
+        }
+
+        float ratio = Mathf.Clamp01(currentHealth / Mathf.Max(0.01f, maxHealth));
+        healthBarFill.transform.localScale = new Vector3(barWidth * ratio, barHeight, 1f);
+        FollowHealthBar();
+    }
+
+    private void FollowHealthBar()
+    {
+        if (healthBar == null)
+            return;
+
+        if (bodyCollider == null)
+            bodyCollider = GetComponentInChildren<Collider2D>();
+
+        float top = bodyCollider != null ? bodyCollider.bounds.max.y : transform.position.y;
+        healthBar.position = new Vector3(transform.position.x, top + barOffset, transform.position.z);
+    }
+
+    private void OnDestroy()
+    {
+        if (healthBar != null)
+            Destroy(healthBar.gameObject);
     }
 
     private void StartHitFlash()
@@ -118,7 +203,7 @@ public class Enemy : MonoBehaviour
         hitFlashTimer = hitFlashDuration;
         flashRenderer.enabled = true;
         flashRenderer.sprite = bodyRenderer.sprite;
-        flashRenderer.color = hitFlashColor;
+        flashRenderer.color = Color.white;
         flashRenderer.sharedMaterial.SetFloat("_Mix", hitFlashStrength);
     }
 
