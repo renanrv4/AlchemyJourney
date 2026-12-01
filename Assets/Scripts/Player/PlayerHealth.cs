@@ -1,30 +1,71 @@
+using System;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100f;
+    [Tooltip("Tempo invulnerável depois de levar dano (evita morrer instantaneamente cercado).")]
+    [SerializeField] private float invulnerabilityTime = 1f;
 
     public float CurrentHealth { get; private set; }
+    public float MaxHealth => maxHealth;
+    public bool IsDead => isDead;
+
+    // avisa a barra de vida / tela de fim de jogo
+    public event Action Changed;
+    public event Action Died;
 
     private bool isDead;
+    private float invulnerableUntil;
+    private SpriteRenderer spriteRenderer;
+
+    private void Start()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        PlayerHUD.Create(this);
+    }
+
+    // pisca enquanto está invulnerável
+    private void LateUpdate()
+    {
+        if (spriteRenderer == null)
+            return;
+
+        bool blinking = !isDead && Time.time < invulnerableUntil;
+        spriteRenderer.enabled = !blinking || Mathf.Repeat(Time.time * 12f, 1f) > 0.35f;
+    }
 
     private void Awake()
     {
         CurrentHealth = maxHealth;
     }
 
-    public void TakeDamage(float amount)
+    // devolve true se o dano foi aplicado (false se morto ou invulnerável)
+    public bool TakeDamage(float amount)
     {
-        if (isDead || amount <= 0f)
-            return;
+        if (isDead || amount <= 0f || Time.time < invulnerableUntil)
+            return false;
 
+        invulnerableUntil = Time.time + invulnerabilityTime;
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
 
         Debug.Log($"Player health: {CurrentHealth}/{maxHealth}");
         Sound.Play("player_hurt");
+        Changed?.Invoke();
 
         if (CurrentHealth <= 0f)
             Die();
+
+        return true;
+    }
+
+    public void Heal(float amount)
+    {
+        if (isDead || amount <= 0f)
+            return;
+
+        CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
+        Changed?.Invoke();
     }
 
     private void Die()
@@ -37,5 +78,6 @@ public class PlayerHealth : MonoBehaviour
             GameManager.Instance.EndGame();
 
         Debug.Log("Player defeated!");
+        Died?.Invoke();
     }
 }

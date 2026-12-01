@@ -11,9 +11,31 @@ public static class PlayFromMainMenu
     private const string PrefKey = "AlchemyJourney.PlayFromMainMenu";
     private const string MenuPath = "Tools/Play From Main Menu";
 
+    private const string GameScenePath = "Assets/Scenes/SampleScene.unity";
+
     static PlayFromMainMenu()
     {
         EditorApplication.delayCall += Apply;
+        EditorApplication.delayCall += OpenGameSceneIfUntitled;
+    }
+
+    // projeto recém-clonado abre numa cena vazia "Untitled": troca pela cena do jogo
+    private static void OpenGameSceneIfUntitled()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            return;
+
+        var active = EditorSceneManager.GetActiveScene();
+
+        if (!string.IsNullOrEmpty(active.path) || EditorSceneManager.sceneCount > 1)
+            return;
+
+        // cena vazia tem só a câmera padrão; se alguém montou algo nela, não descarta
+        if (active.rootCount > 2)
+            return;
+
+        if (AssetDatabase.LoadAssetAtPath<SceneAsset>(GameScenePath) != null)
+            EditorSceneManager.OpenScene(GameScenePath);
     }
 
     private static bool Enabled

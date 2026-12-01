@@ -307,15 +307,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a2fda2ff21010541b914be06b8a5b01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  attackInterval: 1.5
+  attackCooldown: 0.4
   attackState: SwordCut
-  damageDelay: 0.2
-  attackDuration: 0.6
+  attackDuration: 0.25
+  damageMoment: 0.3
   attackPivot: {fileID: 573289588}
   attackObject: {fileID: 538861054}
   attackAnimator: {fileID: 538861056}
   attackRenderer: {fileID: 538861057}
-  damage: 75
+  damage: 40
   enemyLayers:
     serializedVersion: 2
     m_Bits: 64
@@ -426,17 +426,77 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b07b8b19227f4d343ba49127415ea364, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefabs:
-  - {fileID: 5095424562367638809, guid: 0b0560f1e14e4474fae079c499d16f9f, type: 3}
-  - {fileID: 2129895935330673213, guid: eee10de0344a8e543a8251e6df7f681e, type: 3}
-  - {fileID: 5750014996200322603, guid: cabd62316fb8be541a3bd9cfd5e80196, type: 3}
-  initialSpawnInterval: 3
-  minimumSpawnInterval: 0.75
+  enemies:
+  - label: Slime comum
+    prefab: {fileID: 5095424562367638809, guid: 0b0560f1e14e4474fae079c499d16f9f, type: 3}
+    unlockTime: 0
+    startWeight: 5
+    weightPerMinute: -0.8
+    minWeight: 2
+    maxWeight: 5
+    allowInHordes: 1
+  - label: Slime rapido
+    prefab: {fileID: 2129895935330673213, guid: eee10de0344a8e543a8251e6df7f681e, type: 3}
+    unlockTime: 0
+    startWeight: 0.8
+    weightPerMinute: 0.5
+    minWeight: 0.5
+    maxWeight: 4
+    allowInHordes: 1
+  - label: Slime de Enxofre
+    prefab: {fileID: 5095424562367638809, guid: fab49df2059c436da2f44889fa059319, type: 3}
+    unlockTime: 15
+    startWeight: 0.5
+    weightPerMinute: 0.5
+    minWeight: 0.3
+    maxWeight: 3
+    allowInHordes: 1
+  - label: Slime tanque
+    prefab: {fileID: 5750014996200322603, guid: cabd62316fb8be541a3bd9cfd5e80196, type: 3}
+    unlockTime: 25
+    startWeight: 0.4
+    weightPerMinute: 0.6
+    minWeight: 0.3
+    maxWeight: 3.5
+    allowInHordes: 1
+  - label: Slime de Mercurio
+    prefab: {fileID: 2129895935330673213, guid: 12f63f95b37746a8b8a166eda16aa688, type: 3}
+    unlockTime: 30
+    startWeight: 0.4
+    weightPerMinute: 0.6
+    minWeight: 0.3
+    maxWeight: 3.5
+    allowInHordes: 1
+  - label: Slime de Orvalho
+    prefab: {fileID: 5095424562367638809, guid: 31da3f9558f8457a985688e5334d1f43, type: 3}
+    unlockTime: 40
+    startWeight: 0.3
+    weightPerMinute: 0.5
+    minWeight: 0.3
+    maxWeight: 3
+    allowInHordes: 0
+  startDelay: 2
+  startSpawnsPerMinute: 12
+  spawnsPerMinuteGrowth: 8
+  maxSpawnsPerMinute: 120
   initialMaxEnemies: 10
-  additionalEnemiesPerMinute: 3
-  absoluteMaxEnemies: 60
-  areaMin: {x: -8, y: -4}
-  areaMax: {x: 8, y: 4}
+  additionalEnemiesPerMinute: 6
+  absoluteMaxEnemies: 70
+  firstHordeTime: 75
+  hordeInterval: 50
+  hordeBaseSize: 4
+  hordeGrowthPerMinute: 2
+  hordeMaxSize: 25
+  miniBossPrefab: {fileID: 5750014996200322603, guid: 5a465927c30b4a8eb7840a00867bb165, type: 3}
+  firstMiniBossTime: 180
+  miniBossInterval: 240
+  streamDuringBoss: 0.4
+  edgeMargin: 1.5
+  spawnClearance: 0.6
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  recycleDistance: 22
 --- !u!4 &40696576
 Transform:
   m_ObjectHideFlags: 0

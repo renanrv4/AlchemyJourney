@@ -7,7 +7,7 @@ public class BasicEnemy : Enemy
     {
         baseHealth = 100f;
         moveSpeed = 2f;
-        contactDamage = 10;
+        contactDamage = 8;
 
         base.Start();
     }

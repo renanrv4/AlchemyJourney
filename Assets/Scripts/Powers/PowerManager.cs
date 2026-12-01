@@ -62,12 +62,33 @@ public class PowerManager : MonoBehaviour
         if (Keyboard.current == null)
             return;
 
-        // teclas 1 a 9 usam o poder do slot correspondente
+        // teclas 1 a 9 (ou teclado numérico) usam o poder do slot; Q, E, R, F também (perto do WASD)
         for (int i = 0; i < unlockedPowers.Count && i < 9; i++)
         {
-            if (Keyboard.current[Key.Digit1 + i].wasPressedThisFrame)
-                TryUse(unlockedPowers[i]);
+            bool pressed =
+                Keyboard.current[Key.Digit1 + i].wasPressedThisFrame ||
+                Keyboard.current[Key.Numpad1 + i].wasPressedThisFrame ||
+                (i < AltKeys.Length && Keyboard.current[AltKeys[i]].wasPressedThisFrame);
+
+            if (pressed)
+                TryUseSlot(i);
         }
+    }
+
+    private static readonly Key[] AltKeys = { Key.Q, Key.E, Key.R, Key.F };
+
+    // texto do atalho mostrado na barra: "1 Q", "2 E"...
+    public static string KeyLabel(int slot)
+    {
+        if (slot >= 9) return "";
+        string digit = (slot + 1).ToString();
+        return slot < AltKeys.Length ? digit + " " + AltKeys[slot] : digit;
+    }
+
+    // slot = posição na barra (ordem de compra), não a posição na lista de poderes
+    public bool TryUseSlot(int slot)
+    {
+        return slot >= 0 && slot < unlockedPowers.Count && TryUse(unlockedPowers[slot]);
     }
 
     // ---------- consultas (a interface usa estas) ----------
@@ -227,6 +248,7 @@ public class PowerManager : MonoBehaviour
 
         levels[index] = 1;
         Sound.Play("upgrade");
+        AnnounceLevel(index, "aprendido! Tecla " + KeyLabel(unlockedPowers.Count).Replace(" ", " ou ")); // ainda não entrou na lista
         unlockedPowers.Add(index);
         OnPowersChanged?.Invoke();
         return true;
@@ -245,6 +267,7 @@ public class PowerManager : MonoBehaviour
 
         levels[index]++;
         Sound.Play("upgrade");
+        AnnounceLevel(index, "nível " + levels[index] + "!");
 
         // se o novo cooldown for menor, o que falta nunca passa dele
         cooldownRemaining[index] = Mathf.Min(cooldownRemaining[index], GetCooldown(index));
@@ -267,11 +290,19 @@ public class PowerManager : MonoBehaviour
         }
 
         PowerEffect effect = Instantiate(data.effectPrefab, transform.position, Quaternion.identity);
+        effect.SetRadiusMultiplier(data.GetRadiusMultiplier(levels[index]));
         effect.Activate(transform, GetDamage(index));
 
         cooldownRemaining[index] = GetCooldown(index);
         Sound.Play(data.castSound);
         return true;
+    }
+
+    // texto sobre o personagem (aparece quando o livro fecha, porque o tempo está parado)
+    private void AnnounceLevel(int index, string suffix)
+    {
+        DamageNumber.SpawnText(transform.position + Vector3.up * 1.4f,
+            powers[index].powerName + " " + suffix, new Color(1f, 0.85f, 0.35f, 1f), 0.8f, 2f);
     }
 
     private bool IsValid(int index)

@@ -7,7 +7,7 @@ public class FastEnemy : Enemy
     {
         baseHealth = 60f;
         moveSpeed = 4f;
-        contactDamage = 5;
+        contactDamage = 4;
 
         base.Start();
     }

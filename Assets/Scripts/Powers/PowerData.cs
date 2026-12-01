@@ -23,6 +23,8 @@ public class PowerData : ScriptableObject
     public float cooldownReductionPerLevel = 0.3f;
     public float minCooldown = 2f;
     public int maxLevel = 10;
+    [Tooltip("Quanto a área cresce por nível (0.1 = +10% por nível).")]
+    public float radiusGrowthPerLevel = 0.1f;
 
     [Header("Custo de desbloqueio")]
     public int firstUnlockAmount = 5;
@@ -43,6 +45,11 @@ public class PowerData : ScriptableObject
     public float GetCooldown(int level)
     {
         return Mathf.Max(minCooldown, baseCooldown - cooldownReductionPerLevel * (level - 1));
+    }
+
+    public float GetRadiusMultiplier(int level)
+    {
+        return 1f + radiusGrowthPerLevel * Mathf.Max(0, level - 1);
     }
 
     // custo para sair de "level" e ir para "level + 1"

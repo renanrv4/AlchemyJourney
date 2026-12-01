@@ -1,4 +1,7 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Enemy : MonoBehaviour
@@ -9,10 +12,18 @@ public class Enemy : MonoBehaviour
     [SerializeField] protected int contactDamage = 10;
     [Tooltip("Peso do inimigo. Leve = o jogador consegue empurrar os inimigos em vez de travar neles.")]
     [SerializeField] private float bodyMass = 1f;
+    [Tooltip("Tempo mínimo entre dois danos de contato deste inimigo no jogador.")]
+    [SerializeField] private float contactCooldown = 0.6f;
+    [Tooltip("Quanto recua depois de machucar o jogador (dá espaço para respirar).")]
+    [SerializeField] private float contactRecoil = 7f;
 
     [Header("Reagent Drops")]
     [SerializeField] private ReagentDrop[] reagentDrops;
     [SerializeField] private GameObject reagentPickupPrefab;
+
+    [Header("Elixir (cura)")]
+    [Tooltip("Chance de soltar um Elixir que cura o jogador. Chefes sempre soltam 2.")]
+    [SerializeField, Range(0f, 1f)] private float elixirChance = 0.07f;
 
     [Header("Hit Flash")]
     [SerializeField] private Color hitFlashColor = new Color(1f, 0.12f, 0.1f, 1f);
@@ -29,8 +40,23 @@ public class Enemy : MonoBehaviour
     private float maxHealth;
     protected Transform player;
 
+    // todos os inimigos vivos (o spawner usa para contar e reposicionar)
+    public static readonly List<Enemy> Active = new List<Enemy>();
+    public event Action<Enemy> Died;
+
+    // < 1 = recebe menos dano (armadura)
+    protected float damageTakenMultiplier = 1f;
+    // false = morre sem soltar reagentes (gotas, invocações)
+    protected bool dropsReagents = true;
+    protected Rigidbody2D Body => rb;
+    protected bool IsDead => isDead;
+    protected float HealthRatio => maxHealth > 0f ? currentHealth / maxHealth : 1f;
+    public virtual bool IsBoss => false;
+
     private bool isDead;
     private Rigidbody2D rb;
+    private float nextContactTime;
+    private float knockbackTimer;
 
     private static Material hitFlashMaterial;
     private SpriteRenderer bodyRenderer;
@@ -40,11 +66,25 @@ public class Enemy : MonoBehaviour
     private SpriteRenderer healthBarFill;
     private Collider2D bodyCollider;
 
+    protected virtual void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    protected virtual void OnEnable()
+    {
+        Active.Add(this);
+    }
+
+    protected virtual void OnDisable()
+    {
+        Active.Remove(this);
+    }
+
     protected virtual void Start()
     {
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
-        rb = GetComponent<Rigidbody2D>();
         rb.mass = bodyMass;
 
         if (playerObject != null)
@@ -56,7 +96,71 @@ public class Enemy : MonoBehaviour
 
         currentHealth = baseHealth * healthMultiplier;
         maxHealth = currentHealth;
-        Debug.Log($"{gameObject.name} initialized with {currentHealth} health.");
+
+        if (IsBoss)
+            UpdateHealthBar();
+    }
+
+    protected SpriteRenderer BodyRenderer
+    {
+        get
+        {
+            if (bodyRenderer == null)
+                bodyRenderer = GetComponentInChildren<SpriteRenderer>();
+            return bodyRenderer;
+        }
+    }
+
+    // chamado pelo spawner quando o inimigo ficou longe demais do jogador
+    public void Relocate(Vector2 position)
+    {
+        rb.position = position;
+        transform.position = position;
+        rb.linearVelocity = Vector2.zero;
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (isDead || contactDamage <= 0 || Time.time < nextContactTime)
+            return;
+
+        PlayerHealth playerHealth = collision.collider.GetComponentInParent<PlayerHealth>();
+
+        if (playerHealth == null)
+            return;
+
+        if (playerHealth.TakeDamage(contactDamage))
+        {
+            nextContactTime = Time.time + contactCooldown;
+            Knockback((Vector2)transform.position - (Vector2)playerHealth.transform.position, contactRecoil, 0.25f);
+        }
+    }
+
+    // dano em área que atinge o jogador (explosões, erupções do miniboss...)
+    protected bool DamagePlayerInRadius(Vector2 center, float radius, float amount)
+    {
+        if (player == null)
+            return false;
+
+        if (((Vector2)player.position - center).sqrMagnitude > radius * radius)
+            return false;
+
+        PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
+        return playerHealth != null && playerHealth.TakeDamage(amount);
+    }
+
+    // dano em área nos outros inimigos (alquimia instável não escolhe lado)
+    protected void DamageEnemiesInRadius(Vector2 center, float radius, float amount)
+    {
+        // copia: TakeDamage pode matar e tirar inimigos da lista
+        foreach (Enemy other in Active.ToArray())
+        {
+            if (other == null || other == this || other.isDead)
+                continue;
+
+            if (((Vector2)other.transform.position - center).sqrMagnitude <= radius * radius)
+                other.TakeDamage(amount);
+        }
     }
 
     protected virtual void FixedUpdate()
@@ -67,7 +171,25 @@ public class Enemy : MonoBehaviour
             return;
         }
 
+        // empurrado: não anda por conta própria até o empurrão acabar
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.fixedDeltaTime;
+            rb.linearVelocity *= 0.85f;
+            return;
+        }
+
         MoveTowardsPlayer();
+    }
+
+    // empurra o inimigo (golpe de espada, recuo depois de acertar o jogador). Chefes não são empurrados.
+    public void Knockback(Vector2 direction, float force, float duration = 0.15f)
+    {
+        if (isDead || IsBoss || force <= 0f || direction.sqrMagnitude < 0.0001f)
+            return;
+
+        rb.linearVelocity = direction.normalized * force;
+        knockbackTimer = Mathf.Max(knockbackTimer, duration);
     }
 
     protected virtual void MoveTowardsPlayer()
@@ -84,6 +206,7 @@ public class Enemy : MonoBehaviour
         if (isDead || amount <= 0f)
             return;
 
+        amount *= damageTakenMultiplier;
         currentHealth -= amount;
         StartHitFlash();
         UpdateHealthBar();
@@ -247,13 +370,26 @@ public class Enemy : MonoBehaviour
 
         isDead = true;
         DropReagents();
+        DropElixir();
+        Died?.Invoke(this);
 
         Destroy(gameObject);
     }
 
+    private void DropElixir()
+    {
+        if (!dropsReagents)
+            return;
+
+        int count = IsBoss ? 2 : (Random.value < elixirChance ? 1 : 0);
+
+        for (int i = 0; i < count; i++)
+            ElixirPickup.Spawn(transform.position);
+    }
+
     private void DropReagents()
     {
-        if (reagentPickupPrefab == null || reagentDrops == null)
+        if (!dropsReagents || reagentPickupPrefab == null || reagentDrops == null)
             return;
 
         foreach (ReagentDrop drop in reagentDrops)

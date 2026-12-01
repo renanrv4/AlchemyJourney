@@ -6,4 +6,12 @@ using UnityEngine;
 public abstract class PowerEffect : MonoBehaviour
 {
     public abstract void Activate(Transform caster, float damage);
+
+    // 1 = tamanho base; cresce com o nível do poder (o PowerManager define antes do Activate)
+    protected float radiusMultiplier = 1f;
+
+    public void SetRadiusMultiplier(float multiplier)
+    {
+        radiusMultiplier = Mathf.Max(0.1f, multiplier);
+    }
 }

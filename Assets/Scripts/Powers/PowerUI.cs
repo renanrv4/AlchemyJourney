@@ -252,8 +252,44 @@ public class PowerUI : MonoBehaviour
             Time.timeScale = previousTimeScale;
     }
 
+    private Text powerHint;
+
+    private bool AnyPowerAffordable()
+    {
+        for (int i = 0; i < powerManager.PowerCount; i++)
+        {
+            if (powerManager.CanAffordPurchase(i))
+                return true;
+            if (powerManager.IsUnlocked(i) && !powerManager.IsMaxLevel(i) && powerManager.CanAffordUpgrade(i))
+                return true;
+        }
+
+        return false;
+    }
+
+    private void UpdatePowerHint()
+    {
+        if (powerHint == null || reagentPlate == null)
+            return;
+
+        bool show = !IsOpen && Time.timeScale > 0f && AnyPowerAffordable();
+        powerHint.gameObject.SetActive(show);
+
+        if (!show)
+            return;
+
+        // logo abaixo da placa de reagentes (que cresce quando aparece o ouro)
+        RectTransform plate = reagentPlate.rectTransform;
+        powerHint.rectTransform.anchoredPosition = new Vector2(plate.anchoredPosition.x, plate.anchoredPosition.y - plate.sizeDelta.y - 8f);
+
+        float pulse = Mathf.Sin(Time.unscaledTime * 6f) * 0.5f + 0.5f;
+        powerHint.color = Color.Lerp(readyColor, Color.white, pulse * 0.6f);
+        powerHint.rectTransform.localScale = Vector3.one * (1f + 0.06f * pulse);
+    }
+
     private void Update()
     {
+        UpdatePowerHint();
         UpdateHotbar();
         UpdateFit();
         UpdateWindowAnimation();
@@ -574,7 +610,7 @@ public class PowerUI : MonoBehaviour
         PlaceFixed((RectTransform)openButton.transform, topRight, topRight, new Vector2(-30f, -30f), new Vector2(300f, 80f));
         openButton.onClick.AddListener(Open);
 
-        Image reagentPlate = NewImage("ReagentCounter", canvasRoot, new Color(0.09f, 0.06f, 0.05f, 0.92f), plainFrame);
+        reagentPlate = NewImage("ReagentCounter", canvasRoot, new Color(0.09f, 0.06f, 0.05f, 0.92f), plainFrame);
         PlaceFixed(reagentPlate.rectTransform, topRight, topRight, new Vector2(-30f, -122f), new Vector2(300f, 158f));
         reagentPlate.raycastTarget = false;
 
@@ -582,6 +618,13 @@ public class PowerUI : MonoBehaviour
         Stretch(hudReagentsText.rectTransform, 20f);
         hudReagentsText.lineSpacing = 0.95f;
         AddOutline(hudReagentsText);
+
+        // aviso pulsante: há poder para comprar/melhorar (muita gente não descobre o Tab)
+        powerHint = NewText("PowerHint", canvasRoot, "Poder disponível!  [Tab]", 30, readyColor, TextAnchor.MiddleCenter, FontStyle.Bold);
+        PlaceFixed(powerHint.rectTransform, topRight, topRight, new Vector2(-30f, -290f), new Vector2(300f, 44f));
+        powerHint.raycastTarget = false;
+        AddOutline(powerHint);
+        powerHint.gameObject.SetActive(false);
 
         BuildHotbar();
     }
@@ -636,7 +679,7 @@ public class PowerUI : MonoBehaviour
             Button button = border.gameObject.AddComponent<Button>();
             button.targetGraphic = border;
             button.transition = Selectable.Transition.None;
-            button.onClick.AddListener(() => powerManager.TryUse(index));
+            button.onClick.AddListener(() => powerManager.TryUseSlot(index));
 
             if (!artSlots)
             {
@@ -666,11 +709,11 @@ public class PowerUI : MonoBehaviour
             PlaceFixed(
                 keyBadge.rectTransform,
                 new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f),
-                new Vector2(0f, -8f), new Vector2(40f, 40f)
+                new Vector2(0f, -8f), new Vector2(i < 4 ? 62f : 40f, 40f)
             );
             keyBadge.raycastTarget = false;
 
-            Text keyText = NewText("Key", keyBadge.transform, i < 9 ? (i + 1).ToString() : "", 25, readyColor, TextAnchor.MiddleCenter, FontStyle.Bold);
+            Text keyText = NewText("Key", keyBadge.transform, PowerManager.KeyLabel(i), 23, readyColor, TextAnchor.MiddleCenter, FontStyle.Bold);
             Stretch(keyText.rectTransform);
             AddOutline(keyText);
 
@@ -1088,8 +1131,18 @@ public class PowerUI : MonoBehaviour
         RefreshDetail();
     }
 
+    private Image reagentPlate;
+
     private void RefreshReagents()
     {
+        // o ouro só aparece depois de encontrado: a placa cresce uma linha
+        if (reagentPlate != null)
+        {
+            bool hasGold = Inventory != null && Inventory.GetQuantity(ReagentType.Gold) > 0;
+            Vector2 size = reagentPlate.rectTransform.sizeDelta;
+            reagentPlate.rectTransform.sizeDelta = new Vector2(size.x, hasGold ? 192f : 158f);
+        }
+
         if (hudReagentsText != null)
             hudReagentsText.text = ReagentList(true, "\n");
 
@@ -1105,6 +1158,9 @@ public class PowerUI : MonoBehaviour
         {
             ReagentType type = AllReagents[i];
             int have = Inventory != null ? Inventory.GetQuantity(type) : 0;
+
+            if (type == ReagentType.Gold && have <= 0)
+                continue;
 
             if (i > 0)
                 result += (!onDark && i % 2 == 0) ? "\n" : separator;
@@ -1208,6 +1264,7 @@ public class PowerUI : MonoBehaviour
             case ReagentType.Mercury: return "Mercúrio";
             case ReagentType.Salt: return "Sal";
             case ReagentType.Dew: return "Orvalho";
+            case ReagentType.Gold: return "Ouro";
             default: return type.ToString();
         }
     }
@@ -1220,6 +1277,7 @@ public class PowerUI : MonoBehaviour
             case ReagentType.Mercury: return onDark ? "#C9D6E2" : "#3F4E5E";
             case ReagentType.Salt: return onDark ? "#F4EFE6" : "#6B5A45";
             case ReagentType.Dew: return onDark ? "#7FD8FF" : "#17607E";
+            case ReagentType.Gold: return onDark ? "#FFD34D" : "#9A6A00";
             default: return onDark ? "#FFFFFF" : "#000000";
         }
     }

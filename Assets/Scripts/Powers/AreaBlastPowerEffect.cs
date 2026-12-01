@@ -22,7 +22,7 @@ public class AreaBlastPowerEffect : PowerEffect
         if (enemyLayers.value == 0)
             Debug.LogWarning("AreaBlastPowerEffect: 'Enemy Layers' está vazio, ninguém vai levar dano.");
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius, enemyLayers);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius * radiusMultiplier, enemyLayers);
         HashSet<Enemy> alreadyHit = new HashSet<Enemy>();
 
         foreach (Collider2D hit in hits)
@@ -50,7 +50,7 @@ public class AreaBlastPowerEffect : PowerEffect
         Transform visualTransform = visual.transform;
 
         float spriteSize = Mathf.Max(0.01f, visual.sprite.bounds.size.x);
-        float targetScale = (radius * 2f) / spriteSize;
+        float targetScale = (radius * radiusMultiplier * 2f) / spriteSize;
 
         Color baseColor = visual.color;
 

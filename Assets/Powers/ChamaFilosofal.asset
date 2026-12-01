@@ -22,7 +22,7 @@ MonoBehaviour:
   baseDamage: 100
   damagePerLevel: 25
   baseCooldown: 8
-  cooldownReductionPerLevel: 0.3
+  cooldownReductionPerLevel: 0.5
   minCooldown: 2
   maxLevel: 10
   firstReagent: 0
