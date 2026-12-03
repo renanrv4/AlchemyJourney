@@ -28,6 +28,8 @@ public class PowerData : ScriptableObject
     public int maxLevel = 10;
     [Tooltip("Quanto a área cresce por nível (0.1 = +10% por nível).")]
     public float radiusGrowthPerLevel = 0.1f;
+    [Tooltip("Nome do número principal no Grimório: Dano, Cura...")]
+    public string statLabel = "Dano";
 
     [Header("Custo de desbloqueio")]
     public int firstUnlockAmount = 5;

@@ -209,15 +209,26 @@ public class PowerManager : MonoBehaviour
 
     public float GetDamage(int index)
     {
-        if (!IsValid(index)) return 0f;
-        return powers[index].GetDamage(levels[index]) * (1f + GetModifiers(index).damage);
+        return GetDamageAt(index, GetLevel(index));
     }
 
     public float GetCooldown(int index)
     {
+        return GetCooldownAt(index, GetLevel(index));
+    }
+
+    // valor em um nível qualquer, com os bônus da árvore (o Grimório mostra "atual → próximo")
+    public float GetDamageAt(int index, int level)
+    {
+        if (!IsValid(index)) return 0f;
+        return powers[index].GetDamage(level) * (1f + GetModifiers(index).damage);
+    }
+
+    public float GetCooldownAt(int index, int level)
+    {
         if (!IsValid(index)) return 0f;
         float reduction = Mathf.Clamp(GetModifiers(index).cooldown, 0f, 0.9f); // nunca chega a 0
-        return powers[index].GetCooldown(levels[index]) * (1f - reduction);
+        return powers[index].GetCooldown(level) * (1f - reduction);
     }
 
     public float GetRadiusMultiplier(int index)
@@ -270,8 +281,8 @@ public class PowerManager : MonoBehaviour
 
     public bool CanUnlockLevelSlot()
     {
-        return extraSlot == ExtraSlot.None && PlayerLevel.IsAvailable
-            && PlayerLevel.Current >= levelSlotRequirement;
+        return extraSlot == ExtraSlot.None && PlayerLevelBridge.IsAvailable
+            && PlayerLevelBridge.Current >= levelSlotRequirement;
     }
 
     public bool TryUnlockGoldSlot()
