@@ -5,21 +5,52 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Coloque este script no GameObject do Player (junto com o ReagentInventory).
-// Ele guarda o nível e o cooldown de cada poder, cobra o upgrade em reagentes
-// e dispara o poder quando o jogador aperta a tecla (1, 2, 3...) ou clica no slot.
+// Guarda o nível, o cooldown e os nós da árvore de cada poder, cobra em reagentes,
+// controla os espaços de poder (2 + 1 escolhido na bifurcação) e lança os poderes
+// quando o jogador aperta a tecla (1, 2, 3... ou Q, E, R, F) ou clica no slot.
 public class PowerManager : MonoBehaviour
 {
+    // situação de um nó da árvore, para a interface desenhar
+    public enum NodeStatus
+    {
+        Purchased,    // já comprado
+        Available,    // pode comprar agora
+        CannotAfford, // falta reagente
+        Locked,       // falta requisito (nível, tier anterior, poder)
+        Sealed        // fechado por uma escolha (outro galho ou outra fusão)
+    }
+
+    // bifurcação do 3º espaço: só uma das duas opções por partida
+    public enum ExtraSlot { None, Gold, Level }
+
     [SerializeField] private ReagentInventory inventory;
     [SerializeField] private PowerData[] powers;
-    [Header("Teste (remover na Fase 4)")]
-    [SerializeField] private SkillNode debugNode;
+
+    [Header("Espaços de poder")]
+    [Tooltip("Quantos poderes dá para aprender antes de abrir o espaço extra.")]
+    [SerializeField] private int baseSlots = 2;
+    [Tooltip("Custo em Ouro da opção 'Ouro' da bifurcação.")]
+    [SerializeField] private int goldSlotCost = 2;
+    [Tooltip("Nível do jogador exigido pela opção 'Nível' da bifurcação.")]
+    [SerializeField] private int levelSlotRequirement = 10;
+
+    [Header("Árvore (estilo BTD6)")]
+    [Tooltip("Até que tier o SEGUNDO galho pode ir. O primeiro galho vai até o fim; o terceiro fica fechado.")]
+    [SerializeField] private int secondBranchMaxTier = 1;
+
+    [Header("Teste (remover no fim da Fase 4)")]
+    [SerializeField] private SkillNode[] debugNodes;
 
     private readonly List<int> unlockedPowers = new List<int>();
     private readonly HashSet<SkillNode> purchasedNodes = new HashSet<SkillNode>();
     private int[] levels;
     private float[] cooldownRemaining;
     private PlayerAim aim;
-    // avisa a interface quando algo muda (upgrade)
+    private LandingIndicator landingIndicator;
+    private int armedIndex = -1; // poder de área esperando o 2º aperto (-1 = nenhum)
+    private ExtraSlot extraSlot = ExtraSlot.None;
+
+    // avisa a interface quando algo muda (compra, upgrade, nó, espaço)
     public event Action OnPowersChanged;
 
     public ReagentInventory Inventory => inventory;
@@ -28,10 +59,9 @@ public class PowerManager : MonoBehaviour
     private void Awake()
     {
         aim = GetComponent<PlayerAim>();
-        
-        if (aim == null)    
+        if (aim == null)
             aim = gameObject.AddComponent<PlayerAim>();
-        
+
         if (inventory == null)
             inventory = GetComponentInChildren<ReagentInventory>();
 
@@ -51,12 +81,13 @@ public class PowerManager : MonoBehaviour
         levels = new int[powers.Length];
         cooldownRemaining = new float[powers.Length];
 
-        for (int i = 0; i < levels.Length; i++)
-            levels[i] = 0;
+        landingIndicator = LandingIndicator.Create();
     }
 
     private void Update()
     {
+        UpdateLandingIndicator();
+
         // jogo pausado (janela de poderes aberta): nada anda
         if (Time.timeScale == 0f)
             return;
@@ -99,7 +130,7 @@ public class PowerManager : MonoBehaviour
         return slot >= 0 && slot < unlockedPowers.Count && TryUse(unlockedPowers[slot]);
     }
 
-    // ---------- consultas (a interface usa estas) ----------
+    // ---------- consultas: barra ----------
 
     public int UnlockedPowerCount => unlockedPowers.Count;
 
@@ -139,6 +170,8 @@ public class PowerManager : MonoBehaviour
             && IsReady(unlockedPowers[index]);
     }
 
+    // ---------- consultas: poderes ----------
+
     public PowerData GetPower(int index)
     {
         return IsValid(index) ? powers[index] : null;
@@ -153,7 +186,7 @@ public class PowerManager : MonoBehaviour
     {
         return IsValid(index) && levels[index] > 0;
     }
-    
+
     public bool IsMaxLevel(int index)
     {
         return IsValid(index) && levels[index] >= powers[index].maxLevel;
@@ -164,11 +197,11 @@ public class PowerManager : MonoBehaviour
     {
         PowerModifiers total = new PowerModifiers();
 
-        if (!IsValid(index) || powers[index].nodes == null)
+        if (!IsValid(index))
             return total;
 
-        foreach (SkillNode node in powers[index].nodes)
-            if (node != null && purchasedNodes.Contains(node))
+        foreach (SkillNode node in NodesOf(index))
+            if (purchasedNodes.Contains(node))
                 total += node.modifiers;
 
         return total;
@@ -216,9 +249,64 @@ public class PowerManager : MonoBehaviour
         secondAmount = powers[index].GetSecondCost(levels[index]);
     }
 
+    // ---------- espaços de poder ----------
+
+    public int MaxPowers => baseSlots + (extraSlot != ExtraSlot.None ? 1 : 0);
+
+    // poderes de fusão não ocupam espaço (vêm do nó, e só existe uma fusão por partida)
+    public int LearnedPowerCount => unlockedPowers.Count(i => !powers[i].fusionOnly);
+
+    public bool HasFreeSlot => LearnedPowerCount < MaxPowers;
+
+    public ExtraSlot ChosenExtraSlot => extraSlot;
+    public int GoldSlotCost => goldSlotCost;
+    public int LevelSlotRequirement => levelSlotRequirement;
+
+    public bool CanUnlockGoldSlot()
+    {
+        return extraSlot == ExtraSlot.None && inventory != null
+            && inventory.HasReagent(ReagentType.Gold, goldSlotCost);
+    }
+
+    public bool CanUnlockLevelSlot()
+    {
+        return extraSlot == ExtraSlot.None && PlayerLevel.IsAvailable
+            && PlayerLevel.Current >= levelSlotRequirement;
+    }
+
+    public bool TryUnlockGoldSlot()
+    {
+        if (!CanUnlockGoldSlot())
+            return false;
+
+        inventory.ConsumeReagent(ReagentType.Gold, goldSlotCost);
+        ChooseExtraSlot(ExtraSlot.Gold);
+        return true;
+    }
+
+    public bool TryUnlockLevelSlot()
+    {
+        if (!CanUnlockLevelSlot())
+            return false;
+
+        ChooseExtraSlot(ExtraSlot.Level);
+        return true;
+    }
+
+    private void ChooseExtraSlot(ExtraSlot choice)
+    {
+        extraSlot = choice; // a outra opção fica fechada pelo resto da partida
+        Sound.Play("upgrade");
+        Announce("Novo espaço de poder!");
+        OnPowersChanged?.Invoke();
+    }
+
+    // ---------- compra e upgrade de poderes ----------
+
+    // reagentes suficientes E espaço livre (o nome ficou por compatibilidade com a interface)
     public bool CanAffordPurchase(int index)
     {
-        if (!IsValid(index) || IsUnlocked(index) || inventory == null || powers[index].fusionOnly)
+        if (!IsValid(index) || IsUnlocked(index) || inventory == null || powers[index].fusionOnly || !HasFreeSlot)
             return false;
 
         PowerData data = powers[index];
@@ -235,10 +323,9 @@ public class PowerManager : MonoBehaviour
 
     public bool CanAffordUpgrade(int index)
     {
-        if (!IsValid(index) || inventory == null)
+        if (!IsValid(index) || !IsUnlocked(index) || inventory == null)
             return false;
-        if (!IsUnlocked(index) || inventory == null)
-            return false;
+
         GetUpgradeCost(index, out int first, out int second);
         PowerData data = powers[index];
 
@@ -250,33 +337,15 @@ public class PowerManager : MonoBehaviour
             && inventory.HasReagent(data.secondReagent, second);
     }
 
-    // ---------- ações ----------
-
     public bool TryPurchase(int index)
     {
-        if (!IsValid(index) || IsUnlocked(index) || inventory == null || powers[index].fusionOnly)
+        if (!CanAffordPurchase(index))
             return false;
 
-        // Usamos o custo do nível 0 como custo de desbloqueio.
-        int first = powers[index].GetFirstCost(0);
-        int second = powers[index].GetSecondCost(0);
-
+        // o custo de desbloqueio é o custo do "nível 0"
         PowerData data = powers[index];
-
-        bool canAfford;
-
-        if (data.firstReagent == data.secondReagent)
-            canAfford = inventory.HasReagent(data.firstReagent, first + second);
-        else
-            canAfford =
-                inventory.HasReagent(data.firstReagent, first) &&
-                inventory.HasReagent(data.secondReagent, second);
-
-        if (!canAfford)
-            return false;
-
-        inventory.ConsumeReagent(data.firstReagent, first);
-        inventory.ConsumeReagent(data.secondReagent, second);
+        inventory.ConsumeReagent(data.firstReagent, data.GetFirstCost(0));
+        inventory.ConsumeReagent(data.secondReagent, data.GetSecondCost(0));
 
         Sound.Play("upgrade");
         Unlock(index);
@@ -306,43 +375,6 @@ public class PowerManager : MonoBehaviour
         return true;
     }
 
-    public bool TryUse(int index)
-    {
-        if (!IsUnlocked(index) || Time.timeScale == 0f || !IsReady(index))
-            return false;
-
-        PowerData data = powers[index];
-
-        if (data.effectPrefab == null)
-        {
-            Debug.LogWarning($"O poder '{data.powerName}' não tem Effect Prefab.");
-            return false;
-        }
-
-        PowerEffect effect = Instantiate(data.effectPrefab, transform.position, Quaternion.identity);
-        effect.Activate(new CastContext
-        {
-            caster = transform,
-            level = levels[index],
-            damage = GetDamage(index),
-            radiusMultiplier = GetRadiusMultiplier(index),
-            aimDirection = aim.GetAutoAimDirection(data.castRange),
-            aimPoint = aim.GetAutoAimPoint(data.castRange),
-            durationMultiplier = 1f + GetModifiers(index).duration,
-            extraCount = GetModifiers(index).extraCount,
-        });
-        cooldownRemaining[index] = GetCooldown(index);
-        Sound.Play(data.castSound);
-        return true;
-    }
-
-    // texto sobre o personagem (aparece quando o livro fecha, porque o tempo está parado)
-    private void AnnounceLevel(int index, string suffix)
-    {
-        DamageNumber.SpawnText(transform.position + Vector3.up * 1.4f,
-            powers[index].powerName + " " + suffix, new Color(1f, 0.85f, 0.35f, 1f), 0.8f, 2f);
-    }
-
     // aprende o poder e dá a ele o próximo slot da barra
     private void Unlock(int index)
     {
@@ -351,72 +383,30 @@ public class PowerManager : MonoBehaviour
         unlockedPowers.Add(index);
     }
 
-    private bool IsValid(int index)
-    {
-        return levels != null && index >= 0 && index < levels.Length;
-    }
-
-    // Para testar sem precisar coletar: no Play, clique nos 3 pontinhos do
-    // componente PowerManager e escolha esta opção.
-    [ContextMenu("TESTE: +20 de cada reagente")]
-    private void CheatGiveReagents()
-    {
-        if (inventory == null)
-            return;
-
-        foreach (ReagentType type in Enum.GetValues(typeof(ReagentType)))
-            inventory.AddReagent(type, 20);
-    }
-    [ContextMenu("TESTE: comprar Debug Node")]
-    private void CheatBuyDebugNode()
-    {
-        if (debugNode == null)
-        {
-            Debug.LogWarning("Coloque um nó no campo Debug Node do PowerManager.");
-            return;
-        }
-
-        bool bought = TryPurchaseNode(debugNode);
-        Debug.Log(bought
-            ? $"Comprou '{debugNode.nodeName}'."
-            : $"Não comprou '{debugNode.nodeName}': já comprado={IsNodePurchased(debugNode)}, requisitos={ArePrerequisitesMet(debugNode)}, reagentes={CanAffordNode(debugNode)}");
-    }
     // ---------- nós da árvore ----------
+
+    public NodeStatus GetNodeStatus(SkillNode node)
+    {
+        if (node == null)
+            return NodeStatus.Locked;
+        if (purchasedNodes.Contains(node))
+            return NodeStatus.Purchased;
+        if (IsSealed(node))
+            return NodeStatus.Sealed;
+        if (!ArePrerequisitesMet(node))
+            return NodeStatus.Locked;
+
+        return CanAfford(node.cost) ? NodeStatus.Available : NodeStatus.CannotAfford;
+    }
 
     public bool IsNodePurchased(SkillNode node)
     {
         return node != null && purchasedNodes.Contains(node);
     }
 
-    public bool ArePrerequisitesMet(SkillNode node)
-    {
-        if (node == null)
-            return false;
-
-        if (node.requiredPowers != null)
-            foreach (PowerData power in node.requiredPowers)
-            {
-                int index = Array.IndexOf(powers, power);
-                if (index < 0 || GetLevel(index) < Mathf.Max(1, node.requiredLevel))
-                    return false;
-            }
-
-        if (node.requiredNodes != null)
-            foreach (SkillNode required in node.requiredNodes)
-                if (required != null && !purchasedNodes.Contains(required))
-                    return false;
-
-        return true;
-    }
-
-    public bool CanAffordNode(SkillNode node)
-    {
-        return node != null && CanAfford(node.cost);
-    }
-
     public bool CanPurchaseNode(SkillNode node)
     {
-        return node != null && !IsNodePurchased(node) && ArePrerequisitesMet(node) && CanAffordNode(node);
+        return GetNodeStatus(node) == NodeStatus.Available;
     }
 
     public bool TryPurchaseNode(SkillNode node)
@@ -431,16 +421,15 @@ public class PowerManager : MonoBehaviour
         purchasedNodes.Add(node);
         Sound.Play("upgrade");
 
-        int granted = node.grantsPower != null ? Array.IndexOf(powers, node.grantsPower) : -1;
+        int granted = node.IsFusion ? Array.IndexOf(powers, node.grantsPower) : -1;
 
-        if (node.grantsPower != null && granted < 0)
+        if (node.IsFusion && granted < 0)
             Debug.LogWarning($"O nó '{node.nodeName}' ensina '{node.grantsPower.powerName}', mas esse poder não está na lista Powers do PowerManager.");
 
         if (granted >= 0 && !IsUnlocked(granted))
             Unlock(granted);
         else
-            DamageNumber.SpawnText(transform.position + Vector3.up * 1.4f,
-                node.nodeName + "!", new Color(1f, 0.85f, 0.35f, 1f), 0.8f, 2f);
+            Announce(node.nodeName + "!");
 
         // o cooldown novo pode ser menor que o que falta
         for (int i = 0; i < cooldownRemaining.Length; i++)
@@ -450,7 +439,116 @@ public class PowerManager : MonoBehaviour
         return true;
     }
 
-// soma por tipo: dois itens do mesmo reagente precisam da soma
+    // falta algum requisito "normal" (nível, tier anterior, poderes, nós extras)?
+    public bool ArePrerequisitesMet(SkillNode node)
+    {
+        if (node == null)
+            return false;
+
+        int minLevel = Mathf.Max(1, node.requiredLevel);
+
+        if (!node.IsFusion)
+        {
+            // nó de galho: o dono precisa estar aprendido no nível pedido...
+            int owner = OwnerOf(node);
+            if (owner < 0 || GetLevel(owner) < minLevel)
+                return false;
+
+            // ...e o tier anterior do mesmo galho precisa estar comprado
+            if (node.tier > 1 && !NodesOf(owner).Any(n =>
+                    !n.IsFusion && n.branch == node.branch && n.tier == node.tier - 1 && purchasedNodes.Contains(n)))
+                return false;
+        }
+
+        if (node.requiredPowers != null)
+            foreach (PowerData power in node.requiredPowers)
+            {
+                int index = Array.IndexOf(powers, power);
+                if (index < 0 || GetLevel(index) < minLevel)
+                    return false;
+            }
+
+        if (node.requiredNodes != null)
+            foreach (SkillNode required in node.requiredNodes)
+                if (required != null && !purchasedNodes.Contains(required))
+                    return false;
+
+        return true;
+    }
+
+    // fechado por ESCOLHA, não por falta de algo: outro galho ou outra fusão já foi escolhido
+    private bool IsSealed(SkillNode node)
+    {
+        // só uma fusão por partida
+        if (node.IsFusion)
+            return purchasedNodes.Any(n => n.IsFusion);
+
+        int owner = OwnerOf(node);
+        if (owner < 0)
+            return false;
+
+        int[] deepest = BranchDepths(owner);
+        int branch = Mathf.Clamp(node.branch, 0, SkillNode.BranchCount - 1);
+        int touched = deepest.Count(d => d > 0);
+
+        // dois galhos já começados: o terceiro fecha inteiro
+        if (deepest[branch] == 0 && touched >= 2)
+            return true;
+
+        // outro galho já passou do limite do segundo galho: este fica no limite
+        if (node.tier > secondBranchMaxTier)
+            for (int b = 0; b < deepest.Length; b++)
+                if (b != branch && deepest[b] > secondBranchMaxTier)
+                    return true;
+
+        return false;
+    }
+
+    // tier mais alto comprado em cada galho do poder (0 = galho intocado)
+    public int[] BranchDepths(int powerIndex)
+    {
+        int[] deepest = new int[SkillNode.BranchCount];
+
+        if (!IsValid(powerIndex))
+            return deepest;
+
+        foreach (SkillNode n in NodesOf(powerIndex))
+        {
+            if (n.IsFusion || !purchasedNodes.Contains(n))
+                continue;
+
+            int b = Mathf.Clamp(n.branch, 0, SkillNode.BranchCount - 1);
+            deepest[b] = Mathf.Max(deepest[b], n.tier);
+        }
+
+        return deepest;
+    }
+
+    // nós da árvore do poder, sem os vazios
+    public IEnumerable<SkillNode> NodesOf(int powerIndex)
+    {
+        if (!IsValid(powerIndex) || powers[powerIndex].nodes == null)
+            return Enumerable.Empty<SkillNode>();
+
+        return powers[powerIndex].nodes.Where(n => n != null);
+    }
+
+    // poder em cuja árvore o nó de galho está (-1 se não estiver em nenhuma)
+    private int OwnerOf(SkillNode node)
+    {
+        for (int i = 0; i < powers.Length; i++)
+            if (powers[i].nodes != null && Array.IndexOf(powers[i].nodes, node) >= 0)
+                return i;
+
+        return -1;
+    }
+
+    public bool CanAffordNode(SkillNode node)
+    {
+        return node != null && CanAfford(node.cost);
+    }
+
+    // soma por tipo: dois itens do mesmo reagente precisam da soma
     private bool CanAfford(ReagentCost[] cost)
     {
         if (inventory == null)
@@ -470,5 +568,152 @@ public class PowerManager : MonoBehaviour
                 return false;
 
         return true;
+    }
+
+    // ---------- lançar ----------
+
+    public bool TryUse(int index)
+    {
+        if (!IsUnlocked(index) || Time.timeScale == 0f || !IsReady(index))
+            return false;
+
+        PowerData data = powers[index];
+
+        if (data.effectPrefab == null)
+        {
+            Debug.LogWarning($"O poder '{data.powerName}' não tem Effect Prefab.");
+            return false;
+        }
+
+        // poder de área: o 1º aperto só mostra o anel; o 2º aperto (mesma tecla) lança
+        if (GetLandingRadius(index) > 0f && armedIndex != index)
+        {
+            armedIndex = index;
+            Sound.Play("click");
+            return false;
+        }
+
+        // lançando qualquer poder, a preparação acaba
+        armedIndex = -1;
+
+        PowerEffect effect = Instantiate(data.effectPrefab, transform.position, Quaternion.identity);
+        effect.Activate(new CastContext
+        {
+            caster = transform,
+            level = levels[index],
+            damage = GetDamage(index),
+            radiusMultiplier = GetRadiusMultiplier(index),
+            aimDirection = aim.GetAutoAimDirection(data.castRange),
+            aimPoint = GetAimPoint(index),
+            durationMultiplier = 1f + GetModifiers(index).duration,
+            extraCount = GetModifiers(index).extraCount,
+        });
+
+        cooldownRemaining[index] = GetCooldown(index);
+        Sound.Play(data.castSound);
+        return true;
+    }
+
+    // raio onde o poder cai (0 = não é de área); já inclui os bônus da árvore
+    private float GetLandingRadius(int index)
+    {
+        PowerEffect prefab = powers[index].effectPrefab;
+        return prefab != null ? prefab.LandingRadius * GetRadiusMultiplier(index) : 0f;
+    }
+
+    // o mesmo cálculo para o anel e para o lançamento de verdade
+    private Vector2 GetAimPoint(int index)
+    {
+        float landing = GetLandingRadius(index);
+        return landing > 0f
+            ? aim.GetAutoAimPoint(powers[index].castRange, landing)
+            : aim.GetAutoAimPoint(powers[index].castRange);
+    }
+
+    private void UpdateLandingIndicator()
+    {
+        if (landingIndicator == null)
+            return;
+
+        // livro/pausa aberta ou o poder deixou de estar pronto: cancela a preparação
+        if (Time.timeScale == 0f || (armedIndex >= 0 && !IsReady(armedIndex)))
+            armedIndex = -1;
+
+        if (armedIndex >= 0)
+            landingIndicator.Show(GetAimPoint(armedIndex), GetLandingRadius(armedIndex));
+        else
+            landingIndicator.Hide();
+    }
+
+    // ---------- avisos ----------
+
+    // texto sobre o personagem (aparece quando o livro fecha, porque o tempo está parado)
+    private void Announce(string message)
+    {
+        DamageNumber.SpawnText(transform.position + Vector3.up * 1.4f,
+            message, new Color(1f, 0.85f, 0.35f, 1f), 0.8f, 2f);
+    }
+
+    private void AnnounceLevel(int index, string suffix)
+    {
+        Announce(powers[index].powerName + " " + suffix);
+    }
+
+    private bool IsValid(int index)
+    {
+        return levels != null && index >= 0 && index < levels.Length;
+    }
+
+    // ---------- testes ----------
+    // No Play: clique nos 3 pontinhos do componente PowerManager e escolha a opção.
+
+    [ContextMenu("TESTE: +20 de cada reagente")]
+    private void CheatGiveReagents()
+    {
+        if (inventory == null)
+            return;
+
+        foreach (ReagentType type in Enum.GetValues(typeof(ReagentType)))
+            inventory.AddReagent(type, 20);
+    }
+
+    [ContextMenu("TESTE: comprar os Debug Nodes em ordem")]
+    private void CheatBuyDebugNodes()
+    {
+        if (debugNodes == null || debugNodes.Length == 0)
+        {
+            Debug.LogWarning("Coloque nós na lista Debug Nodes do PowerManager.");
+            return;
+        }
+
+        foreach (SkillNode node in debugNodes)
+        {
+            if (node == null)
+                continue;
+
+            NodeStatus before = GetNodeStatus(node);
+            bool bought = TryPurchaseNode(node);
+            Debug.Log(bought ? $"Comprou '{node.nodeName}'." : $"Não comprou '{node.nodeName}': {before}");
+        }
+    }
+
+    [ContextMenu("TESTE: listar os nós de todos os poderes")]
+    private void CheatListNodes()
+    {
+        for (int i = 0; i < powers.Length; i++)
+            foreach (SkillNode node in NodesOf(i))
+            {
+                string where = node.IsFusion ? "fusão" : $"galho {node.branch} tier {node.tier}";
+                Debug.Log($"{powers[i].powerName} | {where} | {node.nodeName}: {GetNodeStatus(node)}");
+            }
+    }
+
+    [ContextMenu("TESTE: abrir o espaço extra com Ouro")]
+    private void CheatGoldSlot()
+    {
+        bool opened = TryUnlockGoldSlot();
+        Debug.Log(opened
+            ? $"Espaço extra aberto. Poderes: {LearnedPowerCount}/{MaxPowers}"
+            : $"Não abriu: escolha atual = {extraSlot}, Ouro = {(inventory != null ? inventory.GetQuantity(ReagentType.Gold) : 0)}");
     }
 }
