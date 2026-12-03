@@ -406,6 +406,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 56ecd8b406073772d8e84e63abcec6a3, type: 2}
   - {fileID: 11400000, guid: f40fb9c437890a8db98da139e4cf9321, type: 2}
   - {fileID: 11400000, guid: 684e9d4403745834f9b44541505c6d6f, type: 2}
+  - {fileID: 11400000, guid: ed4114fddb252a147a52f3a5bded907a, type: 2}
   debugNode: {fileID: 0}
 --- !u!1 &40696574
 GameObject:

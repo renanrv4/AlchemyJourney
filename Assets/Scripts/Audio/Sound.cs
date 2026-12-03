@@ -45,6 +45,7 @@ public class Sound : MonoBehaviour
         { "slime_die",   new Def(0.55f, 0.10f, 0.06f, "slime_die1", "slime_die2", "slime_die3") },
         { "player_hurt", new Def(0.90f, 0.03f, 0.15f, "player_hurt") },
         { "game_over",   new Def(1.00f, 0.00f, 0.50f, "game_over") },
+        { "flask_break", new Def(0.70f, 0.08f, 0.10f, "flask_break") },
 
         // alquimia
         { "pickup",      new Def(0.60f, 0.10f, 0.04f, "pickup1", "pickup2", "pickup3") },
