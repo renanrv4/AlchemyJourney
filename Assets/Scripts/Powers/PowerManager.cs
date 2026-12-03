@@ -347,6 +347,12 @@ public class PowerManager : MonoBehaviour
         return inventory.HasReagent(data.firstReagent, first)
             && inventory.HasReagent(data.secondReagent, second);
     }
+    // raio onde o poder cai (0 = não é de área); já inclui os bônus da árvore
+    private float GetLandingRadius(int index)
+    {
+        PowerEffect prefab = powers[index].effectPrefab;
+        return prefab != null ? prefab.LandingRadius * GetRadiusMultiplier(index) : 0f;
+    }
 
     public bool TryPurchase(int index)
     {
