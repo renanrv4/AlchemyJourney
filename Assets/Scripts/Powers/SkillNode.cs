@@ -10,6 +10,7 @@ public struct ReagentCost
 
 // Nó da árvore do Grimório. A árvore é uma só, com um galho (coluna) por poder.
 // Para criar: botão direito na pasta do Project > Create > Alchemy > Skill Node.
+// Depois arraste o nó para a lista "Nodes" do asset GrimoireTreeData.
 [CreateAssetMenu(fileName = "NewSkillNode", menuName = "Alchemy/Skill Node")]
 public class SkillNode : ScriptableObject
 {
@@ -64,4 +65,7 @@ public class SkillNode : ScriptableObject
     [Range(0, BranchCount - 1)] public int branch;
 
     public bool IsFusion => grantsPower != null;
+
+    // nó de galho: Power (tier I) ou Upgrade (tiers II a V)
+    public bool IsBranchNode => kind == NodeKind.Power || kind == NodeKind.Upgrade;
 }
