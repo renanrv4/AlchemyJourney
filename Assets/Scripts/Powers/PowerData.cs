@@ -25,28 +25,16 @@ public class PowerData : ScriptableObject
     public float baseCooldown = 8f;         // segundos para poder usar de novo
     public float cooldownReductionPerLevel = 0.3f;
     public float minCooldown = 2f;
-    public int maxLevel = 10;
     [Tooltip("Quanto a área cresce por nível (0.1 = +10% por nível).")]
     public float radiusGrowthPerLevel = 0.1f;
     [Tooltip("Nome do número principal no Grimório: Dano, Cura...")]
     public string statLabel = "Dano";
 
-    [Header("Custo de desbloqueio")]
-    public int firstUnlockAmount = 5;
-    public int secondUnlockAmount = 2;
-
-    [Header("Custo do upgrade (mistura de dois reagentes)")]
-    public ReagentType firstReagent = ReagentType.Sulfur;
-    public int firstBaseAmount = 3;
-    public ReagentType secondReagent = ReagentType.Salt;
-    public int secondBaseAmount = 1;
-    [Range(1f, 3f)] public float costGrowth = 1.5f; // a cada nível o custo é multiplicado por isso
-    
     [Header("Árvore (Grimório)")]
-    [Tooltip("Nós que aparecem na árvore deste poder. Um nó de fusão entra na lista dos dois pais.")]
-    public SkillNode[] nodes;
-    [Tooltip("Marque em poderes de fusão: só se aprende pelo nó, não pela compra normal.")]
+    [Tooltip("Marque em poderes de fusão: só se aprendem por um nó Fusion e não ocupam espaço de poder.")]
     public bool fusionOnly;
+
+    // o nível vem dos nós comprados no galho do poder (1 a 5)
     public float GetDamage(int level)
     {
         return baseDamage + damagePerLevel * (level - 1);
@@ -60,22 +48,5 @@ public class PowerData : ScriptableObject
     public float GetRadiusMultiplier(int level)
     {
         return 1f + radiusGrowthPerLevel * Mathf.Max(0, level - 1);
-    }
-
-    // custo para sair de "level" e ir para "level + 1"
-    public int GetFirstCost(int level)
-    {
-        return ScaleCost(firstBaseAmount, level);
-    }
-
-    public int GetSecondCost(int level)
-    {
-        return ScaleCost(secondBaseAmount, level);
-    }
-
-    private int ScaleCost(int baseAmount, int level)
-    {
-        float scaled = baseAmount * Mathf.Pow(costGrowth, level - 1);
-        return Mathf.Max(1, Mathf.CeilToInt(scaled));
     }
 }

@@ -24,14 +24,6 @@ MonoBehaviour:
   baseCooldown: 18
   cooldownReductionPerLevel: 0.5
   minCooldown: 10
-  maxLevel: 10
   radiusGrowthPerLevel: 0
-  firstUnlockAmount: 5
-  secondUnlockAmount: 2
-  firstReagent: 3
-  firstBaseAmount: 4
-  secondReagent: 2
-  secondBaseAmount: 2
-  costGrowth: 1.8
-  nodes: []
+  statLabel: Cura
   fusionOnly: 0

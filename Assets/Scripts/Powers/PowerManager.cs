@@ -34,9 +34,11 @@ public class PowerManager : MonoBehaviour
     [Tooltip("Nível do jogador exigido pela opção 'Nível' da bifurcação.")]
     [SerializeField] private int levelSlotRequirement = 10;
 
-    [Header("Árvore (estilo BTD6)")]
-    [Tooltip("Até que tier o SEGUNDO galho pode ir. O primeiro galho vai até o fim; o terceiro fica fechado.")]
-    [SerializeField] private int secondBranchMaxTier = 1;
+    [Header("Árvore do Grimório")]
+    [Tooltip("Asset com os galhos e todos os nós (Create > Alchemy > Grimoire Tree).")]
+    [SerializeField] private GrimoireTreeData tree;
+    [Tooltip("Tier onde começa a maestria: só UM galho por partida chega nele. 4 = só um galho passa do tier III.")]
+    [SerializeField] private int masteryTier = 4;
 
     [Header("Teste (remover no fim da Fase 4)")]
     [SerializeField] private SkillNode[] debugNodes;
@@ -80,6 +82,17 @@ public class PowerManager : MonoBehaviour
 
         levels = new int[powers.Length];
         cooldownRemaining = new float[powers.Length];
+
+        if (tree == null)
+            Debug.LogError("PowerManager: arraste o asset GrimoireTreeData para o campo Tree.");
+        else
+            foreach (SkillNode node in tree.AllNodes)
+            {
+                // o poder que o nó ensina ou melhora precisa estar na lista Powers
+                PowerData needed = node.IsBranchNode ? node.power : node.IsFusion ? node.grantsPower : null;
+                if (needed != null && IndexOf(needed) < 0)
+                    Debug.LogWarning($"PowerManager: o nó '{node.name}' usa '{needed.powerName}', que não está na lista Powers.", node);
+            }
 
         landingIndicator = LandingIndicator.Create();
     }
@@ -189,18 +202,18 @@ public class PowerManager : MonoBehaviour
 
     public bool IsMaxLevel(int index)
     {
-        return IsValid(index) && levels[index] >= powers[index].maxLevel;
+        return IsValid(index) && levels[index] >= SkillNode.MaxTier;
     }
 
-    // soma os bônus dos nós comprados na árvore deste poder
+    // soma os bônus dos nós comprados no galho deste poder
     public PowerModifiers GetModifiers(int index)
     {
         PowerModifiers total = new PowerModifiers();
 
-        if (!IsValid(index))
+        if (!IsValid(index) || tree == null)
             return total;
 
-        foreach (SkillNode node in NodesOf(index))
+        foreach (SkillNode node in tree.BranchNodes(powers[index]))
             if (purchasedNodes.Contains(node))
                 total += node.modifiers;
 
@@ -245,19 +258,6 @@ public class PowerManager : MonoBehaviour
     public bool IsReady(int index)
     {
         return IsValid(index) && cooldownRemaining[index] <= 0f;
-    }
-
-    // quanto de cada reagente custa para ir ao próximo nível
-    public void GetUpgradeCost(int index, out int firstAmount, out int secondAmount)
-    {
-        firstAmount = 0;
-        secondAmount = 0;
-
-        if (!IsValid(index))
-            return;
-
-        firstAmount = powers[index].GetFirstCost(levels[index]);
-        secondAmount = powers[index].GetSecondCost(levels[index]);
     }
 
     // ---------- espaços de poder ----------
@@ -312,79 +312,7 @@ public class PowerManager : MonoBehaviour
         OnPowersChanged?.Invoke();
     }
 
-    // ---------- compra e upgrade de poderes ----------
-
-    // reagentes suficientes E espaço livre (o nome ficou por compatibilidade com a interface)
-    public bool CanAffordPurchase(int index)
-    {
-        if (!IsValid(index) || IsUnlocked(index) || inventory == null || powers[index].fusionOnly || !HasFreeSlot)
-            return false;
-
-        PowerData data = powers[index];
-
-        int first = data.GetFirstCost(0);
-        int second = data.GetSecondCost(0);
-
-        if (data.firstReagent == data.secondReagent)
-            return inventory.HasReagent(data.firstReagent, first + second);
-
-        return inventory.HasReagent(data.firstReagent, first)
-            && inventory.HasReagent(data.secondReagent, second);
-    }
-
-    public bool CanAffordUpgrade(int index)
-    {
-        if (!IsValid(index) || !IsUnlocked(index) || inventory == null)
-            return false;
-
-        GetUpgradeCost(index, out int first, out int second);
-        PowerData data = powers[index];
-
-        // se os dois reagentes forem o mesmo tipo, precisa ter a soma
-        if (data.firstReagent == data.secondReagent)
-            return inventory.HasReagent(data.firstReagent, first + second);
-
-        return inventory.HasReagent(data.firstReagent, first)
-            && inventory.HasReagent(data.secondReagent, second);
-    }
-
-    public bool TryPurchase(int index)
-    {
-        if (!CanAffordPurchase(index))
-            return false;
-
-        // o custo de desbloqueio é o custo do "nível 0"
-        PowerData data = powers[index];
-        inventory.ConsumeReagent(data.firstReagent, data.GetFirstCost(0));
-        inventory.ConsumeReagent(data.secondReagent, data.GetSecondCost(0));
-
-        Sound.Play("upgrade");
-        Unlock(index);
-        OnPowersChanged?.Invoke();
-        return true;
-    }
-
-    public bool TryUpgrade(int index)
-    {
-        if (!IsUnlocked(index) || IsMaxLevel(index) || !CanAffordUpgrade(index))
-            return false;
-
-        GetUpgradeCost(index, out int first, out int second);
-        PowerData data = powers[index];
-
-        inventory.ConsumeReagent(data.firstReagent, first);
-        inventory.ConsumeReagent(data.secondReagent, second);
-
-        levels[index]++;
-        Sound.Play("upgrade");
-        AnnounceLevel(index, "nível " + levels[index] + "!");
-
-        // se o novo cooldown for menor, o que falta nunca passa dele
-        cooldownRemaining[index] = Mathf.Min(cooldownRemaining[index], GetCooldown(index));
-
-        OnPowersChanged?.Invoke();
-        return true;
-    }
+    // ---------- aprender poderes (só pelos nós da árvore) ----------
 
     // aprende o poder e dá a ele o próximo slot da barra
     private void Unlock(int index)
@@ -395,6 +323,9 @@ public class PowerManager : MonoBehaviour
     }
 
     // ---------- nós da árvore ----------
+
+    public GrimoireTreeData Tree => tree;
+    public int MasteryTier => masteryTier;
 
     public NodeStatus GetNodeStatus(SkillNode node)
     {
@@ -420,6 +351,12 @@ public class PowerManager : MonoBehaviour
         return GetNodeStatus(node) == NodeStatus.Available;
     }
 
+    // algum nó da árvore pode ser comprado agora? (aviso no HUD)
+    public bool AnyNodeAvailable()
+    {
+        return tree != null && tree.AllNodes.Any(n => GetNodeStatus(n) == NodeStatus.Available);
+    }
+
     public bool TryPurchaseNode(SkillNode node)
     {
         if (!CanPurchaseNode(node))
@@ -431,16 +368,7 @@ public class PowerManager : MonoBehaviour
 
         purchasedNodes.Add(node);
         Sound.Play("upgrade");
-
-        int granted = node.IsFusion ? Array.IndexOf(powers, node.grantsPower) : -1;
-
-        if (node.IsFusion && granted < 0)
-            Debug.LogWarning($"O nó '{node.nodeName}' ensina '{node.grantsPower.powerName}', mas esse poder não está na lista Powers do PowerManager.");
-
-        if (granted >= 0 && !IsUnlocked(granted))
-            Unlock(granted);
-        else
-            Announce(node.nodeName + "!");
+        ApplyNode(node);
 
         // o cooldown novo pode ser menor que o que falta
         for (int i = 0; i < cooldownRemaining.Length; i++)
@@ -450,108 +378,143 @@ public class PowerManager : MonoBehaviour
         return true;
     }
 
-    // falta algum requisito "normal" (nível, tier anterior, poderes, nós extras)?
+    // o que o nó faz quando é comprado
+    private void ApplyNode(SkillNode node)
+    {
+        switch (node.kind)
+        {
+            case SkillNode.NodeKind.Power:
+            {
+                int index = IndexOf(node.power);
+                if (index >= 0 && !IsUnlocked(index))
+                    Unlock(index);
+                break;
+            }
+
+            case SkillNode.NodeKind.Upgrade:
+            {
+                // o nível do poder é o tier mais alto comprado no galho dele
+                int index = IndexOf(node.power);
+                if (index >= 0)
+                {
+                    levels[index] = Mathf.Max(levels[index], node.tier);
+                    AnnounceLevel(index, "nível " + levels[index] + "!");
+                }
+                break;
+            }
+
+            case SkillNode.NodeKind.Fusion:
+            {
+                int index = IndexOf(node.grantsPower);
+                if (index >= 0 && !IsUnlocked(index))
+                    Unlock(index);
+                else
+                    Announce(node.nodeName + "!");
+                break;
+            }
+
+            default: // Slot e Stone: as regras vêm na 4.2b
+                Announce(node.nodeName + "!");
+                break;
+        }
+    }
+
+    // falta algum requisito (tier anterior, poderes pais, nós extras, nível do jogador)?
     public bool ArePrerequisitesMet(SkillNode node)
     {
         if (node == null)
             return false;
 
-        int minLevel = Mathf.Max(1, node.requiredLevel);
+        // Slot e Stone ficam travados até a 4.2b
+        if (node.kind == SkillNode.NodeKind.Slot || node.kind == SkillNode.NodeKind.Stone)
+            return false;
 
-        if (!node.IsFusion)
+        if (node.IsBranchNode)
         {
-            // nó de galho: o dono precisa estar aprendido no nível pedido...
-            int owner = OwnerOf(node);
-            if (owner < 0 || GetLevel(owner) < minLevel)
+            // o galho precisa ser de um poder da lista Powers...
+            if (IndexOf(node.power) < 0)
                 return false;
 
             // ...e o tier anterior do mesmo galho precisa estar comprado
-            if (node.tier > 1 && !NodesOf(owner).Any(n =>
-                    !n.IsFusion && n.branch == node.branch && n.tier == node.tier - 1 && purchasedNodes.Contains(n)))
+            if (node.tier > 1 && !purchasedNodes.Contains(PreviousTier(node)))
                 return false;
         }
 
+        // fusão: cada poder pai precisa estar no nível pedido
+        int minLevel = Mathf.Max(1, node.requiredLevel);
         if (node.requiredPowers != null)
             foreach (PowerData power in node.requiredPowers)
-            {
-                int index = Array.IndexOf(powers, power);
-                if (index < 0 || GetLevel(index) < minLevel)
+                if (power != null && GetLevel(IndexOf(power)) < minLevel)
                     return false;
-            }
 
         if (node.requiredNodes != null)
             foreach (SkillNode required in node.requiredNodes)
                 if (required != null && !purchasedNodes.Contains(required))
                     return false;
 
+        if (node.requiredPlayerLevel > 0 &&
+            (!PlayerLevelBridge.IsAvailable || PlayerLevelBridge.Current < node.requiredPlayerLevel))
+            return false;
+
         return true;
     }
 
-    // fechado por ESCOLHA, não por falta de algo: outro galho ou outra fusão já foi escolhido
+    // nó do tier de baixo no mesmo galho (null no tier I, ou se ele falta na árvore)
+    public SkillNode PreviousTier(SkillNode node)
+    {
+        return tree != null && node != null && node.IsBranchNode && node.tier > 1
+            ? tree.GetBranchNode(node.power, node.tier - 1)
+            : null;
+    }
+
+    // fechado por ESCOLHA, não por falta de algo
     private bool IsSealed(SkillNode node)
     {
         // só uma fusão por partida
         if (node.IsFusion)
             return purchasedNodes.Any(n => n.IsFusion);
 
-        int owner = OwnerOf(node);
+        if (!node.IsBranchNode)
+            return false;
+
+        int owner = IndexOf(node.power);
         if (owner < 0)
             return false;
 
-        int[] deepest = BranchDepths(owner);
-        int branch = Mathf.Clamp(node.branch, 0, SkillNode.BranchCount - 1);
-        int touched = deepest.Count(d => d > 0);
-
-        // dois galhos já começados: o terceiro fecha inteiro
-        if (deepest[branch] == 0 && touched >= 2)
+        // galho não começado e os espaços de poder estão cheios: fecha o galho inteiro
+        if (!IsUnlocked(owner) && !HasFreeSlot)
             return true;
 
-        // outro galho já passou do limite do segundo galho: este fica no limite
-        if (node.tier > secondBranchMaxTier)
-            for (int b = 0; b < deepest.Length; b++)
-                if (b != branch && deepest[b] > secondBranchMaxTier)
-                    return true;
+        // maestria: se outro galho já chegou nela, este para no tier de baixo
+        return node.tier >= masteryTier && HasMasteryElsewhere(owner);
+    }
+
+    // algum OUTRO poder já chegou no tier de maestria?
+    public bool HasMasteryElsewhere(int powerIndex)
+    {
+        for (int i = 0; i < levels.Length; i++)
+            if (i != powerIndex && !powers[i].fusionOnly && levels[i] >= masteryTier)
+                return true;
 
         return false;
     }
 
-    // tier mais alto comprado em cada galho do poder (0 = galho intocado)
-    public int[] BranchDepths(int powerIndex)
-    {
-        int[] deepest = new int[SkillNode.BranchCount];
-
-        if (!IsValid(powerIndex))
-            return deepest;
-
-        foreach (SkillNode n in NodesOf(powerIndex))
-        {
-            if (n.IsFusion || !purchasedNodes.Contains(n))
-                continue;
-
-            int b = Mathf.Clamp(n.branch, 0, SkillNode.BranchCount - 1);
-            deepest[b] = Mathf.Max(deepest[b], n.tier);
-        }
-
-        return deepest;
-    }
-
-    // nós da árvore do poder, sem os vazios
+    // nós ligados ao poder: o galho dele e as fusões em que ele é pai
     public IEnumerable<SkillNode> NodesOf(int powerIndex)
     {
-        if (!IsValid(powerIndex) || powers[powerIndex].nodes == null)
+        if (!IsValid(powerIndex) || tree == null)
             return Enumerable.Empty<SkillNode>();
 
-        return powers[powerIndex].nodes.Where(n => n != null);
+        PowerData power = powers[powerIndex];
+        return tree.AllNodes.Where(n =>
+            (n.IsBranchNode && n.power == power) ||
+            (n.IsFusion && n.requiredPowers != null && n.requiredPowers.Contains(power)));
     }
 
-    // poder em cuja árvore o nó de galho está (-1 se não estiver em nenhuma)
-    private int OwnerOf(SkillNode node)
+    // posição do poder na lista Powers (-1 se não está nela)
+    public int IndexOf(PowerData power)
     {
-        for (int i = 0; i < powers.Length; i++)
-            if (powers[i].nodes != null && Array.IndexOf(powers[i].nodes, node) >= 0)
-                return i;
-
-        return -1;
+        return power != null ? Array.IndexOf(powers, power) : -1;
     }
 
     public bool CanAffordNode(SkillNode node)
@@ -708,15 +671,25 @@ public class PowerManager : MonoBehaviour
         }
     }
 
-    [ContextMenu("TESTE: listar os nós de todos os poderes")]
+    [ContextMenu("TESTE: listar os nós da árvore")]
     private void CheatListNodes()
     {
-        for (int i = 0; i < powers.Length; i++)
-            foreach (SkillNode node in NodesOf(i))
-            {
-                string where = node.IsFusion ? "fusão" : $"galho {node.branch} tier {node.tier}";
-                Debug.Log($"{powers[i].powerName} | {where} | {node.nodeName}: {GetNodeStatus(node)}");
-            }
+        if (tree == null)
+        {
+            Debug.LogWarning("O PowerManager não tem o asset GrimoireTreeData no campo Tree.");
+            return;
+        }
+
+        foreach (SkillNode node in tree.AllNodes)
+        {
+            string where = node.IsBranchNode && node.power != null
+                ? $"{node.power.powerName} tier {node.tier}"
+                : node.kind.ToString();
+            Debug.Log($"{where} | {node.nodeName}: {GetNodeStatus(node)}");
+        }
+
+        Debug.Log($"Espaços: {LearnedPowerCount}/{MaxPowers}. Níveis: " +
+                  string.Join(", ", powers.Select((p, i) => p.powerName + " " + levels[i])));
     }
 
     [ContextMenu("TESTE: abrir o espaço extra com Ouro")]

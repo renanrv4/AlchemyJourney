@@ -45,7 +45,6 @@ public class PowerUI : MonoBehaviour
     [SerializeField] private Rect leftPage = new Rect(0.11f, 0.16f, 0.36f, 0.78f);
     [Tooltip("Área útil da página direita dentro da imagem do livro (0 a 1, a partir do canto inferior esquerdo).")]
     [SerializeField] private Rect rightPage = new Rect(0.55f, 0.16f, 0.35f, 0.78f);
-    [SerializeField] private int bookSlots = 9;
     [SerializeField] private float openDuration = 1.4f;
     [SerializeField] private float closeDuration = 0.75f;
     [SerializeField] private int flippingPages = 3;
@@ -54,8 +53,6 @@ public class PowerUI : MonoBehaviour
     [Header("Textos")]
     [SerializeField] private string windowTitle = "Livro de Poderes";
     [SerializeField] private string openButtonLabel = "Poderes [Tab]";
-    [SerializeField] private string upgradeButtonLabel = "Melhorar";
-    [SerializeField] private string maxLevelLabel = "Nível máximo";
     [SerializeField] private string closeHint = "Tab ou Esc para fechar";
     [SerializeField] private string reagentsTitle = "Reagentes";
 
@@ -69,20 +66,12 @@ public class PowerUI : MonoBehaviour
         public float pulse;
     }
 
-    private class ListSlot
-    {
-        public Image border;
-        public Image glow;
-        public Text levelText;
-    }
-
     private enum WindowAnim { None, Opening, Closing }
 
     private static readonly ReagentType[] AllReagents =
         (ReagentType[])Enum.GetValues(typeof(ReagentType));
 
     private readonly List<HotbarSlot> hotbarSlots = new List<HotbarSlot>();
-    private readonly List<ListSlot> listSlots = new List<ListSlot>();
     private readonly List<RectTransform> gridCells = new List<RectTransform>();
 
     private Transform canvasRoot;
@@ -111,32 +100,21 @@ public class PowerUI : MonoBehaviour
     private WindowAnim anim = WindowAnim.None;
     private float animTime;
 
-    private Text levelLabel;
-    private Text nameText;
-    private Text loreText;
-    private Text descText;
-    private Text statsText;
-    private Image statsBox;
-    private Text upgradeLabel;
-    private Button upgradeButton;
     private Text bookReagentsText;
     private Text hudReagentsText;
 
-    private int selectedIndex;
     private float previousTimeScale = 1f;
 
-    // árvore do poder (aba da página direita) e a bifurcação do 3º espaço
+    // árvore na página esquerda e o nó mostrado na página direita
     private GrimoireTree tree;
-    private Text treeToggleLabel;
-    private Button forkGoldButton;
-    private Button forkLevelButton;
-    private Text forkGoldLabel;
-    private Text forkLevelLabel;
+    private GrimoireNodePage nodePage;
 
-    // usados pela GrimoireTree
+    // usados pela GrimoireTree e pela GrimoireNodePage
     internal Color InkColor => inkColor;
     internal Color ReadyColor => readyColor;
     internal Sprite SlotSprite => slotSprite;
+    internal Sprite BoxSprite => boxSprite;
+    internal Font TitleFont => font;
     internal bool ArtSlots => artSlots;
 
     private bool IsOpen => windowRoot != null && windowRoot.activeSelf;
@@ -246,7 +224,6 @@ public class PowerUI : MonoBehaviour
         if (Inventory != null)
             Inventory.OnInventoryChanged += OnInventoryChanged;
 
-        SelectPower(0);
         RefreshAll();
         RefreshReagents();
 
@@ -270,15 +247,7 @@ public class PowerUI : MonoBehaviour
 
     private bool AnyPowerAffordable()
     {
-        for (int i = 0; i < powerManager.PowerCount; i++)
-        {
-            if (powerManager.CanAffordPurchase(i))
-                return true;
-            if (powerManager.IsUnlocked(i) && !powerManager.IsMaxLevel(i) && powerManager.CanAffordUpgrade(i))
-                return true;
-        }
-
-        return false;
+        return powerManager.AnyNodeAvailable();
     }
 
     private void UpdatePowerHint()
@@ -309,7 +278,8 @@ public class PowerUI : MonoBehaviour
         UpdateWindowAnimation();
         UpdateIdle();
 
-        if (IsOpen && tree != null)
+        // durante a abertura quem mexe no tamanho dos nós é a animação de "brotar"
+        if (IsOpen && tree != null && anim == WindowAnim.None)
             tree.Tick();
 
         if (Keyboard.current == null)
@@ -324,7 +294,7 @@ public class PowerUI : MonoBehaviour
     private void OnInventoryChanged()
     {
         RefreshReagents();
-        RefreshDetail();
+        RefreshBook(); // o que dá ou não para pagar mudou
     }
 
     private void HandlePowersChanged()
@@ -387,6 +357,9 @@ public class PowerUI : MonoBehaviour
         anim = WindowAnim.None;
         windowRoot.SetActive(false);
         Time.timeScale = previousTimeScale;
+
+        if (tree != null)
+            tree.ClearHover();
     }
 
     private void UpdateWindowAnimation()
@@ -562,14 +535,6 @@ public class PowerUI : MonoBehaviour
 
         if (ribbon != null && anim == WindowAnim.None)
             ribbon.localEulerAngles = new Vector3(0f, 0f, Mathf.Sin(Time.unscaledTime * 1.3f) * 1.6f);
-
-        float alpha = 0.65f + 0.35f * Mathf.Sin(Time.unscaledTime * 4f);
-        for (int i = 0; i < listSlots.Count; i++)
-        {
-            Image glow = listSlots[i].glow;
-            if (glow != null && glow.enabled)
-                glow.color = new Color(1f, 1f, 1f, alpha);
-        }
     }
 
     private static float EaseOut(float x) => 1f - (1f - x) * (1f - x) * (1f - x);
@@ -816,8 +781,7 @@ public class PowerUI : MonoBehaviour
 
         RectTransform left = NewPage("LeftPage", pages, leftPage);
         RectTransform right = NewPage("RightPage", pages, rightPage);
-        BuildPowerList(left);
-        BuildDetail(right);
+        BuildTreePages(left, right);
 
         RectTransform decor = NewRect("Decor", bookRoot);
         Stretch(decor);
@@ -919,188 +883,20 @@ public class PowerUI : MonoBehaviour
         return image;
     }
 
-    private void BuildPowerList(RectTransform page)
+    // página esquerda: o título e o mapa da árvore; página direita: o nó mostrado e os reagentes
+    private void BuildTreePages(RectTransform left, RectTransform right)
     {
-        Vector2 top = new Vector2(0.5f, 1f);
+        Text title = NewText("Title", left, windowTitle, 44, inkColor, TextAnchor.MiddleCenter, FontStyle.Bold, font);
+        PlaceTop(title.rectTransform, 0f, 58f);
 
-        Text title = NewText("Title", page, windowTitle, 48, inkColor, TextAnchor.MiddleCenter, FontStyle.Bold, font);
-        PlaceTop(title.rectTransform, 0f, 62f);
+        tree = new GrimoireTree(this, powerManager, left);
+        nodePage = new GrimoireNodePage(this, powerManager, right, reagentsTitle, closeHint);
+        bookReagentsText = nodePage.ReagentsText;
 
-        AddDivider(page, -60f);
+        tree.OnShownNodeChanged += nodePage.Show;
 
-        const float cell = 128f;
-        const float spacing = 22f;
-        const int columns = 3;
-        float gridWidth = columns * cell + (columns - 1) * spacing;
-        float inset = artSlots ? 17f : 9f;
-
-        RectTransform grid = NewRect("PowerList", page);
-        PlaceFixed(grid, top, top, new Vector2(0f, -94f), new Vector2(gridWidth, gridWidth));
-
-        GridLayoutGroup layout = grid.gameObject.AddComponent<GridLayoutGroup>();
-        layout.cellSize = new Vector2(cell, cell);
-        layout.spacing = new Vector2(spacing, spacing);
-        layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        layout.constraintCount = columns;
-        layout.childAlignment = TextAnchor.UpperCenter;
-
-        int total = Mathf.Max(bookSlots, powerManager.PowerCount);
-
-        for (int i = 0; i < total; i++)
-        {
-            if (i >= powerManager.PowerCount)
-            {
-                Color lockedTint = artSlots ? new Color(0.62f, 0.55f, 0.48f, 0.55f) : new Color(0.45f, 0.36f, 0.25f, 0.45f);
-                Image empty = NewImage("Locked" + i, grid, lockedTint, slotSprite);
-                empty.raycastTarget = false;
-
-                Text mark = NewText("Mark", empty.transform, "?", 44, artSlots ? new Color(0.85f, 0.75f, 0.55f, 0.6f) : new Color(0.30f, 0.21f, 0.13f, 0.55f), TextAnchor.MiddleCenter, FontStyle.Bold);
-                Stretch(mark.rectTransform);
-                gridCells.Add(empty.rectTransform);
-                continue;
-            }
-
-            int index = i;
-            PowerData data = powerManager.GetPower(i);
-
-            Image border = NewImage("Power" + i, grid, Color.white, slotSprite);
-            Button button = border.gameObject.AddComponent<Button>();
-            button.targetGraphic = border;
-            ColorBlock colors = button.colors;
-            colors.normalColor = new Color(0.86f, 0.86f, 0.86f);
-            colors.highlightedColor = Color.white;
-            colors.selectedColor = Color.white;
-            colors.pressedColor = new Color(0.7f, 0.7f, 0.7f);
-            button.colors = colors;
-            button.onClick.AddListener(() => SelectPower(index));
-
-            if (!artSlots)
-            {
-                Image background = NewImage("Bg", border.transform, new Color(0.10f, 0.08f, 0.06f));
-                Stretch(background.rectTransform, 6f);
-                background.raycastTarget = false;
-            }
-
-            AddIcon(border.transform, data, inset, 18);
-
-            Image glow = null;
-            if (glowSprite != null)
-            {
-                glow = NewImage("Glow", border.transform, Color.white, glowSprite);
-                Stretch(glow.rectTransform, -16f);
-                glow.raycastTarget = false;
-            }
-
-            Text levelText = AddLevelBadge(border.transform, new Vector2(1f, 0f), new Vector2(10f, -10f));
-
-            listSlots.Add(new ListSlot { border = border, glow = glow, levelText = levelText });
-            gridCells.Add(border.rectTransform);
-        }
-
-        Text reagentsHeader = NewText("ReagentsTitle", page, reagentsTitle, 32, inkColor, TextAnchor.MiddleCenter, FontStyle.Bold, font);
-        PlaceTop(reagentsHeader.rectTransform, -540f, 38f);
-
-        bookReagentsText = NewText("Reagents", page, "", 27, inkColor, TextAnchor.UpperCenter);
-        PlaceTop(bookReagentsText.rectTransform, -580f, 76f);
-
-        Text hint = NewText("Hint", page, closeHint, 22, new Color(inkColor.r, inkColor.g, inkColor.b, 0.75f), TextAnchor.MiddleCenter, FontStyle.Italic);
-        PlaceFixed(hint.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(500f, 30f));
-    }
-
-    private void BuildDetail(RectTransform page)
-    {
-        Vector2 top = new Vector2(0.5f, 1f);
-
-        levelLabel = NewText("LevelLabel", page, "", 26, inkColor, TextAnchor.MiddleCenter, FontStyle.Italic);
-        PlaceTop(levelLabel.rectTransform, 0f, 34f);
-
-        nameText = NewText("Name", page, "", 50, inkColor, TextAnchor.MiddleCenter, FontStyle.Bold, font);
-        PlaceTop(nameText.rectTransform, -30f, 64f);
-
-        AddDivider(page, -94f);
-
-        descText = NewText("Description", page, "", DescriptionSize, inkColor, TextAnchor.UpperCenter);
-        descText.lineSpacing = 0.95f;
-
-        loreText = NewText("Lore", page, "", LoreSize, new Color(inkColor.r, inkColor.g, inkColor.b, 0.72f), TextAnchor.UpperCenter, FontStyle.Italic);
-        loreText.lineSpacing = 0.95f;
-
-        statsBox = boxSprite != null
-            ? NewImage("StatsBox", page, Color.white, boxSprite)
-            : NewImage("StatsBox", page, new Color(0.40f, 0.26f, 0.12f, 0.14f));
-        statsBox.raycastTarget = false;
-
-        statsText = NewText("Stats", statsBox.transform, "", StatsSize, inkColor, TextAnchor.UpperLeft);
-        Stretch(statsText.rectTransform, 22f);
-
-        upgradeButton = NewButton("UpgradeButton", page, upgradeButtonLabel, 32, out upgradeLabel);
-        PlaceFixed((RectTransform)upgradeButton.transform, top, top, new Vector2(0f, UpgradeButtonY), new Vector2(290f, 76f));
-        upgradeButton.onClick.AddListener(() =>
-        {
-            if (powerManager.IsUnlocked(selectedIndex))
-                powerManager.TryUpgrade(selectedIndex);
-            else
-                powerManager.TryPurchase(selectedIndex);
-        });
-
-        // bifurcação do 3º espaço: aparece no lugar do botão Comprar quando os espaços acabam
-        forkGoldButton = NewButton("ForkGold", page, "", 26, out forkGoldLabel);
-        PlaceFixed((RectTransform)forkGoldButton.transform, top, top, new Vector2(-124f, UpgradeButtonY), new Vector2(232f, 76f));
-        forkGoldButton.onClick.AddListener(() => powerManager.TryUnlockGoldSlot());
-
-        forkLevelButton = NewButton("ForkLevel", page, "", 26, out forkLevelLabel);
-        PlaceFixed((RectTransform)forkLevelButton.transform, top, top, new Vector2(124f, UpgradeButtonY), new Vector2(232f, 76f));
-        forkLevelButton.onClick.AddListener(() => powerManager.TryUnlockLevelSlot());
-
-        // botão no canto de cima: alterna entre os detalhes e a árvore do poder
-        Button treeToggle = NewButton("TreeToggle", page, "Árvore", 24, out treeToggleLabel);
-        PlaceFixed((RectTransform)treeToggle.transform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(0f, 4f), new Vector2(130f, 46f));
-        treeToggle.onClick.AddListener(ToggleTree);
-
-        tree = new GrimoireTree(this, powerManager, page);
-    }
-
-    private void ToggleTree()
-    {
-        tree.Visible = !tree.Visible;
-        Sound.Play("page");
-        RefreshDetail();
-    }
-
-    private const int DescriptionSize = 29;
-    private const int LoreSize = 25;
-    private const int StatsSize = 27;
-    private const float DetailTop = -122f;
-    private const float UpgradeButtonY = -584f;
-
-    private void LayoutDetail()
-    {
-        float limit = UpgradeButtonY - 16f;
-
-        for (int shrink = 0; shrink <= 6; shrink++)
-        {
-            descText.fontSize = DescriptionSize - shrink;
-            loreText.fontSize = LoreSize - shrink;
-            statsText.fontSize = StatsSize - Mathf.Min(shrink, 3);
-
-            float y = DetailTop;
-            y = PlaceFlow(descText, y, 6f) - 12f;
-            y = string.IsNullOrEmpty(loreText.text) ? y : PlaceFlow(loreText, y, 22f) - 18f;
-
-            float statsHeight = statsText.preferredHeight + 44f;
-            PlaceTop(statsBox.rectTransform, y, statsHeight);
-
-            if (y - statsHeight >= limit)
-                return;
-        }
-    }
-
-    private static float PlaceFlow(Text text, float y, float sideInset)
-    {
-        PlaceTop(text.rectTransform, y, 10f, sideInset);
-        float height = text.preferredHeight;
-        text.rectTransform.sizeDelta = new Vector2(-2f * sideInset, height);
-        return y - height;
+        // os nós "brotam" de baixo para cima quando o livro abre
+        gridCells.AddRange(tree.NodeRects);
     }
 
     private Color SlotTint(bool ready)
@@ -1137,38 +933,22 @@ public class PowerUI : MonoBehaviour
         }
     }
 
-    private void SelectPower(int index)
-    {
-        if (powerManager.PowerCount == 0)
-            return;
-
-        int newIndex = Mathf.Clamp(index, 0, powerManager.PowerCount - 1);
-        if (newIndex != selectedIndex) Sound.Play("page");
-        selectedIndex = newIndex;
-        RefreshAll();
-    }
-
     private void RefreshAll()
     {
         for (int i = 0; i < hotbarSlots.Count; i++)
             hotbarSlots[i].levelText.text = "Nv " + powerManager.GetUnlockedPowerLevel(i);
 
-        for (int i = 0; i < listSlots.Count; i++)
-        {
-            ListSlot slot = listSlots[i];
-            bool selected = i == selectedIndex;
+        RefreshBook();
+    }
 
-            int level = powerManager.GetLevel(i);
+    // árvore e página direita (só com o livro aberto)
+    private void RefreshBook()
+    {
+        if (!IsOpen || tree == null)
+            return;
 
-            slot.levelText.text = level > 0 ? "Nv " + level : "Bloqueado";
-
-            if (slot.glow != null)
-                slot.glow.enabled = selected;
-            else
-                slot.border.color = selected ? readyColor : notReadyColor;
-        }
-
-        RefreshDetail();
+        tree.Refresh();
+        nodePage.Show(tree.ShownNode);
     }
 
     private Image reagentPlate;
@@ -1211,146 +991,6 @@ public class PowerUI : MonoBehaviour
         return result;
     }
 
-    private void RefreshDetail()
-    {
-        if (!IsOpen || powerManager.PowerCount == 0)
-            return;
-
-        int i = selectedIndex;
-        PowerData data = powerManager.GetPower(i);
-        int level = powerManager.GetLevel(i);
-
-        bool unlocked = powerManager.IsUnlocked(i);
-        bool max = unlocked && powerManager.IsMaxLevel(i);
-
-        levelLabel.text = unlocked
-            ? "Nível " + level + " de " + data.maxLevel
-            : "Bloqueado";
-
-        nameText.text = data.powerName;
-
-        // aba da árvore: esconde os detalhes e deixa a árvore desenhar a página
-        bool showTree = tree.Visible;
-        treeToggleLabel.text = showTree ? "Detalhes" : "Árvore";
-        descText.gameObject.SetActive(!showTree);
-        loreText.gameObject.SetActive(!showTree);
-        statsBox.gameObject.SetActive(!showTree);
-        upgradeButton.gameObject.SetActive(!showTree);
-        forkGoldButton.gameObject.SetActive(false);
-        forkLevelButton.gameObject.SetActive(false);
-
-        if (showTree)
-        {
-            tree.Show(i);
-            return;
-        }
-
-        loreText.text = data.lore;
-        descText.text = data.description;
-
-        string statName = string.IsNullOrEmpty(data.statLabel) ? "Dano" : data.statLabel;
-        string stats;
-
-        if (!unlocked)
-        {
-            stats =
-                statName + ":  <b>" + Format(data.baseDamage) + "</b>\n" +
-                "Recarga:  <b>" + Format(data.baseCooldown) + "s</b>\n";
-
-            if (data.fusionOnly)
-            {
-                stats += "<i>Só se aprende por uma fusão na árvore.</i>";
-                upgradeButton.interactable = false;
-                upgradeLabel.text = "Fusão";
-            }
-            else if (!powerManager.HasFreeSlot)
-            {
-                stats += SlotsFullText();
-                ShowForkOrFull();
-            }
-            else
-            {
-                powerManager.GetUpgradeCost(i, out int first, out int second);
-
-                stats += "<i>Custo para desbloquear:</i>\n" + CostLines(data, first, second) + "\n" +
-                         "<i>Espaços usados: " + powerManager.LearnedPowerCount + " de " + powerManager.MaxPowers + "</i>";
-
-                upgradeButton.interactable = powerManager.CanAffordPurchase(i);
-                upgradeLabel.text = "Comprar";
-            }
-        }
-        else
-        {
-            // valores do PowerManager: já incluem os bônus da árvore
-            stats =
-                statName + ":  <b>" + Format(powerManager.GetDamage(i)) + "</b>" +
-                (max ? "" : "   →   " + Format(powerManager.GetDamageAt(i, level + 1))) + "\n" +
-                "Recarga:  <b>" + Format(powerManager.GetCooldown(i)) + "s</b>" +
-                (max ? "" : "   →   " + Format(powerManager.GetCooldownAt(i, level + 1)) + "s") + "\n";
-
-            if (max)
-            {
-                stats += "<b>" + maxLevelLabel + "!</b>";
-                upgradeButton.interactable = false;
-                upgradeLabel.text = maxLevelLabel;
-            }
-            else
-            {
-                powerManager.GetUpgradeCost(i, out int first, out int second);
-
-                stats += "<i>Custo do próximo nível:</i>\n" + CostLines(data, first, second);
-
-                upgradeButton.interactable = powerManager.CanAffordUpgrade(i);
-                upgradeLabel.text = upgradeButtonLabel;
-            }
-        }
-
-        statsText.text = stats;
-        LayoutDetail();
-    }
-
-    private string CostLines(PowerData data, int first, int second)
-    {
-        return data.firstReagent == data.secondReagent
-            ? CostLine(data.firstReagent, first + second)
-            : CostLine(data.firstReagent, first) + "\n" + CostLine(data.secondReagent, second);
-    }
-
-    private string SlotsFullText()
-    {
-        string text = "<i>Seus " + powerManager.MaxPowers + " espaços de poder estão ocupados.</i>\n";
-
-        if (powerManager.ChosenExtraSlot == PowerManager.ExtraSlot.None)
-            text += "Abra um 3º espaço com <b>Ouro</b> ou pelo <b>nível</b>.\n<i>Só dá para escolher um dos dois.</i>";
-        else
-            text += "<i>Este poder fica para a próxima partida.</i>";
-
-        return text;
-    }
-
-    // espaços cheios: mostra a bifurcação (se ainda não escolheu) ou avisa que acabou
-    private void ShowForkOrFull()
-    {
-        if (powerManager.ChosenExtraSlot != PowerManager.ExtraSlot.None)
-        {
-            upgradeButton.interactable = false;
-            upgradeLabel.text = "Sem espaço";
-            return;
-        }
-
-        upgradeButton.gameObject.SetActive(false);
-        forkGoldButton.gameObject.SetActive(true);
-        forkLevelButton.gameObject.SetActive(true);
-
-        forkGoldLabel.text = powerManager.GoldSlotCost + " de Ouro";
-        forkGoldButton.interactable = powerManager.CanUnlockGoldSlot();
-
-        forkLevelLabel.text = PlayerLevelBridge.IsAvailable
-            ? "Nível " + powerManager.LevelSlotRequirement
-            : "Nível (em breve)";
-        forkLevelButton.interactable = powerManager.CanUnlockLevelSlot();
-    }
-
     internal string CostLine(ReagentType type, int needed)
     {
         int have = Inventory != null ? Inventory.GetQuantity(type) : 0;
@@ -1386,7 +1026,7 @@ public class PowerUI : MonoBehaviour
         }
     }
 
-    private static string Format(float value)
+    internal static string Format(float value)
     {
         return value.ToString("0.#");
     }
@@ -1412,7 +1052,7 @@ public class PowerUI : MonoBehaviour
         }
     }
 
-    private Text AddLevelBadge(Transform slot, Vector2 corner, Vector2 offset)
+    internal Text AddLevelBadge(Transform slot, Vector2 corner, Vector2 offset)
     {
         Image badge = NewImage("LevelBadge", slot, new Color(0.22f, 0.14f, 0.09f), plainFrame);
         PlaceFixed(badge.rectTransform, corner, corner, offset, new Vector2(72f, 38f));
@@ -1425,7 +1065,7 @@ public class PowerUI : MonoBehaviour
         return text;
     }
 
-    private void AddDivider(RectTransform page, float y)
+    internal void AddDivider(RectTransform page, float y)
     {
         Vector2 top = new Vector2(0.5f, 1f);
 

@@ -26,7 +26,6 @@ public class SkillNode : ScriptableObject
     }
 
     public const int MaxTier = 5;
-    public const int BranchCount = 3; // árvore antiga (sai na 4.2)
 
     [Header("Identidade")]
     public string nodeName = "Novo Nó";
@@ -60,11 +59,7 @@ public class SkillNode : ScriptableObject
     [Tooltip("Fusion: o poder novo que o nó ensina. Ele também precisa estar na lista Powers do PowerManager.")]
     public PowerData grantsPower;
 
-    [Header("Antigo: árvore por poder (sai na 4.2)")]
-    [Tooltip("Galho dentro da árvore antiga de um poder: 0, 1 ou 2. Não use em nós novos.")]
-    [Range(0, BranchCount - 1)] public int branch;
-
-    public bool IsFusion => grantsPower != null;
+    public bool IsFusion => kind == NodeKind.Fusion;
 
     // nó de galho: Power (tier I) ou Upgrade (tiers II a V)
     public bool IsBranchNode => kind == NodeKind.Power || kind == NodeKind.Upgrade;

@@ -13,20 +13,18 @@ MonoBehaviour:
   m_Name: ChamaFilosofal
   m_EditorClassIdentifier: Assembly-CSharp::PowerData
   powerName: Chama Filosofal
-  castSound: fire
   icon: {fileID: 21300000, guid: 7a6e50434863426aa0dfd8f8b75f2473, type: 3}
   description: "Uma explos\xE3o de chamas ao redor do alquimista queima todos os
     inimigos pr\xF3ximos."
   lore: Queima apenas aquilo que deve ser purificado.
+  castRange: 6
   effectPrefab: {fileID: 1208508240204678048, guid: 27ce6212b8e228236883a6026fef94ff, type: 3}
+  castSound: fire
   baseDamage: 100
   damagePerLevel: 25
   baseCooldown: 8
   cooldownReductionPerLevel: 0.5
   minCooldown: 2
-  maxLevel: 10
-  firstReagent: 0
-  firstBaseAmount: 3
-  secondReagent: 2
-  secondBaseAmount: 1
-  costGrowth: 1.5
+  radiusGrowthPerLevel: 0.1
+  statLabel: Dano
+  fusionOnly: 0

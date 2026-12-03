@@ -15,9 +15,13 @@ MonoBehaviour:
   nodeName: "Novo N\xF3"
   icon: {fileID: 0}
   description: "O que o n\xF3 faz."
-  requiredPowers: []
+  kind: 0
+  power: {fileID: 11400000, guid: 56ecd8b406073772d8e84e63abcec6a3, type: 2}
+  tier: 1
   requiredLevel: 1
+  requiredPowers: []
   requiredNodes: []
+  requiredPlayerLevel: 0
   cost: []
   modifiers:
     damage: 0

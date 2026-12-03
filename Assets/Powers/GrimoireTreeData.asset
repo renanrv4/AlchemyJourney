@@ -12,5 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58a19187a59ce4349afe3b5cfe7f1626, type: 3}
   m_Name: GrimoireTreeData
   m_EditorClassIdentifier: Assembly-CSharp::GrimoireTreeData
-  branches: []
-  nodes: []
+  branches:
+  - {fileID: 11400000, guid: 56ecd8b406073772d8e84e63abcec6a3, type: 2}
+  - {fileID: 11400000, guid: 3e8bf1c64fd80d94c920f3a66c936ec3, type: 2}
+  - {fileID: 11400000, guid: 684e9d4403745834f9b44541505c6d6f, type: 2}
+  - {fileID: 11400000, guid: f40fb9c437890a8db98da139e4cf9321, type: 2}
+  - {fileID: 11400000, guid: ed4114fddb252a147a52f3a5bded907a, type: 2}
+  nodes:
+  - {fileID: 11400000, guid: 21bfe2336fb5b434583575fac2ba130f, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

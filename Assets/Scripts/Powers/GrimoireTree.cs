@@ -1,25 +1,33 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Árvore de um poder no Grimório: 3 galhos (colunas) x 3 tiers (linhas) e, embaixo, as fusões.
-// Não é um componente: o PowerUI cria esta classe dentro da página direita
-// e chama Show (trocou de poder / algo mudou) e Tick (todo frame com o livro aberto).
+// Mapa da árvore do Grimório na página esquerda: um galho (coluna) por poder,
+// os tiers subindo a partir da raiz (a maestria, IV e V, em roxo),
+// as fusões entre colunas vizinhas e os nós de Ouro no topo.
+// Passar o mouse mostra o nó na página direita; clicar deixa o nó escolhido.
+// Não é um componente: o PowerUI cria esta classe e chama Refresh (algo mudou) e Tick (todo frame).
 public class GrimoireTree
 {
-    private const float NodeSize = 70f;
-    private const float ColumnGap = 150f;
-    private const float FirstTierY = -112f;
-    private const float TierGap = 86f;
-    private const float FusionTitleY = -364f;
-    private const float FusionSize = 60f;
-    private const float FusionY = -394f;
-    private const float InfoY = -462f;
-    private const float InfoHeight = 116f;
-    private const float BuyY = -584f;
+    // posições em fração da página (0 = esquerda/embaixo, 1 = direita/em cima); índice = tier
+    private static readonly float[] TierY = { 0f, 0.17f, 0.315f, 0.455f, 0.605f, 0.745f };
+    private const float RootY = 0.05f;
+    private const float FusionY = 0.385f;
+    private const float GoldY = 0.865f;
 
-    private static readonly Vector2 Top = new Vector2(0.5f, 1f);
+    private const float PowerNodeSize = 84f;
+    private const float NodeSize = 66f;
+    private const float FusionSize = 50f;
+    private const float RootSize = 34f;
+    private const float LineWidth = 5f;
+
+    // maestria (tiers IV e V) em roxo: comprado fica roxo forte, o resto leva um tom roxo por cima do status
+    private static readonly Color MasteryPurchased = new Color(0.82f, 0.55f, 1f);
+    private static readonly Color MasteryTint = new Color(0.80f, 0.62f, 1f);
+
+    private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
 
     private class NodeView
     {
@@ -27,146 +35,167 @@ public class GrimoireTree
         public Image frame;
         public Text mark;
         public string label;
+        public Text level; // só na base do galho (tier I): "Nv 2"
+    }
+
+    // linha entre dois nós; from = null é a raiz
+    private class LineView
+    {
+        public Image image;
+        public SkillNode from;
+        public SkillNode to;
     }
 
     private readonly PowerUI ui;
     private readonly PowerManager powerManager;
-    private readonly RectTransform root;
     private readonly RectTransform linesRoot;
     private readonly RectTransform nodesRoot;
     private readonly Image selectionGlow;
-    private readonly Text fusionTitle;
-    private readonly Text infoText;
-    private readonly Button buyButton;
-    private readonly Text buyLabel;
+    private readonly Vector2 size;
     private readonly List<NodeView> views = new List<NodeView>();
+    private readonly List<LineView> lines = new List<LineView>();
 
-    private int powerIndex = -1;
     private SkillNode selected;
+    private SkillNode hovered;
+
+    // o nó mostrado na página direita: o do mouse, ou o escolhido com clique
+    public SkillNode ShownNode => hovered != null ? hovered : selected;
+    public event Action<SkillNode> OnShownNodeChanged;
+
+    // nós de baixo para cima (o PowerUI usa para a animação de abrir o livro)
+    public IEnumerable<RectTransform> NodeRects =>
+        views.Select(v => v.frame.rectTransform).OrderBy(r => r.anchoredPosition.y);
 
     public GrimoireTree(PowerUI ui, PowerManager powerManager, RectTransform page)
     {
         this.ui = ui;
         this.powerManager = powerManager;
 
-        root = ui.NewRect("Tree", page);
+        RectTransform root = ui.NewRect("Tree", page);
         PowerUI.Stretch(root);
+        size = page.rect.size; // o livro tem tamanho fixo, então a página já sabe o dela
 
-        // ordem importa: linhas atrás, depois o brilho da seleção, depois os nós
+        // ordem importa: faixas e linhas atrás, depois o brilho da seleção, depois os nós
         linesRoot = ui.NewRect("Lines", root);
         PowerUI.Stretch(linesRoot);
 
-        selectionGlow = ui.NewImage("Selection", root, ui.ReadyColor);
+        selectionGlow = ui.NewImage("Selection", root, ui.ReadyColor, ui.SlotSprite);
         selectionGlow.raycastTarget = false;
         selectionGlow.enabled = false;
 
         nodesRoot = ui.NewRect("Nodes", root);
         PowerUI.Stretch(nodesRoot);
 
-        fusionTitle = ui.NewText("FusionTitle", root, "Fusão (só uma por partida)", 21, ui.InkColor, TextAnchor.MiddleCenter, FontStyle.Italic);
-        PowerUI.PlaceTop(fusionTitle.rectTransform, FusionTitleY, 28f);
+        Build();
 
-        infoText = ui.NewText("Info", root, "", 21, ui.InkColor, TextAnchor.UpperCenter);
-        infoText.lineSpacing = 0.95f;
-        PowerUI.PlaceTop(infoText.rectTransform, InfoY, InfoHeight, 10f);
-
-        buyButton = ui.NewButton("BuyNode", root, "Aprender", 30, out buyLabel);
-        PowerUI.PlaceFixed((RectTransform)buyButton.transform, Top, Top, new Vector2(0f, BuyY), new Vector2(290f, 76f));
-        buyButton.onClick.AddListener(() =>
-        {
-            if (selected != null)
-                powerManager.TryPurchaseNode(selected); // o PowerManager avisa a interface, que chama Show de novo
-        });
-
-        root.gameObject.SetActive(false);
-    }
-
-    public bool Visible
-    {
-        get => root.gameObject.activeSelf;
-        set => root.gameObject.SetActive(value);
-    }
-
-    // mostra a árvore do poder; só remonta os botões quando o poder muda
-    public void Show(int index)
-    {
-        if (index != powerIndex)
-        {
-            powerIndex = index;
-            Rebuild();
-        }
-
-        Refresh();
-    }
-
-    // os nós disponíveis pulsam de leve
-    public void Tick()
-    {
-        if (!Visible)
-            return;
-
-        float pulse = 1f + 0.06f * Mathf.Sin(Time.unscaledTime * 5f);
-
-        foreach (NodeView view in views)
-        {
-            bool available = powerManager.GetNodeStatus(view.node) == PowerManager.NodeStatus.Available;
-            view.frame.rectTransform.localScale = Vector3.one * (available ? pulse : 1f);
-        }
+        // começa mostrando a base do primeiro galho
+        selected = views.Select(v => v.node).FirstOrDefault(n => n.kind == SkillNode.NodeKind.Power)
+                   ?? views.Select(v => v.node).FirstOrDefault();
     }
 
     // ---------- montagem ----------
 
-    private void Rebuild()
+    private void Build()
     {
-        foreach (Transform child in linesRoot)
-            Object.Destroy(child.gameObject);
-        foreach (Transform child in nodesRoot)
-            Object.Destroy(child.gameObject);
-        views.Clear();
-        selected = null;
-
-        List<SkillNode> nodes = powerManager.NodesOf(powerIndex).ToList();
-        List<SkillNode> branchNodes = nodes.Where(n => !n.IsFusion).ToList();
-        List<SkillNode> fusions = nodes.Where(n => n.IsFusion).ToList();
-
-        // linhas ligando cada tier ao anterior do mesmo galho
-        foreach (SkillNode node in branchNodes)
-            if (node.tier > 1 && branchNodes.Any(n => n.branch == node.branch && n.tier == node.tier - 1))
-                AddLine(node.branch, node.tier);
-
-        foreach (SkillNode node in branchNodes)
-            AddNode(node, BranchPosition(node.branch, node.tier), NodeSize, Roman(node.tier));
-
-        // fusões centralizadas numa linha embaixo
-        fusionTitle.gameObject.SetActive(fusions.Count > 0);
-        for (int i = 0; i < fusions.Count; i++)
+        GrimoireTreeData data = powerManager.Tree;
+        if (data == null || data.branches == null || data.branches.Length == 0)
         {
-            float x = (i - (fusions.Count - 1) * 0.5f) * (FusionSize + 26f);
-            AddNode(fusions[i], new Vector2(x, FusionY), FusionSize, "F");
+            Text empty = ui.NewText("Empty", nodesRoot, "<i>A árvore ainda não foi montada.</i>", 24, ui.InkColor, TextAnchor.MiddleCenter);
+            PowerUI.Stretch(empty.rectTransform);
+            return;
         }
 
-        if (views.Count > 0)
-            selected = views[0].node;
+        int columns = data.branches.Length;
+        Vector2 rootPos = Pos(0.5f, RootY);
+
+        // galhos: raiz → tier I → II → ... → V (o nome do poder aparece ao passar o mouse)
+        for (int c = 0; c < columns; c++)
+        {
+            PowerData power = data.branches[c];
+            if (power == null)
+                continue;
+
+            float x = ColumnX(c, columns);
+            SkillNode below = null;
+            foreach (SkillNode node in data.BranchNodes(power))
+            {
+                Vector2 pos = Pos(x, TierY[Mathf.Clamp(node.tier, 1, SkillNode.MaxTier)]);
+                Vector2 from = below == null ? rootPos : views.First(v => v.node == below).frame.rectTransform.anchoredPosition;
+                AddLine(from, pos, below, node);
+
+                bool isBase = node.kind == SkillNode.NodeKind.Power;
+                Sprite icon = node.icon != null ? node.icon : isBase ? power.icon : null;
+                AddNode(node, pos, isBase ? PowerNodeSize : NodeSize, GrimoireTree.Roman(node.tier), icon, false);
+                below = node;
+            }
+        }
+
+        // fusões: entre as colunas dos dois pais, ligadas ao tier pedido de cada um
+        foreach (SkillNode fusion in data.AllNodes.Where(n => n.IsFusion))
+        {
+            PowerData[] parents = (fusion.requiredPowers ?? new PowerData[0]).Where(p => p != null).Distinct().ToArray();
+            int[] parentColumns = parents.Select(data.ColumnOf).Where(c => c >= 0).ToArray();
+
+            float x = parentColumns.Length > 0 ? parentColumns.Average(c => ColumnX(c, columns)) : 0.5f;
+            Vector2 pos = Pos(x, FusionY);
+
+            foreach (PowerData parent in parents)
+            {
+                SkillNode anchor = data.BranchNodes(parent).LastOrDefault(n => n.tier <= Mathf.Max(1, fusion.requiredLevel));
+                NodeView anchorView = views.FirstOrDefault(v => v.node == anchor);
+                if (anchorView != null)
+                    AddLine(anchorView.frame.rectTransform.anchoredPosition, pos, anchor, fusion);
+            }
+
+            Sprite icon = fusion.icon != null ? fusion.icon : fusion.grantsPower != null ? fusion.grantsPower.icon : null;
+            AddNode(fusion, pos, FusionSize, "F", icon, true);
+        }
+
+        // nós de Ouro: uma fileira no topo
+        List<SkillNode> gold = data.AllNodes
+            .Where(n => n.kind == SkillNode.NodeKind.Slot || n.kind == SkillNode.NodeKind.Stone).ToList();
+        if (gold.Count > 0)
+            AddGoldBand();
+        for (int i = 0; i < gold.Count; i++)
+        {
+            string label = gold[i].kind == SkillNode.NodeKind.Slot ? "+1" : "P";
+            AddNode(gold[i], Pos((i + 1f) / (gold.Count + 1f), GoldY), NodeSize, label, gold[i].icon, false);
+        }
+
+        // a raiz por cima das linhas que saem dela
+        Image rootImage = ui.NewImage("Root", nodesRoot, ui.ReadyColor, ui.SlotSprite);
+        PowerUI.PlaceFixed(rootImage.rectTransform, Vector2.zero, Center, rootPos, Vector2.one * RootSize);
+        rootImage.rectTransform.localEulerAngles = new Vector3(0f, 0f, 45f);
+        rootImage.raycastTarget = false;
     }
 
-    private static Vector2 BranchPosition(int branch, int tier)
+    // faixa dourada atrás da fileira de nós de Ouro
+    private void AddGoldBand()
     {
-        return new Vector2((branch - 1) * ColumnGap, FirstTierY - (tier - 1) * TierGap);
+        Image goldBand = ui.NewImage("GoldBand", linesRoot, new Color(ui.ReadyColor.r, ui.ReadyColor.g, ui.ReadyColor.b, 0.16f));
+        PowerUI.PlaceFixed(goldBand.rectTransform, Vector2.zero, Center, Pos(0.5f, GoldY), new Vector2(size.x, NodeSize + 26f));
+        goldBand.raycastTarget = false;
     }
 
-    private void AddNode(SkillNode node, Vector2 position, float size, string label)
+    private Vector2 Pos(float x, float y) => new Vector2(x * size.x, y * size.y);
+
+    private static float ColumnX(int column, int columns) => (column + 0.5f) / columns;
+
+    private void AddNode(SkillNode node, Vector2 position, float nodeSize, string label, Sprite icon, bool diamond)
     {
-        Image frame = ui.NewImage("Node_" + node.nodeName, nodesRoot, Color.white, ui.SlotSprite);
-        PowerUI.PlaceFixed(frame.rectTransform, Top, Top, position, Vector2.one * size);
+        Image frame = ui.NewImage("Node_" + node.name, nodesRoot, Color.white, ui.SlotSprite);
+        PowerUI.PlaceFixed(frame.rectTransform, Vector2.zero, Center, position, Vector2.one * nodeSize);
+        if (diamond)
+            frame.rectTransform.localEulerAngles = new Vector3(0f, 0f, 45f);
 
         Button button = frame.gameObject.AddComponent<Button>();
         button.targetGraphic = frame;
-        button.onClick.AddListener(() =>
-        {
-            selected = node;
-            Sound.Play("page");
-            Refresh();
-        });
+        button.transition = Selectable.Transition.None; // a cor vem do status do nó
+        button.onClick.AddListener(() => Select(node));
+
+        GrimoireNodeHover hover = frame.gameObject.AddComponent<GrimoireNodeHover>();
+        hover.OnEnter = () => SetHovered(node);
+        hover.OnExit = () => { if (hovered == node) SetHovered(null); };
 
         if (!ui.ArtSlots)
         {
@@ -175,45 +204,105 @@ public class GrimoireTree
             background.raycastTarget = false;
         }
 
-        if (node.icon != null)
+        if (icon != null)
         {
-            Image icon = ui.NewImage("Icon", frame.transform, Color.white, node.icon);
-            PowerUI.Stretch(icon.rectTransform, size * 0.16f);
-            icon.preserveAspect = true;
-            icon.raycastTarget = false;
+            Image iconImage = ui.NewImage("Icon", frame.transform, Color.white, icon);
+            PowerUI.Stretch(iconImage.rectTransform, nodeSize * 0.16f);
+            iconImage.preserveAspect = true;
+            iconImage.raycastTarget = false;
+            if (diamond)
+                iconImage.rectTransform.localEulerAngles = new Vector3(0f, 0f, -45f);
         }
 
-        Text mark = ui.NewText("Mark", frame.transform, "", Mathf.RoundToInt(size * 0.4f), Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
+        Text mark = ui.NewText("Mark", frame.transform, "", Mathf.RoundToInt(nodeSize * 0.4f), Color.white, TextAnchor.MiddleCenter, FontStyle.Bold);
         PowerUI.Stretch(mark.rectTransform);
         PowerUI.AddOutline(mark);
+        if (diamond)
+            mark.rectTransform.localEulerAngles = new Vector3(0f, 0f, -45f);
 
-        views.Add(new NodeView { node = node, frame = frame, mark = mark, label = node.icon != null ? "" : label });
+        // base do galho: selo com o nível do poder no canto
+        Text level = null;
+        if (node.kind == SkillNode.NodeKind.Power)
+            level = ui.AddLevelBadge(frame.transform, new Vector2(1f, 0f), new Vector2(14f, -12f));
+
+        views.Add(new NodeView { node = node, frame = frame, mark = mark, label = icon != null ? "" : label, level = level });
     }
 
-    private void AddLine(int branch, int tier)
+    // linha reta de centro a centro (os nós ficam por cima e escondem as pontas)
+    private void AddLine(Vector2 a, Vector2 b, SkillNode from, SkillNode to)
     {
-        Vector2 below = BranchPosition(branch, tier);
-        Vector2 above = BranchPosition(branch, tier - 1);
+        Image line = ui.NewImage("Line", linesRoot, Color.white);
+        RectTransform rect = line.rectTransform;
+        Vector2 delta = b - a;
 
-        Image line = ui.NewImage("Line", linesRoot, new Color(ui.InkColor.r, ui.InkColor.g, ui.InkColor.b, 0.45f));
-        float top = above.y - NodeSize;   // base do nó de cima
-        float length = top - below.y;     // até o topo do nó de baixo
-        PowerUI.PlaceFixed(line.rectTransform, Top, Top, new Vector2(above.x, top), new Vector2(4f, length));
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.zero;
+        rect.pivot = new Vector2(0f, 0.5f);
+        rect.anchoredPosition = a;
+        rect.sizeDelta = new Vector2(delta.magnitude, LineWidth);
+        rect.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
         line.raycastTarget = false;
+
+        lines.Add(new LineView { image = line, from = from, to = to });
+    }
+
+    // ---------- seleção e mouse ----------
+
+    private void Select(SkillNode node)
+    {
+        if (selected != node)
+            Sound.Play("page");
+
+        selected = node;
+        Refresh();
+        OnShownNodeChanged?.Invoke(ShownNode);
+    }
+
+    private void SetHovered(SkillNode node)
+    {
+        if (hovered == node)
+            return;
+
+        hovered = node;
+        OnShownNodeChanged?.Invoke(ShownNode);
+    }
+
+    // livro fechou: esquece o mouse (senão o último nó fica "preso")
+    public void ClearHover()
+    {
+        hovered = null;
     }
 
     // ---------- estado ----------
 
-    private void Refresh()
+    public void Refresh()
     {
-        if (powerIndex < 0)
-            return;
+        Color dim = new Color(ui.InkColor.r, ui.InkColor.g, ui.InkColor.b, 0.3f);
+
+        foreach (LineView line in lines)
+        {
+            bool lit = (line.from == null || powerManager.IsNodePurchased(line.from)) && powerManager.IsNodePurchased(line.to);
+            line.image.color = lit ? ui.ReadyColor : dim;
+        }
 
         foreach (NodeView view in views)
         {
             PowerManager.NodeStatus status = powerManager.GetNodeStatus(view.node);
-            view.frame.color = StatusTint(status);
+            bool mastery = view.node.IsBranchNode && view.node.tier >= powerManager.MasteryTier;
+
+            if (mastery && status == PowerManager.NodeStatus.Purchased)
+                view.frame.color = MasteryPurchased;
+            else
+                view.frame.color = mastery ? StatusTint(status) * MasteryTint : StatusTint(status);
+
             view.mark.text = status == PowerManager.NodeStatus.Sealed ? "X" : view.label;
+
+            if (view.level != null)
+            {
+                int level = powerManager.GetLevel(powerManager.IndexOf(view.node.power));
+                view.level.text = "Nv " + level;
+                view.level.transform.parent.gameObject.SetActive(level > 0); // o selo só aparece depois de aprender
+            }
         }
 
         NodeView current = views.FirstOrDefault(v => v.node == selected);
@@ -222,22 +311,22 @@ public class GrimoireTree
         if (current != null)
         {
             RectTransform rect = current.frame.rectTransform;
-            PowerUI.PlaceFixed(selectionGlow.rectTransform, Top, Top,
-                rect.anchoredPosition + new Vector2(0f, 8f), rect.sizeDelta + Vector2.one * 16f);
+            PowerUI.PlaceFixed(selectionGlow.rectTransform, Vector2.zero, Center, rect.anchoredPosition, rect.sizeDelta + Vector2.one * 18f);
+            selectionGlow.rectTransform.localEulerAngles = rect.localEulerAngles;
         }
+    }
 
-        if (views.Count == 0)
+    // os nós que dá para comprar pulsam; o nó do mouse cresce um pouco
+    public void Tick()
+    {
+        float pulse = 1f + 0.06f * Mathf.Sin(Time.unscaledTime * 5f);
+
+        foreach (NodeView view in views)
         {
-            infoText.text = "<i>Este poder ainda não tem árvore.</i>";
-            buyButton.gameObject.SetActive(false);
-            return;
+            bool available = powerManager.GetNodeStatus(view.node) == PowerManager.NodeStatus.Available;
+            float scale = view.node == hovered ? 1.1f : available ? pulse : 1f;
+            view.frame.rectTransform.localScale = Vector3.one * scale;
         }
-
-        infoText.text = selected != null ? Describe(selected) : "";
-
-        buyButton.gameObject.SetActive(selected != null);
-        buyButton.interactable = selected != null && powerManager.CanPurchaseNode(selected);
-        buyLabel.text = selected != null && powerManager.IsNodePurchased(selected) ? "Aprendido" : "Aprender";
     }
 
     private static Color StatusTint(PowerManager.NodeStatus status)
@@ -252,80 +341,15 @@ public class GrimoireTree
         }
     }
 
-    // ---------- textos ----------
-
-    private string Describe(SkillNode node)
-    {
-        string text = "<b>" + node.nodeName + "</b>\n" + node.description + "\n";
-
-        switch (powerManager.GetNodeStatus(node))
-        {
-            case PowerManager.NodeStatus.Purchased:
-                return text + "<color=#2E6B2E><i>Aprendido</i></color>";
-
-            case PowerManager.NodeStatus.Sealed:
-                return text + "<color=#A01828><i>" +
-                       (node.IsFusion ? "Fechado: você já escolheu outra fusão." : "Fechado: você escolheu outros galhos.") +
-                       "</i></color>";
-
-            case PowerManager.NodeStatus.Locked:
-                return text + "<i>" + Requirement(node) + "</i>";
-
-            default:
-                return text + Costs(node);
-        }
-    }
-
-    private string Costs(SkillNode node)
-    {
-        if (node.cost == null || node.cost.Length == 0)
-            return "<i>Grátis</i>";
-
-        return string.Join("\n", node.cost.Select(c => ui.CostLine(c.type, c.amount)));
-    }
-
-    // lista só o que ainda falta
-    private string Requirement(SkillNode node)
-    {
-        List<string> missing = new List<string>();
-        int level = Mathf.Max(1, node.requiredLevel);
-
-        if (!node.IsFusion)
-        {
-            if (powerManager.GetLevel(powerIndex) < level)
-                missing.Add(powerManager.GetPower(powerIndex).powerName + " nível " + level);
-
-            bool previousBought = node.tier <= 1 || powerManager.NodesOf(powerIndex).Any(n =>
-                !n.IsFusion && n.branch == node.branch && n.tier == node.tier - 1 && powerManager.IsNodePurchased(n));
-
-            if (!previousBought)
-                missing.Add("o nó " + Roman(node.tier - 1) + " deste galho");
-        }
-
-        if (node.requiredPowers != null)
-            foreach (PowerData power in node.requiredPowers)
-                if (power != null && LevelOf(power) < level)
-                    missing.Add(power.powerName + " nível " + level);
-
-        return missing.Count > 0 ? "Requer: " + string.Join(", ", missing.Distinct()) : "";
-    }
-
-    private int LevelOf(PowerData power)
-    {
-        for (int i = 0; i < powerManager.PowerCount; i++)
-            if (powerManager.GetPower(i) == power)
-                return powerManager.GetLevel(i);
-
-        return 0;
-    }
-
-    private static string Roman(int tier)
+    internal static string Roman(int tier)
     {
         switch (tier)
         {
             case 1: return "I";
             case 2: return "II";
             case 3: return "III";
+            case 4: return "IV";
+            case 5: return "V";
             default: return tier.ToString();
         }
     }
