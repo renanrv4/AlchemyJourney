@@ -12,6 +12,9 @@ public class PowerData : ScriptableObject
     [TextArea(3, 6)] public string lore = "A história do poder.";
 
     [Header("Efeito (prefab que tem um script herdando de PowerEffect)")]
+    [Header("Mira")]
+    [Tooltip("Alcance da mira automática e distância máxima de lançamento (unidades).")]
+    public float castRange = 6f;
     public PowerEffect effectPrefab;
     [Tooltip("Som ao usar o poder: fire, ice... (nomes da tabela em Sound.cs). Vazio = sem som.")]
     public string castSound;
@@ -36,7 +39,12 @@ public class PowerData : ScriptableObject
     public ReagentType secondReagent = ReagentType.Salt;
     public int secondBaseAmount = 1;
     [Range(1f, 3f)] public float costGrowth = 1.5f; // a cada nível o custo é multiplicado por isso
-
+    
+    [Header("Árvore (Grimório)")]
+    [Tooltip("Nós que aparecem na árvore deste poder. Um nó de fusão entra na lista dos dois pais.")]
+    public SkillNode[] nodes;
+    [Tooltip("Marque em poderes de fusão: só se aprende pelo nó, não pela compra normal.")]
+    public bool fusionOnly;
     public float GetDamage(int level)
     {
         return baseDamage + damagePerLevel * (level - 1);

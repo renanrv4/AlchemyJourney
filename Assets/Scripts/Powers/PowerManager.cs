@@ -11,11 +11,14 @@ public class PowerManager : MonoBehaviour
 {
     [SerializeField] private ReagentInventory inventory;
     [SerializeField] private PowerData[] powers;
+    [Header("Teste (remover na Fase 4)")]
+    [SerializeField] private SkillNode debugNode;
 
     private readonly List<int> unlockedPowers = new List<int>();
+    private readonly HashSet<SkillNode> purchasedNodes = new HashSet<SkillNode>();
     private int[] levels;
     private float[] cooldownRemaining;
-
+    private PlayerAim aim;
     // avisa a interface quando algo muda (upgrade)
     public event Action OnPowersChanged;
 
@@ -24,6 +27,11 @@ public class PowerManager : MonoBehaviour
 
     private void Awake()
     {
+        aim = GetComponent<PlayerAim>();
+        
+        if (aim == null)    
+            aim = gameObject.AddComponent<PlayerAim>();
+        
         if (inventory == null)
             inventory = GetComponentInChildren<ReagentInventory>();
 
@@ -151,14 +159,38 @@ public class PowerManager : MonoBehaviour
         return IsValid(index) && levels[index] >= powers[index].maxLevel;
     }
 
+    // soma os bônus dos nós comprados na árvore deste poder
+    public PowerModifiers GetModifiers(int index)
+    {
+        PowerModifiers total = new PowerModifiers();
+
+        if (!IsValid(index) || powers[index].nodes == null)
+            return total;
+
+        foreach (SkillNode node in powers[index].nodes)
+            if (node != null && purchasedNodes.Contains(node))
+                total += node.modifiers;
+
+        return total;
+    }
+
     public float GetDamage(int index)
     {
-        return IsValid(index) ? powers[index].GetDamage(levels[index]) : 0f;
+        if (!IsValid(index)) return 0f;
+        return powers[index].GetDamage(levels[index]) * (1f + GetModifiers(index).damage);
     }
 
     public float GetCooldown(int index)
     {
-        return IsValid(index) ? powers[index].GetCooldown(levels[index]) : 0f;
+        if (!IsValid(index)) return 0f;
+        float reduction = Mathf.Clamp(GetModifiers(index).cooldown, 0f, 0.9f); // nunca chega a 0
+        return powers[index].GetCooldown(levels[index]) * (1f - reduction);
+    }
+
+    public float GetRadiusMultiplier(int index)
+    {
+        if (!IsValid(index)) return 1f;
+        return powers[index].GetRadiusMultiplier(levels[index]) * (1f + GetModifiers(index).radius);
     }
 
     public float GetCooldownRemaining(int index)
@@ -186,7 +218,7 @@ public class PowerManager : MonoBehaviour
 
     public bool CanAffordPurchase(int index)
     {
-        if (!IsValid(index) || IsUnlocked(index) || inventory == null)
+        if (!IsValid(index) || IsUnlocked(index) || inventory == null || powers[index].fusionOnly)
             return false;
 
         PowerData data = powers[index];
@@ -222,7 +254,7 @@ public class PowerManager : MonoBehaviour
 
     public bool TryPurchase(int index)
     {
-        if (!IsValid(index) || IsUnlocked(index) || inventory == null)
+        if (!IsValid(index) || IsUnlocked(index) || inventory == null || powers[index].fusionOnly)
             return false;
 
         // Usamos o custo do nível 0 como custo de desbloqueio.
@@ -246,10 +278,8 @@ public class PowerManager : MonoBehaviour
         inventory.ConsumeReagent(data.firstReagent, first);
         inventory.ConsumeReagent(data.secondReagent, second);
 
-        levels[index] = 1;
         Sound.Play("upgrade");
-        AnnounceLevel(index, "aprendido! Tecla " + KeyLabel(unlockedPowers.Count).Replace(" ", " ou ")); // ainda não entrou na lista
-        unlockedPowers.Add(index);
+        Unlock(index);
         OnPowersChanged?.Invoke();
         return true;
     }
@@ -290,9 +320,17 @@ public class PowerManager : MonoBehaviour
         }
 
         PowerEffect effect = Instantiate(data.effectPrefab, transform.position, Quaternion.identity);
-        effect.SetRadiusMultiplier(data.GetRadiusMultiplier(levels[index]));
-        effect.Activate(transform, GetDamage(index));
-
+        effect.Activate(new CastContext
+        {
+            caster = transform,
+            level = levels[index],
+            damage = GetDamage(index),
+            radiusMultiplier = GetRadiusMultiplier(index),
+            aimDirection = aim.GetAutoAimDirection(data.castRange),
+            aimPoint = aim.GetAutoAimPoint(data.castRange),
+            durationMultiplier = 1f + GetModifiers(index).duration,
+            extraCount = GetModifiers(index).extraCount,
+        });
         cooldownRemaining[index] = GetCooldown(index);
         Sound.Play(data.castSound);
         return true;
@@ -303,6 +341,14 @@ public class PowerManager : MonoBehaviour
     {
         DamageNumber.SpawnText(transform.position + Vector3.up * 1.4f,
             powers[index].powerName + " " + suffix, new Color(1f, 0.85f, 0.35f, 1f), 0.8f, 2f);
+    }
+
+    // aprende o poder e dá a ele o próximo slot da barra
+    private void Unlock(int index)
+    {
+        levels[index] = 1;
+        AnnounceLevel(index, "aprendido! Tecla " + KeyLabel(unlockedPowers.Count).Replace(" ", " ou ")); // ainda não entrou na lista
+        unlockedPowers.Add(index);
     }
 
     private bool IsValid(int index)
@@ -320,5 +366,109 @@ public class PowerManager : MonoBehaviour
 
         foreach (ReagentType type in Enum.GetValues(typeof(ReagentType)))
             inventory.AddReagent(type, 20);
+    }
+    [ContextMenu("TESTE: comprar Debug Node")]
+    private void CheatBuyDebugNode()
+    {
+        if (debugNode == null)
+        {
+            Debug.LogWarning("Coloque um nó no campo Debug Node do PowerManager.");
+            return;
+        }
+
+        bool bought = TryPurchaseNode(debugNode);
+        Debug.Log(bought
+            ? $"Comprou '{debugNode.nodeName}'."
+            : $"Não comprou '{debugNode.nodeName}': já comprado={IsNodePurchased(debugNode)}, requisitos={ArePrerequisitesMet(debugNode)}, reagentes={CanAffordNode(debugNode)}");
+    }
+    // ---------- nós da árvore ----------
+
+    public bool IsNodePurchased(SkillNode node)
+    {
+        return node != null && purchasedNodes.Contains(node);
+    }
+
+    public bool ArePrerequisitesMet(SkillNode node)
+    {
+        if (node == null)
+            return false;
+
+        if (node.requiredPowers != null)
+            foreach (PowerData power in node.requiredPowers)
+            {
+                int index = Array.IndexOf(powers, power);
+                if (index < 0 || GetLevel(index) < Mathf.Max(1, node.requiredLevel))
+                    return false;
+            }
+
+        if (node.requiredNodes != null)
+            foreach (SkillNode required in node.requiredNodes)
+                if (required != null && !purchasedNodes.Contains(required))
+                    return false;
+
+        return true;
+    }
+
+    public bool CanAffordNode(SkillNode node)
+    {
+        return node != null && CanAfford(node.cost);
+    }
+
+    public bool CanPurchaseNode(SkillNode node)
+    {
+        return node != null && !IsNodePurchased(node) && ArePrerequisitesMet(node) && CanAffordNode(node);
+    }
+
+    public bool TryPurchaseNode(SkillNode node)
+    {
+        if (!CanPurchaseNode(node))
+            return false;
+
+        if (node.cost != null)
+            foreach (ReagentCost c in node.cost)
+                inventory.ConsumeReagent(c.type, c.amount);
+
+        purchasedNodes.Add(node);
+        Sound.Play("upgrade");
+
+        int granted = node.grantsPower != null ? Array.IndexOf(powers, node.grantsPower) : -1;
+
+        if (node.grantsPower != null && granted < 0)
+            Debug.LogWarning($"O nó '{node.nodeName}' ensina '{node.grantsPower.powerName}', mas esse poder não está na lista Powers do PowerManager.");
+
+        if (granted >= 0 && !IsUnlocked(granted))
+            Unlock(granted);
+        else
+            DamageNumber.SpawnText(transform.position + Vector3.up * 1.4f,
+                node.nodeName + "!", new Color(1f, 0.85f, 0.35f, 1f), 0.8f, 2f);
+
+        // o cooldown novo pode ser menor que o que falta
+        for (int i = 0; i < cooldownRemaining.Length; i++)
+            cooldownRemaining[i] = Mathf.Min(cooldownRemaining[i], GetCooldown(i));
+
+        OnPowersChanged?.Invoke();
+        return true;
+    }
+
+// soma por tipo: dois itens do mesmo reagente precisam da soma
+    private bool CanAfford(ReagentCost[] cost)
+    {
+        if (inventory == null)
+            return false;
+        if (cost == null)
+            return true;
+
+        Dictionary<ReagentType, int> totals = new Dictionary<ReagentType, int>();
+        foreach (ReagentCost c in cost)
+        {
+            totals.TryGetValue(c.type, out int sum);
+            totals[c.type] = sum + c.amount;
+        }
+
+        foreach (KeyValuePair<ReagentType, int> pair in totals)
+            if (!inventory.HasReagent(pair.Key, pair.Value))
+                return false;
+
+        return true;
     }
 }
