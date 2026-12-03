@@ -8,43 +8,60 @@ public struct ReagentCost
     public int amount;
 }
 
-// Nó da árvore de um poder (Grimório). Para criar:
-// botão direito na pasta do Project > Create > Alchemy > Skill Node.
-// Nó de galho: arraste para a lista "Nodes" do poder dono.
-// Nó de fusão (tem Grants Power): arraste para a lista "Nodes" dos DOIS poderes pais.
+// Nó da árvore do Grimório. A árvore é uma só, com um galho (coluna) por poder.
+// Para criar: botão direito na pasta do Project > Create > Alchemy > Skill Node.
 [CreateAssetMenu(fileName = "NewSkillNode", menuName = "Alchemy/Skill Node")]
 public class SkillNode : ScriptableObject
 {
-    public const int BranchCount = 3;
-    public const int MaxTier = 3;
+    // O que o nó faz quando é comprado.
+    // O Unity salva a opção como número: acrescente opções novas só no FIM da lista.
+    public enum NodeKind
+    {
+        Power,   // tier I do galho: ensina o poder
+        Upgrade, // tiers II a V: +1 nível no poder (e os bônus de Modifiers)
+        Fusion,  // entre dois galhos: ensina o poder de Grants Power
+        Slot,    // topo (Ouro ou nível do jogador): abre o espaço extra de poder
+        Stone    // topo (Ouro): Pedra Filosofal (Fase 5)
+    }
+
+    public const int MaxTier = 5;
+    public const int BranchCount = 3; // árvore antiga (sai na 4.2)
 
     [Header("Identidade")]
     public string nodeName = "Novo Nó";
     public Sprite icon;
     [TextArea(2, 4)] public string description = "O que o nó faz.";
 
-    [Header("Posição na árvore (ignorado em fusões)")]
-    [Tooltip("Galho do poder: 0, 1 ou 2.")]
-    [Range(0, BranchCount - 1)] public int branch;
-    [Tooltip("Profundidade no galho. O tier 2 exige o tier 1 do mesmo galho, e assim por diante.")]
+    [Header("Tipo e posição")]
+    [Tooltip("Power: aprende o poder (tier I). Upgrade: +1 nível (tiers II a V). Fusion: ensina um poder novo. Slot e Stone: nós de Ouro do topo.")]
+    public NodeKind kind;
+    [Tooltip("Power e Upgrade: o poder dono do galho. Deixe vazio em Fusion, Slot e Stone.")]
+    public PowerData power;
+    [Tooltip("Altura no galho: I aprende o poder, II a V são os upgrades. Cada tier exige o anterior do mesmo galho.")]
     [Range(1, MaxTier)] public int tier = 1;
 
     [Header("Requisitos")]
-    [Tooltip("Nível mínimo do poder dono (nó de galho) ou de cada poder em Required Powers (fusão).")]
+    [Tooltip("Fusão: nível mínimo de cada poder em Required Powers (o nível de um poder é o tier mais alto comprado no galho dele).")]
     public int requiredLevel = 1;
-    [Tooltip("Fusão: os dois poderes pais. Nó de galho: pode deixar vazio (o dono já é exigido).")]
+    [Tooltip("Fusão: os dois poderes pais. Nós de galho deixam vazio.")]
     public PowerData[] requiredPowers;
     [Tooltip("Requisito extra, normalmente vazio (o tier anterior do galho já é exigido sozinho).")]
     public SkillNode[] requiredNodes;
+    [Tooltip("Nível do jogador exigido (0 = nenhum). Enquanto o sistema de nível não existir, o nó aparece como \"em breve\".")]
+    [Min(0)] public int requiredPlayerLevel;
 
     [Header("Custo (pode incluir Ouro)")]
     public ReagentCost[] cost;
 
     [Header("Efeito")]
-    [Tooltip("Bônus para o poder em cuja árvore o nó está.")]
+    [Tooltip("Upgrade: bônus extra para o poder do galho (ex.: +1 gota, nuvem maior). Somam entre os nós comprados.")]
     public PowerModifiers modifiers;
-    [Tooltip("Fusão: poder novo que o nó ensina. Ele também precisa estar na lista Powers do PowerManager.")]
+    [Tooltip("Fusion: o poder novo que o nó ensina. Ele também precisa estar na lista Powers do PowerManager.")]
     public PowerData grantsPower;
+
+    [Header("Antigo: árvore por poder (sai na 4.2)")]
+    [Tooltip("Galho dentro da árvore antiga de um poder: 0, 1 ou 2. Não use em nós novos.")]
+    [Range(0, BranchCount - 1)] public int branch;
 
     public bool IsFusion => grantsPower != null;
 }
