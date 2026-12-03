@@ -10,4 +10,6 @@ public struct CastContext
     public float radiusMultiplier; // 1 = tamanho base
     public Vector2 aimDirection;    // normalizada
     public Vector2 aimPoint;        // ponto no mundo (já limitado ao alcance do poder)
+    public float durationMultiplier; // 1 = duração base
+    public int extraCount;          // projéteis/cargas extras vindos da árvore
 }
