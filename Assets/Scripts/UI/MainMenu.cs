@@ -65,6 +65,9 @@ public class MainMenu : MonoBehaviour
     private Button settingsBackButton;
     private Button creditsBackButton;
     private Text fullscreenLabel;
+    private Text bestTimeLabel;
+    private Text resetRecordLabel;
+    private bool confirmingReset;
 
     private struct Ember { public RectTransform rt; public Image img; public float speed, sway, phase, baseX; }
     private readonly List<Ember> embers = new List<Ember>();
@@ -163,6 +166,8 @@ public class MainMenu : MonoBehaviour
         mainGroup.SetActive(false);
         settingsPanel.SetActive(true);
         EventSystem.current.SetSelectedGameObject(settingsBackButton.gameObject);
+        confirmingReset = false;
+        resetRecordLabel.text = "Apagar recorde";
     }
 
     private void ShowCredits()
@@ -632,7 +637,8 @@ public class MainMenu : MonoBehaviour
         MakeButton(group, "Configurações", new Vector2(ColX, -110f), false, ShowSettings);
         MakeButton(group, "Créditos", new Vector2(ColX, -210f), false, ShowCredits);
         MakeButton(group, "Sair", new Vector2(ColX, -310f), false, Quit);
-
+        bestTimeLabel = MakeText(group, "", bodyFont, 34, TextAnchor.MiddleCenter, GoldLight, new Vector2(ColX, -400f), new Vector2(700f, 50f), true, FontStyle.Italic);
+        RefreshBestTimeLabel();
         MakeText(group, versionLabel, bodyFont, 28, TextAnchor.LowerLeft, new Color(Paper.r, Paper.g, Paper.b, 0.6f), new Vector2(-640f, -500f), new Vector2(640f, 50f), true);
         MakeText(group, "Setas / mouse para navegar  -  Enter para escolher", bodyFont, 28, TextAnchor.LowerRight, new Color(Paper.r, Paper.g, Paper.b, 0.6f), new Vector2(560f, -500f), new Vector2(760f, 50f), true);
     }
@@ -648,9 +654,12 @@ public class MainMenu : MonoBehaviour
         MakeSliderRow(panel, "Música", new Vector2(0f, 40f), KeyMusic, 0.8f, v => Sound.ApplyVolumes());
         MakeSliderRow(panel, "Efeitos sonoros", new Vector2(0f, -70f), KeySfx, 0.8f, v => Sound.ApplyVolumes());
 
-        Button fs = MakeButton(panel, "", new Vector2(0f, -190f), false, ToggleFullscreen);
+        Button fs = MakeButton(panel, "", new Vector2(-150f, -190f), false, ToggleFullscreen);
         fullscreenLabel = fs.GetComponentInChildren<Text>();
         RefreshFullscreenLabel();
+
+        Button reset = MakeButton(panel, "Apagar recorde", new Vector2(150f, -190f), false, ResetRecord);
+        resetRecordLabel = reset.GetComponentInChildren<Text>();
 
         settingsBackButton = MakeButton(panel, "Voltar", new Vector2(0f, -300f), false, ShowMain);
     }
@@ -872,8 +881,34 @@ public class MainMenu : MonoBehaviour
         if (fullscreenLabel != null) fullscreenLabel.text = on ? "Tela cheia: sim" : "Tela cheia: não";
     }
 
+    private void RefreshBestTimeLabel()
+    {
+        if (bestTimeLabel == null) return;
+        bestTimeLabel.text = BestTime.HasRecord ? "Melhor tempo  " + BestTime.Format(BestTime.Value) : "";
+    }
     private void OnDestroy()
     {
         PlayerPrefs.Save();
     }
+
+    private void ResetRecord()
+{
+    if (!BestTime.HasRecord)
+    {
+        resetRecordLabel.text = "Sem recorde";
+        return;
+    }
+
+    if (!confirmingReset)
+    {
+        confirmingReset = true;
+        resetRecordLabel.text = "Tem certeza?";
+        return;
+    }
+
+    BestTime.Reset();
+    confirmingReset = false;
+    resetRecordLabel.text = "Recorde apagado";
+    RefreshBestTimeLabel();
+}
 }

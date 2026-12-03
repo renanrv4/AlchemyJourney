@@ -17,6 +17,7 @@ public class PlayerHUD : MonoBehaviour
     private GameObject hudRoot;
     private GameObject gameOverRoot;
     private Text gameOverTime;
+    private Text gameOverRecord;
     private Button retryButton;
     private float shownRatio = 1f;
 
@@ -61,10 +62,14 @@ public class PlayerHUD : MonoBehaviour
     {
         // esconde junto com o resto do HUD quando o jogo está pausado / livro aberto
         if (hudRoot != null && !gameOverRoot.activeSelf)
+        {
             hudRoot.SetActive(Time.timeScale > 0f);
+        }
 
         if (health == null || fill == null)
+        {
             return;
+        }
 
         // a barra desce suave em vez de pular
         float target = health.CurrentHealth / Mathf.Max(1f, health.MaxHealth);
@@ -76,7 +81,9 @@ public class PlayerHUD : MonoBehaviour
     private void Refresh()
     {
         if (health == null || label == null)
+        {
             return;
+        }
 
         label.text = "Vida  " + Mathf.CeilToInt(health.CurrentHealth) + " / " + Mathf.CeilToInt(health.MaxHealth);
     }
@@ -105,16 +112,31 @@ public class PlayerHUD : MonoBehaviour
     }
 
     private void BuildGameOver(Transform parent)
-    {
-        RectTransform panel = UIKit.NewPanel("GameOver", parent, new Vector2(760f, 640f), out gameOverRoot);
+{
+    RectTransform panel = UIKit.NewPanel(
+        "GameOver",
+        parent,
+        new Vector2(760f, 640f),
+        out gameOverRoot
+    );
 
-        UIKit.Label(panel, "Fim da jornada", true, 90, TextAnchor.MiddleCenter, UIKit.GoldLight, new Vector2(0f, 200f), new Vector2(700f, 120f));
-        UIKit.Label(panel, "a obra se desfez... mas pode recomeçar", false, 36, TextAnchor.MiddleCenter, UIKit.Paper, new Vector2(0f, 120f), new Vector2(700f, 60f), FontStyle.Italic);
-        gameOverTime = UIKit.Label(panel, "", false, 42, TextAnchor.MiddleCenter, UIKit.Paper, new Vector2(0f, 40f), new Vector2(700f, 60f));
+    UIKit.Label(panel, "Fim da jornada", true, 90,
+        TextAnchor.MiddleCenter, UIKit.GoldLight,
+        new Vector2(0f, 200f), new Vector2(700f, 120f));
 
-        retryButton = UIKit.MakeButton(panel, "Tentar de novo", new Vector2(0f, -90f), Retry);
-        UIKit.MakeButton(panel, "Menu inicial", new Vector2(0f, -200f), BackToMenu);
-    }
+    UIKit.Label(panel, "a obra se desfez... mas pode recomeçar", false, 36,
+        TextAnchor.MiddleCenter, UIKit.Paper,
+        new Vector2(0f, 120f), new Vector2(700f, 60f),
+        FontStyle.Italic);
+
+    gameOverTime = UIKit.Label(panel, "", false, 42, TextAnchor.MiddleCenter, UIKit.Paper, new Vector2(0f, 40f), new Vector2(700f, 60f));
+    gameOverRecord = UIKit.Label(panel, "", false, 34, TextAnchor.MiddleCenter, UIKit.Paper, new Vector2(0f, -10f), new Vector2(700f, 50f));
+
+    retryButton = UIKit.MakeButton(panel, "Tentar de novo", new Vector2(0f, -110f), Retry);
+    
+    UIKit.MakeButton(panel, "Menu inicial", new Vector2(0f, -220f), BackToMenu);
+
+}
 
     private void OnDied()
     {
@@ -122,20 +144,26 @@ public class PlayerHUD : MonoBehaviour
         Invoke(nameof(ShowGameOver), 1.2f); // deixa ver o golpe final antes de congelar
     }
 
+    
     private void ShowGameOver()
     {
-        float time = GameManager.Instance != null ? GameManager.Instance.SurvivalTime : 0f;
-        int minutes = Mathf.FloorToInt(time / 60f);
-        int seconds = Mathf.FloorToInt(time % 60f);
-        gameOverTime.text = "Sobreviveu " + minutes + ":" + seconds.ToString("00");
+       float time = GameManager.Instance != null ? GameManager.Instance.SurvivalTime : 0f;
+       gameOverTime.text = "Sobreviveu " + BestTime.Format(time);
 
+        bool isNew = GameManager.Instance != null && GameManager.Instance.IsNewRecord;
+        gameOverRecord.text = isNew ? "Novo recorde!" : "Recorde: " + BestTime.Format(BestTime.Value);
+        gameOverRecord.color = isNew ? UIKit.GoldLight : UIKit.Paper;
+    
         Time.timeScale = 0f;
         hudRoot.SetActive(false);
         gameOverRoot.SetActive(true);
 
         if (EventSystem.current != null)
+        {
             EventSystem.current.SetSelectedGameObject(retryButton.gameObject);
+        }
     }
+
 
     private void Retry()
     {
