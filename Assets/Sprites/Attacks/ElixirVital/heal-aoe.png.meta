@@ -1,0 +1,3459 @@
+fileFormatVersion: 2
+guid: dfaee2b76b23d5b479e16e6bd415c53c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6668245848279987926
+    second: heal-aoe_0
+  - first:
+      213: -788643026250885228
+    second: heal-aoe_1
+  - first:
+      213: 2698035757635390329
+    second: heal-aoe_2
+  - first:
+      213: -9028516055041529237
+    second: heal-aoe_3
+  - first:
+      213: -990020524992015496
+    second: heal-aoe_4
+  - first:
+      213: -692045571318752825
+    second: heal-aoe_5
+  - first:
+      213: -2406761635322288425
+    second: heal-aoe_6
+  - first:
+      213: -498504029992122526
+    second: heal-aoe_7
+  - first:
+      213: -3213421888836030335
+    second: heal-aoe_8
+  - first:
+      213: -510055847743306048
+    second: heal-aoe_9
+  - first:
+      213: 1106017312577148440
+    second: heal-aoe_10
+  - first:
+      213: -1970192382312760247
+    second: heal-aoe_11
+  - first:
+      213: 3876915155024448857
+    second: heal-aoe_12
+  - first:
+      213: 6676275042869805690
+    second: heal-aoe_13
+  - first:
+      213: 6470164411843496527
+    second: heal-aoe_14
+  - first:
+      213: 2206477892810055301
+    second: heal-aoe_15
+  - first:
+      213: -5529105305376499491
+    second: heal-aoe_16
+  - first:
+      213: 7518844128636138481
+    second: heal-aoe_17
+  - first:
+      213: 1382657318989883103
+    second: heal-aoe_18
+  - first:
+      213: 5796983059530518415
+    second: heal-aoe_19
+  - first:
+      213: 5520079067541842457
+    second: heal-aoe_20
+  - first:
+      213: 510203798150978537
+    second: heal-aoe_21
+  - first:
+      213: -5477864606000278092
+    second: heal-aoe_22
+  - first:
+      213: 1795089588874522732
+    second: heal-aoe_23
+  - first:
+      213: 3548363319016000713
+    second: heal-aoe_24
+  - first:
+      213: 6792554656217705335
+    second: heal-aoe_25
+  - first:
+      213: -8367368934293329098
+    second: heal-aoe_26
+  - first:
+      213: 1239458227826155305
+    second: heal-aoe_27
+  - first:
+      213: -1741866364453157917
+    second: heal-aoe_28
+  - first:
+      213: 8288366704537934579
+    second: heal-aoe_29
+  - first:
+      213: 6921989441087124285
+    second: heal-aoe_30
+  - first:
+      213: 919395826172336964
+    second: heal-aoe_31
+  - first:
+      213: 7662157653501832266
+    second: heal-aoe_32
+  - first:
+      213: 3004647946230236212
+    second: heal-aoe_33
+  - first:
+      213: 7197521600383394227
+    second: heal-aoe_34
+  - first:
+      213: 4189137185988115932
+    second: heal-aoe_35
+  - first:
+      213: -1071630971833660541
+    second: heal-aoe_36
+  - first:
+      213: -1709523429151401825
+    second: heal-aoe_37
+  - first:
+      213: -8675218745664444036
+    second: heal-aoe_38
+  - first:
+      213: 9221497465684441434
+    second: heal-aoe_39
+  - first:
+      213: 6693222703401487099
+    second: heal-aoe_40
+  - first:
+      213: 4060336273827743926
+    second: heal-aoe_41
+  - first:
+      213: -6420236630149845563
+    second: heal-aoe_42
+  - first:
+      213: -361674927013693391
+    second: heal-aoe_43
+  - first:
+      213: 8361409574638388130
+    second: heal-aoe_44
+  - first:
+      213: 1394737707202213043
+    second: heal-aoe_45
+  - first:
+      213: -5049522120218360119
+    second: heal-aoe_46
+  - first:
+      213: -8450975119213048165
+    second: heal-aoe_47
+  - first:
+      213: -5355971518380694421
+    second: heal-aoe_48
+  - first:
+      213: -7137889758955524274
+    second: heal-aoe_49
+  - first:
+      213: -2257564642773490267
+    second: heal-aoe_50
+  - first:
+      213: -8479089758933567205
+    second: heal-aoe_51
+  - first:
+      213: -5168026502495369009
+    second: heal-aoe_52
+  - first:
+      213: -8735955074788093838
+    second: heal-aoe_53
+  - first:
+      213: -8707002157560999398
+    second: heal-aoe_54
+  - first:
+      213: 6227417655653473979
+    second: heal-aoe_55
+  - first:
+      213: -8197381135686339350
+    second: heal-aoe_56
+  - first:
+      213: 2611792889981064995
+    second: heal-aoe_57
+  - first:
+      213: -8808686872293730483
+    second: heal-aoe_58
+  - first:
+      213: -1805075460921608215
+    second: heal-aoe_59
+  - first:
+      213: 2081225215810330927
+    second: heal-aoe_60
+  - first:
+      213: 8603990983657499690
+    second: heal-aoe_61
+  - first:
+      213: 8992359666249786399
+    second: heal-aoe_62
+  - first:
+      213: -1834537245182421742
+    second: heal-aoe_63
+  - first:
+      213: 5986663033326963372
+    second: heal-aoe_64
+  - first:
+      213: -8637856340613020082
+    second: heal-aoe_65
+  - first:
+      213: -1854884916474761658
+    second: heal-aoe_66
+  - first:
+      213: 99965120051647505
+    second: heal-aoe_67
+  - first:
+      213: -1171146413662483258
+    second: heal-aoe_68
+  - first:
+      213: -94478800475323731
+    second: heal-aoe_69
+  - first:
+      213: 985961550852117728
+    second: heal-aoe_70
+  - first:
+      213: 6356124963192721120
+    second: heal-aoe_71
+  - first:
+      213: 3538038370297495577
+    second: heal-aoe_72
+  - first:
+      213: 1033544496707681207
+    second: heal-aoe_73
+  - first:
+      213: -205763150216150687
+    second: heal-aoe_74
+  - first:
+      213: -2020738687760560477
+    second: heal-aoe_75
+  - first:
+      213: 5344002783082920463
+    second: heal-aoe_76
+  - first:
+      213: -1883585525337064417
+    second: heal-aoe_77
+  - first:
+      213: 1725220102083282645
+    second: heal-aoe_78
+  - first:
+      213: 7631665651977214736
+    second: heal-aoe_79
+  - first:
+      213: 8411742899125981174
+    second: heal-aoe_80
+  - first:
+      213: -1621037973711683922
+    second: heal-aoe_81
+  - first:
+      213: -3412606391636281458
+    second: heal-aoe_82
+  - first:
+      213: -6760840804241041106
+    second: heal-aoe_83
+  - first:
+      213: 2891298122162894250
+    second: heal-aoe_84
+  - first:
+      213: 5825297745461186696
+    second: heal-aoe_85
+  - first:
+      213: 1375823825700669777
+    second: heal-aoe_86
+  - first:
+      213: -5993291938154125290
+    second: heal-aoe_87
+  - first:
+      213: 4158864429826023774
+    second: heal-aoe_88
+  - first:
+      213: 6731454832274348336
+    second: heal-aoe_89
+  - first:
+      213: -5236275727504868744
+    second: heal-aoe_90
+  - first:
+      213: 3067576660855635817
+    second: heal-aoe_91
+  - first:
+      213: 6780836869421014823
+    second: heal-aoe_92
+  - first:
+      213: -7664712203306906616
+    second: heal-aoe_93
+  - first:
+      213: 4967154593984680434
+    second: heal-aoe_94
+  - first:
+      213: 6932538686446780642
+    second: heal-aoe_95
+  - first:
+      213: 135806012197316796
+    second: heal-aoe_96
+  - first:
+      213: -4944063841019625303
+    second: heal-aoe_97
+  - first:
+      213: 2090208932262171293
+    second: heal-aoe_98
+  - first:
+      213: -7130552737586345019
+    second: heal-aoe_99
+  - first:
+      213: -1310205243950962104
+    second: heal-aoe_100
+  - first:
+      213: -6446368118417600399
+    second: heal-aoe_101
+  - first:
+      213: 3532406777800956849
+    second: heal-aoe_102
+  - first:
+      213: -4504409829282207695
+    second: heal-aoe_103
+  - first:
+      213: -1262727245856847106
+    second: heal-aoe_104
+  - first:
+      213: 4476469367051437601
+    second: heal-aoe_105
+  - first:
+      213: 1973419544226180421
+    second: heal-aoe_106
+  - first:
+      213: 2917569325598166589
+    second: heal-aoe_107
+  - first:
+      213: 7626698405849263026
+    second: heal-aoe_108
+  - first:
+      213: 2751217414043604797
+    second: heal-aoe_109
+  - first:
+      213: 5475134462276634450
+    second: heal-aoe_110
+  - first:
+      213: 7530739661911257512
+    second: heal-aoe_111
+  - first:
+      213: -5865480500523928734
+    second: heal-aoe_112
+  - first:
+      213: 7824733797696506421
+    second: heal-aoe_113
+  - first:
+      213: -213568515580674874
+    second: heal-aoe_114
+  - first:
+      213: 8309804791478861363
+    second: heal-aoe_115
+  - first:
+      213: 5562431817100436558
+    second: heal-aoe_116
+  - first:
+      213: -3002975164275719479
+    second: heal-aoe_117
+  - first:
+      213: 4446663972439647258
+    second: heal-aoe_118
+  - first:
+      213: -1225424209153248750
+    second: heal-aoe_119
+  - first:
+      213: 6984894743943130228
+    second: heal-aoe_120
+  - first:
+      213: 8157713116246795190
+    second: heal-aoe_121
+  - first:
+      213: -1558909397356053880
+    second: heal-aoe_122
+  - first:
+      213: 5497055457117861006
+    second: heal-aoe_123
+  - first:
+      213: -402224849048770167
+    second: heal-aoe_124
+  - first:
+      213: 8437149483560168874
+    second: heal-aoe_125
+  - first:
+      213: 8236938775397028648
+    second: heal-aoe_126
+  - first:
+      213: 7070024878142353808
+    second: heal-aoe_127
+  - first:
+      213: 6655527910547616390
+    second: heal-aoe_128
+  - first:
+      213: 7114066907759797525
+    second: heal-aoe_129
+  - first:
+      213: -3144103249465534351
+    second: heal-aoe_130
+  - first:
+      213: -6958595559732680305
+    second: heal-aoe_131
+  - first:
+      213: -1571869764770551552
+    second: heal-aoe_132
+  - first:
+      213: -7844103032873424698
+    second: heal-aoe_133
+  - first:
+      213: -6841173846016772075
+    second: heal-aoe_134
+  - first:
+      213: 431134671514235542
+    second: heal-aoe_135
+  - first:
+      213: -634106685765489514
+    second: heal-aoe_136
+  - first:
+      213: 3007095580550728459
+    second: heal-aoe_137
+  - first:
+      213: 2025712199077348520
+    second: heal-aoe_138
+  - first:
+      213: 6486289164260513543
+    second: heal-aoe_139
+  - first:
+      213: 567245408563764909
+    second: heal-aoe_140
+  - first:
+      213: 4644416287862115810
+    second: heal-aoe_141
+  - first:
+      213: -8087627142320078181
+    second: heal-aoe_142
+  - first:
+      213: 4719822247048274489
+    second: heal-aoe_143
+  - first:
+      213: 5953010430658011858
+    second: heal-aoe_144
+  - first:
+      213: -2162973915175704038
+    second: heal-aoe_145
+  - first:
+      213: 868650161834629343
+    second: heal-aoe_146
+  - first:
+      213: -6410423220984450855
+    second: heal-aoe_147
+  - first:
+      213: -6634464838678019511
+    second: heal-aoe_148
+  - first:
+      213: 1348193272556367602
+    second: heal-aoe_149
+  - first:
+      213: -5997467080994748156
+    second: heal-aoe_150
+  - first:
+      213: 7389614345994330926
+    second: heal-aoe_151
+  - first:
+      213: -1104259047707402077
+    second: heal-aoe_152
+  - first:
+      213: -3627200856229550887
+    second: heal-aoe_153
+  - first:
+      213: -7442782773068093064
+    second: heal-aoe_154
+  - first:
+      213: -7606861470698108160
+    second: heal-aoe_155
+  - first:
+      213: 5844092915411831069
+    second: heal-aoe_156
+  - first:
+      213: 5136413351355095685
+    second: heal-aoe_157
+  - first:
+      213: 2649094191725553880
+    second: heal-aoe_158
+  - first:
+      213: -7497211386646721792
+    second: heal-aoe_159
+  - first:
+      213: 8395975851843848888
+    second: heal-aoe_160
+  - first:
+      213: -2609805037628928314
+    second: heal-aoe_161
+  - first:
+      213: -7858443248652294232
+    second: heal-aoe_162
+  - first:
+      213: 4979903158719920706
+    second: heal-aoe_163
+  - first:
+      213: -8676816921118437132
+    second: heal-aoe_164
+  - first:
+      213: 8766767343765043629
+    second: heal-aoe_165
+  - first:
+      213: -4569287355136988235
+    second: heal-aoe_166
+  - first:
+      213: 3818994586614880288
+    second: heal-aoe_167
+  - first:
+      213: -8467888786639521381
+    second: heal-aoe_168
+  - first:
+      213: -3566595033678071183
+    second: heal-aoe_169
+  - first:
+      213: 8131776726461657354
+    second: heal-aoe_170
+  - first:
+      213: 100821750857482660
+    second: heal-aoe_171
+  - first:
+      213: 4981391030107471906
+    second: heal-aoe_172
+  - first:
+      213: 5580202674659032142
+    second: heal-aoe_173
+  - first:
+      213: -1285955696003298054
+    second: heal-aoe_174
+  - first:
+      213: -4499711561524693532
+    second: heal-aoe_175
+  - first:
+      213: -7497830627849728842
+    second: heal-aoe_176
+  - first:
+      213: 8097659848898556746
+    second: heal-aoe_177
+  - first:
+      213: -4155716387011768998
+    second: heal-aoe_178
+  - first:
+      213: 8426907187632872609
+    second: heal-aoe_179
+  - first:
+      213: -8324385833267304537
+    second: heal-aoe_180
+  - first:
+      213: -2916992410468336793
+    second: heal-aoe_181
+  - first:
+      213: -7026258288377023325
+    second: heal-aoe_182
+  - first:
+      213: -7031842643291666479
+    second: heal-aoe_183
+  - first:
+      213: 4062512944267177531
+    second: heal-aoe_184
+  - first:
+      213: -6412523622315645957
+    second: heal-aoe_185
+  - first:
+      213: -1359175273704082356
+    second: heal-aoe_186
+  - first:
+      213: 6336934494278384127
+    second: heal-aoe_187
+  - first:
+      213: 6133039816950392301
+    second: heal-aoe_188
+  - first:
+      213: 1624989882751567648
+    second: heal-aoe_189
+  - first:
+      213: -6441621729473361163
+    second: heal-aoe_190
+  - first:
+      213: 6591287809720620773
+    second: heal-aoe_191
+  - first:
+      213: 3263022976633636559
+    second: heal-aoe_192
+  - first:
+      213: 1162291863554535206
+    second: heal-aoe_193
+  - first:
+      213: -4935250106786644276
+    second: heal-aoe_194
+  - first:
+      213: -2643478848363600986
+    second: heal-aoe_195
+  - first:
+      213: -1866316194736830376
+    second: heal-aoe_196
+  - first:
+      213: -7604783858987429482
+    second: heal-aoe_197
+  - first:
+      213: 916060733495348705
+    second: heal-aoe_198
+  - first:
+      213: 4295930583120436403
+    second: heal-aoe_199
+  - first:
+      213: 3759593138186135508
+    second: heal-aoe_200
+  - first:
+      213: -823830280491003900
+    second: heal-aoe_201
+  - first:
+      213: 2446825938482812223
+    second: heal-aoe_202
+  - first:
+      213: 8586692802324413793
+    second: heal-aoe_203
+  - first:
+      213: -149320869952321219
+    second: heal-aoe_204
+  - first:
+      213: 1798421617116451051
+    second: heal-aoe_205
+  - first:
+      213: 5004622484790810455
+    second: heal-aoe_206
+  - first:
+      213: 1274390904937292825
+    second: heal-aoe_207
+  - first:
+      213: -7528755058513188717
+    second: heal-aoe_208
+  - first:
+      213: 7327058944022152500
+    second: heal-aoe_209
+  - first:
+      213: -192494064084393620
+    second: heal-aoe_210
+  - first:
+      213: -2766933991364648702
+    second: heal-aoe_211
+  - first:
+      213: 4033448927374650451
+    second: heal-aoe_212
+  - first:
+      213: -3439260689853932874
+    second: heal-aoe_213
+  - first:
+      213: -825731568616207918
+    second: heal-aoe_214
+  - first:
+      213: 3942762230235756292
+    second: heal-aoe_215
+  - first:
+      213: 2557616608740918522
+    second: heal-aoe_216
+  - first:
+      213: 6815942697212533950
+    second: heal-aoe_217
+  - first:
+      213: 64328939541403988
+    second: heal-aoe_218
+  - first:
+      213: 1268088370294235446
+    second: heal-aoe_219
+  - first:
+      213: 2547409286531680223
+    second: heal-aoe_220
+  - first:
+      213: -3491146271370190175
+    second: heal-aoe_221
+  - first:
+      213: -8362065896743638393
+    second: heal-aoe_222
+  - first:
+      213: -960799099103486957
+    second: heal-aoe_223
+  - first:
+      213: -5727933995495985878
+    second: heal-aoe_224
+  - first:
+      213: 9097067038261779227
+    second: heal-aoe_225
+  - first:
+      213: 2594455246251196521
+    second: heal-aoe_226
+  - first:
+      213: 5478956864811327373
+    second: heal-aoe_227
+  - first:
+      213: 3698108380462894676
+    second: heal-aoe_228
+  - first:
+      213: -2830445849209887689
+    second: heal-aoe_229
+  - first:
+      213: -1591054890082033516
+    second: heal-aoe_230
+  - first:
+      213: 4618800307274227722
+    second: heal-aoe_231
+  - first:
+      213: 2678590449392896042
+    second: heal-aoe_232
+  - first:
+      213: 4789080110856880061
+    second: heal-aoe_233
+  - first:
+      213: 1716710713772344040
+    second: heal-aoe_234
+  - first:
+      213: 9048741764084814638
+    second: heal-aoe_235
+  - first:
+      213: 7634941263671719947
+    second: heal-aoe_236
+  - first:
+      213: -4957459830582371496
+    second: heal-aoe_237
+  - first:
+      213: -3818967180596556572
+    second: heal-aoe_238
+  - first:
+      213: 1558864989415543177
+    second: heal-aoe_239
+  - first:
+      213: -2041659393887303973
+    second: heal-aoe_240
+  - first:
+      213: -4075903117715136466
+    second: heal-aoe_241
+  - first:
+      213: 4813896319602123100
+    second: heal-aoe_242
+  - first:
+      213: 5198028535769635604
+    second: heal-aoe_243
+  - first:
+      213: 6055828941779062800
+    second: heal-aoe_244
+  - first:
+      213: -2068278476592951833
+    second: heal-aoe_245
+  - first:
+      213: -6540188972255186729
+    second: heal-aoe_246
+  - first:
+      213: 6137529630081905565
+    second: heal-aoe_247
+  - first:
+      213: 223900933065383829
+    second: heal-aoe_248
+  - first:
+      213: -1151945640064271567
+    second: heal-aoe_249
+  - first:
+      213: 7017532352547580796
+    second: heal-aoe_250
+  - first:
+      213: 5680086638765660594
+    second: heal-aoe_251
+  - first:
+      213: -7955535080637689351
+    second: heal-aoe_252
+  - first:
+      213: 7181345213082722823
+    second: heal-aoe_253
+  - first:
+      213: 1720496259252784507
+    second: heal-aoe_254
+  - first:
+      213: 3028621011003207548
+    second: heal-aoe_255
+  - first:
+      213: 9045019018139134589
+    second: heal-aoe_256
+  - first:
+      213: -3134913957851874492
+    second: heal-aoe_257
+  - first:
+      213: -2991852593309946214
+    second: heal-aoe_258
+  - first:
+      213: -2258215087522977170
+    second: heal-aoe_259
+  - first:
+      213: 3415191486915492235
+    second: heal-aoe_260
+  - first:
+      213: -2205081681486315854
+    second: heal-aoe_261
+  - first:
+      213: -8293130408435027409
+    second: heal-aoe_262
+  - first:
+      213: -5873441171221710784
+    second: heal-aoe_263
+  - first:
+      213: -5781587019854608270
+    second: heal-aoe_264
+  - first:
+      213: -2622276453025486290
+    second: heal-aoe_265
+  - first:
+      213: -2777619971090598714
+    second: heal-aoe_266
+  - first:
+      213: -6642696517166847650
+    second: heal-aoe_267
+  - first:
+      213: -7461162382810302351
+    second: heal-aoe_268
+  - first:
+      213: 9065462263656984725
+    second: heal-aoe_269
+  - first:
+      213: -3694384613256684290
+    second: heal-aoe_270
+  - first:
+      213: 8837981794355735517
+    second: heal-aoe_271
+  - first:
+      213: 6515171192863290500
+    second: heal-aoe_272
+  - first:
+      213: 6161711989476104057
+    second: heal-aoe_273
+  - first:
+      213: 3945502316144002455
+    second: heal-aoe_274
+  - first:
+      213: 9102056041643565264
+    second: heal-aoe_275
+  - first:
+      213: -5766779826780361743
+    second: heal-aoe_276
+  - first:
+      213: -90390727531240858
+    second: heal-aoe_277
+  - first:
+      213: -2334092432506725920
+    second: heal-aoe_278
+  - first:
+      213: -6439015225509712641
+    second: heal-aoe_279
+  - first:
+      213: -4534514183858338953
+    second: heal-aoe_280
+  - first:
+      213: -8246201811518336744
+    second: heal-aoe_281
+  - first:
+      213: 8373229379634155094
+    second: heal-aoe_282
+  - first:
+      213: -691207878574997475
+    second: heal-aoe_283
+  - first:
+      213: -6488965632415467204
+    second: heal-aoe_284
+  - first:
+      213: 4831788033888101435
+    second: heal-aoe_285
+  - first:
+      213: -8352750808405847334
+    second: heal-aoe_286
+  - first:
+      213: 6175236264683908228
+    second: heal-aoe_287
+  - first:
+      213: -581367504302271505
+    second: heal-aoe_288
+  - first:
+      213: -7993770966172063877
+    second: heal-aoe_289
+  - first:
+      213: -7439069121975726378
+    second: heal-aoe_290
+  - first:
+      213: -545269328884839915
+    second: heal-aoe_291
+  - first:
+      213: -1791997065716481310
+    second: heal-aoe_292
+  - first:
+      213: -6468658978201652819
+    second: heal-aoe_293
+  - first:
+      213: 7519463059768807304
+    second: heal-aoe_294
+  - first:
+      213: 5591379737677106314
+    second: heal-aoe_295
+  - first:
+      213: 5769293411297132748
+    second: heal-aoe_296
+  - first:
+      213: -8297264468338403268
+    second: heal-aoe_297
+  - first:
+      213: -8652652872507670256
+    second: heal-aoe_298
+  - first:
+      213: -5214614505820358120
+    second: heal-aoe_299
+  - first:
+      213: -8968792858825009816
+    second: heal-aoe_300
+  - first:
+      213: -531551276308156186
+    second: heal-aoe_301
+  - first:
+      213: 2221652878036567094
+    second: heal-aoe_302
+  - first:
+      213: -5881109399115893911
+    second: heal-aoe_303
+  - first:
+      213: -8786741287721446817
+    second: heal-aoe_304
+  - first:
+      213: 4801095093370046672
+    second: heal-aoe_305
+  - first:
+      213: 6739604858759572539
+    second: heal-aoe_306
+  - first:
+      213: 2184072853550384467
+    second: heal-aoe_307
+  - first:
+      213: 155508617490180135
+    second: heal-aoe_308
+  - first:
+      213: 6869230994802800380
+    second: heal-aoe_309
+  - first:
+      213: 599524645545255325
+    second: heal-aoe_310
+  - first:
+      213: -6712452375720833946
+    second: heal-aoe_311
+  - first:
+      213: 6918722249083087821
+    second: heal-aoe_312
+  - first:
+      213: -4327739214749836687
+    second: heal-aoe_313
+  - first:
+      213: -8539821717194418942
+    second: heal-aoe_314
+  - first:
+      213: -2178213402638907399
+    second: heal-aoe_315
+  - first:
+      213: 2606613832687075631
+    second: heal-aoe_316
+  - first:
+      213: -3390330990398112982
+    second: heal-aoe_317
+  - first:
+      213: -7160052358112803653
+    second: heal-aoe_318
+  - first:
+      213: -2573710201319689950
+    second: heal-aoe_319
+  - first:
+      213: 3316974688408082076
+    second: heal-aoe_320
+  - first:
+      213: 1807216665827229046
+    second: heal-aoe_321
+  - first:
+      213: -5150810575962081801
+    second: heal-aoe_322
+  - first:
+      213: -1818369166659899069
+    second: heal-aoe_323
+  - first:
+      213: 4345573574800779442
+    second: heal-aoe_324
+  - first:
+      213: 3947360161299721753
+    second: heal-aoe_325
+  - first:
+      213: 4068494139288121137
+    second: heal-aoe_326
+  - first:
+      213: -8469895479672666103
+    second: heal-aoe_327
+  - first:
+      213: 4508883507311195576
+    second: heal-aoe_328
+  - first:
+      213: -923614838006789235
+    second: heal-aoe_329
+  - first:
+      213: -6002708397444408565
+    second: heal-aoe_330
+  - first:
+      213: -928804162738108594
+    second: heal-aoe_331
+  - first:
+      213: 7490171789311009873
+    second: heal-aoe_332
+  - first:
+      213: -7707437002845378170
+    second: heal-aoe_333
+  - first:
+      213: 1740432602790985578
+    second: heal-aoe_334
+  - first:
+      213: 9154939992899295792
+    second: heal-aoe_335
+  - first:
+      213: 7497172465913453283
+    second: heal-aoe_336
+  - first:
+      213: -5787266435281162479
+    second: heal-aoe_337
+  - first:
+      213: -6187562018238155254
+    second: heal-aoe_338
+  - first:
+      213: -2948257969109034791
+    second: heal-aoe_339
+  - first:
+      213: 3121052832881043329
+    second: heal-aoe_340
+  - first:
+      213: 5497816514303244318
+    second: heal-aoe_341
+  - first:
+      213: 4548928590100730893
+    second: heal-aoe_342
+  - first:
+      213: -159507944149372447
+    second: heal-aoe_343
+  - first:
+      213: -7669275833600482811
+    second: heal-aoe_344
+  - first:
+      213: 3361584569339353786
+    second: heal-aoe_345
+  - first:
+      213: 17950030504662328
+    second: heal-aoe_346
+  - first:
+      213: -5254156614524067523
+    second: heal-aoe_347
+  - first:
+      213: 1980842496976134902
+    second: heal-aoe_348
+  - first:
+      213: -936545563440527065
+    second: heal-aoe_349
+  - first:
+      213: 8298703130427612756
+    second: heal-aoe_350
+  - first:
+      213: 6235190202522210148
+    second: heal-aoe_351
+  - first:
+      213: -418288946352106074
+    second: heal-aoe_352
+  - first:
+      213: -7381617503898348688
+    second: heal-aoe_353
+  - first:
+      213: -4359176942267366285
+    second: heal-aoe_354
+  - first:
+      213: -4371346051682072683
+    second: heal-aoe_355
+  - first:
+      213: -1951743291535711054
+    second: heal-aoe_356
+  - first:
+      213: 2320057994106119734
+    second: heal-aoe_357
+  - first:
+      213: -302299462690682141
+    second: heal-aoe_358
+  - first:
+      213: 6931319903493545165
+    second: heal-aoe_359
+  - first:
+      213: -8085295860893167876
+    second: heal-aoe_360
+  - first:
+      213: 8004846604799056219
+    second: heal-aoe_361
+  - first:
+      213: 9108112906972279208
+    second: heal-aoe_362
+  - first:
+      213: 6377341573020801989
+    second: heal-aoe_363
+  - first:
+      213: 3819868114079314865
+    second: heal-aoe_364
+  - first:
+      213: 5650705201285006531
+    second: heal-aoe_365
+  - first:
+      213: 6265590341182392665
+    second: heal-aoe_366
+  - first:
+      213: 8134507318539165089
+    second: heal-aoe_367
+  - first:
+      213: 1289075014584177406
+    second: heal-aoe_368
+  - first:
+      213: 6846448195845259956
+    second: heal-aoe_369
+  - first:
+      213: 7543412782345735784
+    second: heal-aoe_370
+  - first:
+      213: 7312372475400931061
+    second: heal-aoe_371
+  - first:
+      213: -1687619032374881311
+    second: heal-aoe_372
+  - first:
+      213: -1801545661364113198
+    second: heal-aoe_373
+  - first:
+      213: -7438900166111805236
+    second: heal-aoe_374
+  - first:
+      213: -2075324635499769559
+    second: heal-aoe_375
+  - first:
+      213: -7580411590965424421
+    second: heal-aoe_376
+  - first:
+      213: -6535423188860992217
+    second: heal-aoe_377
+  - first:
+      213: -6786291659577396438
+    second: heal-aoe_378
+  - first:
+      213: 3841997134817832817
+    second: heal-aoe_379
+  - first:
+      213: 8869073514142837780
+    second: heal-aoe_380
+  - first:
+      213: 7079558882993017004
+    second: heal-aoe_381
+  - first:
+      213: 338605184263317309
+    second: heal-aoe_382
+  - first:
+      213: -7520456565325012322
+    second: heal-aoe_383
+  - first:
+      213: -986100630100953251
+    second: heal-aoe_384
+  - first:
+      213: 5171149699918876174
+    second: heal-aoe_385
+  - first:
+      213: 6617659819367649976
+    second: heal-aoe_386
+  - first:
+      213: -1297849670866078745
+    second: heal-aoe_387
+  - first:
+      213: -8957939505850019213
+    second: heal-aoe_388
+  - first:
+      213: 1892898513866431853
+    second: heal-aoe_389
+  - first:
+      213: -3081644149869942946
+    second: heal-aoe_390
+  - first:
+      213: -4531529327398957588
+    second: heal-aoe_391
+  - first:
+      213: -1069515099250674772
+    second: heal-aoe_392
+  - first:
+      213: -3460946066714515777
+    second: heal-aoe_393
+  - first:
+      213: -4106649490105632247
+    second: heal-aoe_394
+  - first:
+      213: 5075996773378079393
+    second: heal-aoe_395
+  - first:
+      213: -337491457069679647
+    second: heal-aoe_396
+  - first:
+      213: 1287309131892031950
+    second: heal-aoe_397
+  - first:
+      213: 2282237950042544040
+    second: heal-aoe_398
+  - first:
+      213: 956428164019499497
+    second: heal-aoe_399
+  - first:
+      213: -144584116088846179
+    second: heal-aoe_400
+  - first:
+      213: 6264312111889146037
+    second: heal-aoe_401
+  - first:
+      213: -8091836212669205238
+    second: heal-aoe_402
+  - first:
+      213: 3909706570905217107
+    second: heal-aoe_403
+  - first:
+      213: -5201039899317059199
+    second: heal-aoe_404
+  - first:
+      213: 4755256126478299334
+    second: heal-aoe_405
+  - first:
+      213: 6001425183274676189
+    second: heal-aoe_406
+  - first:
+      213: 4024885526053759049
+    second: heal-aoe_407
+  - first:
+      213: 8576992717845451061
+    second: heal-aoe_408
+  - first:
+      213: -3150254643735492112
+    second: heal-aoe_409
+  - first:
+      213: -4132140701350220518
+    second: heal-aoe_410
+  - first:
+      213: 3654998587407898661
+    second: heal-aoe_411
+  - first:
+      213: 1201083263865316062
+    second: heal-aoe_412
+  - first:
+      213: 1085176842123285899
+    second: heal-aoe_413
+  - first:
+      213: 5649173619879927087
+    second: heal-aoe_414
+  - first:
+      213: 8064214000071313669
+    second: heal-aoe_415
+  - first:
+      213: -8276996743389535050
+    second: heal-aoe_416
+  - first:
+      213: -7726683057990016963
+    second: heal-aoe_417
+  - first:
+      213: 6704171006937443235
+    second: heal-aoe_418
+  - first:
+      213: -321739505775865678
+    second: heal-aoe_419
+  - first:
+      213: 2382274619778812296
+    second: heal-aoe_420
+  - first:
+      213: -1874196895656427968
+    second: heal-aoe_421
+  - first:
+      213: -521649404570242494
+    second: heal-aoe_422
+  - first:
+      213: 7429705139501430868
+    second: heal-aoe_423
+  - first:
+      213: 5098524877587304251
+    second: heal-aoe_424
+  - first:
+      213: -2304720131193153169
+    second: heal-aoe_425
+  - first:
+      213: -347089524185971884
+    second: heal-aoe_426
+  - first:
+      213: -6311862446167517663
+    second: heal-aoe_427
+  - first:
+      213: 7566188108047416921
+    second: heal-aoe_428
+  - first:
+      213: -1595745413947909806
+    second: heal-aoe_429
+  - first:
+      213: -8436932243645549081
+    second: heal-aoe_430
+  - first:
+      213: -1048008210791642760
+    second: heal-aoe_431
+  - first:
+      213: 4680044351218178922
+    second: heal-aoe_432
+  - first:
+      213: 1824167546541507075
+    second: heal-aoe_433
+  - first:
+      213: 4854061161075237097
+    second: heal-aoe_434
+  - first:
+      213: -5506636393755794135
+    second: heal-aoe_435
+  - first:
+      213: 8331509771254679104
+    second: heal-aoe_436
+  - first:
+      213: 2595215342891436136
+    second: heal-aoe_437
+  - first:
+      213: -3905247171386043119
+    second: heal-aoe_438
+  - first:
+      213: -379991988141054957
+    second: heal-aoe_439
+  - first:
+      213: -4498971557868086934
+    second: heal-aoe_440
+  - first:
+      213: -6973474154616298172
+    second: heal-aoe_441
+  - first:
+      213: 1272893434449670786
+    second: heal-aoe_442
+  - first:
+      213: -2021186239753137186
+    second: heal-aoe_443
+  - first:
+      213: 935356490830299803
+    second: heal-aoe_444
+  - first:
+      213: 6803390855151141666
+    second: heal-aoe_445
+  - first:
+      213: 842755253854336070
+    second: heal-aoe_446
+  - first:
+      213: 7477199698635105979
+    second: heal-aoe_447
+  - first:
+      213: 6247076487405995539
+    second: heal-aoe_448
+  - first:
+      213: -7110536516220888709
+    second: heal-aoe_449
+  - first:
+      213: 781736392999028691
+    second: heal-aoe_450
+  - first:
+      213: 3625912701904591563
+    second: heal-aoe_451
+  - first:
+      213: 5058945769680635056
+    second: heal-aoe_452
+  - first:
+      213: 7550709566904865006
+    second: heal-aoe_453
+  - first:
+      213: 1700494673047372998
+    second: heal-aoe_454
+  - first:
+      213: 8415708235599708417
+    second: heal-aoe_455
+  - first:
+      213: 7995606956049662825
+    second: heal-aoe_456
+  - first:
+      213: 3992882400765215536
+    second: heal-aoe_457
+  - first:
+      213: -80816750240989247
+    second: heal-aoe_458
+  - first:
+      213: 221437304575604422
+    second: heal-aoe_459
+  - first:
+      213: 3318946127040813914
+    second: heal-aoe_460
+  - first:
+      213: 2699332551388372495
+    second: heal-aoe_461
+  - first:
+      213: 7499184769542282039
+    second: heal-aoe_462
+  - first:
+      213: -4124515380761422916
+    second: heal-aoe_463
+  - first:
+      213: -2868185291002208792
+    second: heal-aoe_464
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: heal-aoe_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1632
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a294c4a1bb1a573a0800000000000000
+      internalID: -6668245848279987926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1632
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4971ab5985d2e05f0800000000000000
+      internalID: -788643026250885228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1632
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97bc82d0a39517520800000000000000
+      internalID: 2698035757635390329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1632
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6aa65aab7444b280800000000000000
+      internalID: -9028516055041529237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1632
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873518fe39db242f0800000000000000
+      internalID: -990020524992015496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1632
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9d921383c5566f0800000000000000
+      internalID: -692045571318752825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1632
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6a3935b07799ed0800000000000000
+      internalID: -2406761635322288425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1496
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2670835d935f419f0800000000000000
+      internalID: -498504029992122526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_8
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1496
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180b67a41d1a763d0800000000000000
+      internalID: -3213421888836030335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_9
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1496
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c646aba8eaebe8f0800000000000000
+      internalID: -510055847743306048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_10
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1496
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 816d797c2ec595f00800000000000000
+      internalID: 1106017312577148440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_11
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1496
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c3111877878a4e0800000000000000
+      internalID: -1970192382312760247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_12
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1496
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d8f8feac19dc530800000000000000
+      internalID: 3876915155024448857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_13
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1496
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a728f0177c4e6ac50800000000000000
+      internalID: 6676275042869805690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1360
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a4e4e8044aac950800000000000000
+      internalID: 6470164411843496527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_15
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1360
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e12bdf3fbfe9e10800000000000000
+      internalID: 2206477892810055301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_16
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1360
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd85e4be40ca443b0800000000000000
+      internalID: -5529105305376499491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_17
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1360
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f373e006ec485860800000000000000
+      internalID: 7518844128636138481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_18
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1360
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd66c78818f203310800000000000000
+      internalID: 1382657318989883103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_19
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1360
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f06400165037050800000000000000
+      internalID: 5796983059530518415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_20
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1360
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91aa6e05aa24b9c40800000000000000
+      internalID: 5520079067541842457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1224
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb18d7b6ab941700800000000000000
+      internalID: 510203798150978537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_22
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1224
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b51bafe927baf3b0800000000000000
+      internalID: -5477864606000278092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_23
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1224
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c603ed4687079e810800000000000000
+      internalID: 1795089588874522732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_24
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1224
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc89fb73a15e3130800000000000000
+      internalID: 3548363319016000713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_25
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1224
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b2849a870044e50800000000000000
+      internalID: 6792554656217705335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_26
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1224
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63baec6594221eb80800000000000000
+      internalID: -8367368934293329098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_27
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1224
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f5387f0b0733110800000000000000
+      internalID: 1239458227826155305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1088
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e3819435c5a3d7e0800000000000000
+      internalID: -1741866364453157917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_29
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1088
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa9828aa91360370800000000000000
+      internalID: 8288366704537934579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_30
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1088
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d33b00fe8b8df0060800000000000000
+      internalID: 6921989441087124285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_31
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1088
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b9afaf1a952cc00800000000000000
+      internalID: 919395826172336964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_32
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1088
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4c640e3ac3755a60800000000000000
+      internalID: 7662157653501832266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_33
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1088
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43409264367a2b920800000000000000
+      internalID: 3004647946230236212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_34
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1088
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b1ad0ee2cbb2e360800000000000000
+      internalID: 7197521600383394227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 952
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd733e531ec22a30800000000000000
+      internalID: 4189137185988115932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_36
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 952
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b4c811f4dc021f0800000000000000
+      internalID: -1071630971833660541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_37
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 952
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f981936af7d8648e0800000000000000
+      internalID: -1709523429151401825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 952
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c796cdb938e6b9780800000000000000
+      internalID: -8675218745664444036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_39
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 952
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a593943661759ff70800000000000000
+      internalID: 9221497465684441434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_40
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 952
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa43d6269a13ec50800000000000000
+      internalID: 6693222703401487099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_41
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 952
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b8c2261456395830800000000000000
+      internalID: 4060336273827743926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 816
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cda7fdfcccb6e6a0800000000000000
+      internalID: -6420236630149845563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_43
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 816
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 138fe23f1921bfaf0800000000000000
+      internalID: -361674927013693391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 816
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a30fdd15b1b90470800000000000000
+      internalID: 8361409574638388130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_45
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 816
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b471a81e8a1b5310800000000000000
+      internalID: 1394737707202213043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_46
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 816
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c648ea926e7ce9b0800000000000000
+      internalID: -5049522120218360119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_47
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 816
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9e44ad77ea18ba80800000000000000
+      internalID: -8450975119213048165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_48
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 816
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b642fcbf744cba5b0800000000000000
+      internalID: -5355971518380694421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 680
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4fae87151f11fc90800000000000000
+      internalID: -7137889758955524274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 680
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a521022be48ba0e0800000000000000
+      internalID: -2257564642773490267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_51
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 680
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19bc14d9c8345a80800000000000000
+      internalID: -8479089758933567205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_52
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 680
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc885f0074b7748b0800000000000000
+      internalID: -5168026502495369009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_53
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 680
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2701c710527a3c680800000000000000
+      internalID: -8735955074788093838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_54
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 680
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a12540c5ba38a2780800000000000000
+      internalID: -8707002157560999398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_55
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 680
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe98311d5b3c6650800000000000000
+      internalID: 6227417655653473979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 544
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae47de6e94d0d3e80800000000000000
+      internalID: -8197381135686339350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_57
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 544
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327563aabc3fe3420800000000000000
+      internalID: 2611792889981064995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_58
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 544
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d471947c5f141c580800000000000000
+      internalID: -8808686872293730483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_59
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 544
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e73ef69e6513f6e0800000000000000
+      internalID: -1805075460921608215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_60
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 544
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f21e5f59e4ff1ec10800000000000000
+      internalID: 2081225215810330927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_61
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 544
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ca197b634876770800000000000000
+      internalID: 8603990983657499690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_62
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 544
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f146e5f09774bcc70800000000000000
+      internalID: 8992359666249786399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 408
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2159da5681a6a86e0800000000000000
+      internalID: -1834537245182421742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_64
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 408
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa8a636f46e41350800000000000000
+      internalID: 5986663033326963372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_65
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 408
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46c7ec6c6b202880800000000000000
+      internalID: -8637856340613020082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_66
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 408
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64eaa4efeff1246e0800000000000000
+      internalID: -1854884916474761658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_67
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 408
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1149b9e3fb5236100800000000000000
+      internalID: 99965120051647505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_68
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 408
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cccca1ba804fbfe0800000000000000
+      internalID: -1171146413662483258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_69
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 408
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da20dd2180850bef0800000000000000
+      internalID: -94478800475323731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 272
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4dbb08ec6dead00800000000000000
+      internalID: 985961550852117728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_71
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 272
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ee48135afd753850800000000000000
+      internalID: 6356124963192721120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_72
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 272
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 910c8470723a91130800000000000000
+      internalID: 3538038370297495577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_73
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 272
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb32d96e33e75e00800000000000000
+      internalID: 1033544496707681207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_74
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 272
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 161408b418bf42df0800000000000000
+      internalID: -205763150216150687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_75
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 272
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ae842caed4e4f3e0800000000000000
+      internalID: -2020738687760560477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_76
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 272
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a3b5ca736b92a40800000000000000
+      internalID: 5344002783082920463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_77
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 136
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c7732c1f82cd5e0800000000000000
+      internalID: -1883585525337064417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_78
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 136
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d68900da8631f710800000000000000
+      internalID: 1725220102083282645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_79
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 136
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01bd6a6e97f19e960800000000000000
+      internalID: 7631665651977214736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_80
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 136
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff815479938cb470800000000000000
+      internalID: 8411742899125981174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_81
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 136
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaefe713d8ae089e0800000000000000
+      internalID: -1621037973711683922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_82
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e87ba4c419cf3a0d0800000000000000
+      internalID: -3412606391636281458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heal-aoe_83
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e291f38eb1bac22a0800000000000000
+      internalID: -6760840804241041106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5fb3df971dcef2e40862561fa4542fcd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":256.0,"y":136.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      heal-aoe_0: -6668245848279987926
+      heal-aoe_1: -788643026250885228
+      heal-aoe_10: 1106017312577148440
+      heal-aoe_11: -1970192382312760247
+      heal-aoe_12: 3876915155024448857
+      heal-aoe_13: 6676275042869805690
+      heal-aoe_14: 6470164411843496527
+      heal-aoe_15: 2206477892810055301
+      heal-aoe_16: -5529105305376499491
+      heal-aoe_17: 7518844128636138481
+      heal-aoe_18: 1382657318989883103
+      heal-aoe_19: 5796983059530518415
+      heal-aoe_2: 2698035757635390329
+      heal-aoe_20: 5520079067541842457
+      heal-aoe_21: 510203798150978537
+      heal-aoe_22: -5477864606000278092
+      heal-aoe_23: 1795089588874522732
+      heal-aoe_24: 3548363319016000713
+      heal-aoe_25: 6792554656217705335
+      heal-aoe_26: -8367368934293329098
+      heal-aoe_27: 1239458227826155305
+      heal-aoe_28: -1741866364453157917
+      heal-aoe_29: 8288366704537934579
+      heal-aoe_3: -9028516055041529237
+      heal-aoe_30: 6921989441087124285
+      heal-aoe_31: 919395826172336964
+      heal-aoe_32: 7662157653501832266
+      heal-aoe_33: 3004647946230236212
+      heal-aoe_34: 7197521600383394227
+      heal-aoe_35: 4189137185988115932
+      heal-aoe_36: -1071630971833660541
+      heal-aoe_37: -1709523429151401825
+      heal-aoe_38: -8675218745664444036
+      heal-aoe_39: 9221497465684441434
+      heal-aoe_4: -990020524992015496
+      heal-aoe_40: 6693222703401487099
+      heal-aoe_41: 4060336273827743926
+      heal-aoe_42: -6420236630149845563
+      heal-aoe_43: -361674927013693391
+      heal-aoe_44: 8361409574638388130
+      heal-aoe_45: 1394737707202213043
+      heal-aoe_46: -5049522120218360119
+      heal-aoe_47: -8450975119213048165
+      heal-aoe_48: -5355971518380694421
+      heal-aoe_49: -7137889758955524274
+      heal-aoe_5: -692045571318752825
+      heal-aoe_50: -2257564642773490267
+      heal-aoe_51: -8479089758933567205
+      heal-aoe_52: -5168026502495369009
+      heal-aoe_53: -8735955074788093838
+      heal-aoe_54: -8707002157560999398
+      heal-aoe_55: 6227417655653473979
+      heal-aoe_56: -8197381135686339350
+      heal-aoe_57: 2611792889981064995
+      heal-aoe_58: -8808686872293730483
+      heal-aoe_59: -1805075460921608215
+      heal-aoe_6: -2406761635322288425
+      heal-aoe_60: 2081225215810330927
+      heal-aoe_61: 8603990983657499690
+      heal-aoe_62: 8992359666249786399
+      heal-aoe_63: -1834537245182421742
+      heal-aoe_64: 5986663033326963372
+      heal-aoe_65: -8637856340613020082
+      heal-aoe_66: -1854884916474761658
+      heal-aoe_67: 99965120051647505
+      heal-aoe_68: -1171146413662483258
+      heal-aoe_69: -94478800475323731
+      heal-aoe_7: -498504029992122526
+      heal-aoe_70: 985961550852117728
+      heal-aoe_71: 6356124963192721120
+      heal-aoe_72: 3538038370297495577
+      heal-aoe_73: 1033544496707681207
+      heal-aoe_74: -205763150216150687
+      heal-aoe_75: -2020738687760560477
+      heal-aoe_76: 5344002783082920463
+      heal-aoe_77: -1883585525337064417
+      heal-aoe_78: 1725220102083282645
+      heal-aoe_79: 7631665651977214736
+      heal-aoe_8: -3213421888836030335
+      heal-aoe_80: 8411742899125981174
+      heal-aoe_81: -1621037973711683922
+      heal-aoe_82: -3412606391636281458
+      heal-aoe_83: -6760840804241041106
+      heal-aoe_9: -510055847743306048
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
