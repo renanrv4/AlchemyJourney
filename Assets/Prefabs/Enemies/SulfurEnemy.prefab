@@ -111,12 +111,30 @@ MonoBehaviour:
   baseHealth: 50
   moveSpeed: 3
   contactDamage: 8
+  bodyMass: 1
+  contactCooldown: 0.6
+  contactRecoil: 7
   reagentDrops:
   - reagentType: 0
     minQuantity: 1
     maxQuantity: 3
     dropChance: 0.8
-  reagentPickupPrefab: {fileID: 3200143096070049254, guid: b3274097eb395ea4badc8309bb390b18, type: 3}
+  reagentPickupPrefab: {fileID: 522932907964403043, guid: ec6ad6daa5021a44cb81e946829a6d8a, type: 3}
+  elixirChance: 0.07
+  hitFlashColor: {r: 1, g: 0.12, b: 0.1, a: 1}
+  hitFlashDuration: 0.2
+  hitFlashStrength: 0.75
+  showHealthBar: 1
+  barWidth: 1
+  barHeight: 0.12
+  barOffset: 0.1
+  triggerRange: 1.6
+  fuseTime: 0.9
+  explosionRadius: 2.2
+  playerDamage: 25
+  enemyDamage: 60
+  deathExplosionRadius: 1.6
+  explosionColor: {r: 1, g: 0.55, b: 0.1, a: 1}
 --- !u!58 &3645339634714773622
 CircleCollider2D:
   m_ObjectHideFlags: 0

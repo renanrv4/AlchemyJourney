@@ -112,6 +112,8 @@ MonoBehaviour:
   moveSpeed: 1.6
   contactDamage: 20
   bodyMass: 40
+  contactCooldown: 0.6
+  contactRecoil: 7
   reagentDrops:
   - reagentType: 0
     minQuantity: 6
@@ -133,11 +135,36 @@ MonoBehaviour:
     minQuantity: 3
     maxQuantity: 5
     dropChance: 1
-  reagentPickupPrefab: {fileID: 5828634762230687658, guid: 645dc3331aa69d84d9e4f63e24c30581, type: 3}
+  reagentPickupPrefab: {fileID: 5228216541255533777, guid: 1e7c641d11885c9479911790a698d289, type: 3}
+  elixirChance: 0.07
+  hitFlashColor: {r: 1, g: 0.12, b: 0.1, a: 1}
+  hitFlashDuration: 0.2
+  hitFlashStrength: 0.75
+  showHealthBar: 1
   barWidth: 2.5
   barHeight: 0.18
+  barOffset: 0.1
+  transmuteTime: 0.9
+  walkTime: 2.5
+  enrageAt: 0.5
+  dashCount: 3
+  dashWindup: 0.55
+  dashSpeed: 13
+  dashTime: 0.4
+  dashPause: 0.35
+  eruptionCount: 3
+  eruptionRadius: 1.8
+  eruptionDelay: 1
+  eruptionDamage: 25
+  bigEruptionRadius: 3.2
+  bigEruptionDelay: 1.2
+  bigEruptionDamage: 30
   dropletPrefab: {fileID: 5095424562367638809, guid: 31da3f9558f8457a985688e5334d1f43, type: 3}
   dropletCount: 3
+  mercuryColor: {r: 0.82, g: 0.86, b: 0.95, a: 1}
+  sulfurColor: {r: 1, g: 0.72, b: 0.2, a: 1}
+  dewColor: {r: 0.45, g: 0.75, b: 1, a: 1}
+  rubedoColor: {r: 1, g: 0.3, b: 0.3, a: 1}
 --- !u!61 &-3536066301279333914
 BoxCollider2D:
   m_ObjectHideFlags: 0

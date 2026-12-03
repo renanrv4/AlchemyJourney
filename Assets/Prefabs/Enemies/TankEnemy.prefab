@@ -111,12 +111,23 @@ MonoBehaviour:
   baseHealth: 100
   moveSpeed: 2
   contactDamage: 10
+  bodyMass: 1
+  contactCooldown: 0.6
+  contactRecoil: 7
   reagentDrops:
   - reagentType: 0
     minQuantity: 2
     maxQuantity: 5
     dropChance: 0.6
-  reagentPickupPrefab: {fileID: 5828634762230687658, guid: 645dc3331aa69d84d9e4f63e24c30581, type: 3}
+  reagentPickupPrefab: {fileID: 522932907964403043, guid: ec6ad6daa5021a44cb81e946829a6d8a, type: 3}
+  elixirChance: 0.07
+  hitFlashColor: {r: 1, g: 0.12, b: 0.1, a: 1}
+  hitFlashDuration: 0.2
+  hitFlashStrength: 0.75
+  showHealthBar: 1
+  barWidth: 1
+  barHeight: 0.12
+  barOffset: 0.1
 --- !u!61 &-3536066301279333914
 BoxCollider2D:
   m_ObjectHideFlags: 0
