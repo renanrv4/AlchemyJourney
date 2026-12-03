@@ -282,6 +282,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
+  bodyMass: 40
+  distancePerWalkCycle: 1.6
+  backWalkSpeedScale: 0.6
+  animSpeedSmoothing: 14
   sideState: Player_Walk_Side
   frontState: Player_Walk_Front
   backState: Player_Walk_Back
@@ -319,6 +323,9 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 64
+  knockbackForce: 6
+  autoAim: 1
+  autoAimRange: 4
 --- !u!114 &30914461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -332,6 +339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
+  invulnerabilityTime: 1
 --- !u!114 &30914462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -397,6 +405,8 @@ MonoBehaviour:
   powers:
   - {fileID: 11400000, guid: 56ecd8b406073772d8e84e63abcec6a3, type: 2}
   - {fileID: 11400000, guid: f40fb9c437890a8db98da139e4cf9321, type: 2}
+  - {fileID: 11400000, guid: 684e9d4403745834f9b44541505c6d6f, type: 2}
+  debugNode: {fileID: 0}
 --- !u!1 &40696574
 GameObject:
   m_ObjectHideFlags: 0

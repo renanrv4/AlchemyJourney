@@ -46,7 +46,7 @@ public class PlayerAim : MonoBehaviour
 
         foreach (Enemy enemy in Enemy.Active)
         {
-            if (enemy == null)
+            if (enemy == null || enemy.IsDead)
                 continue;
 
             float sqr = ((Vector2)enemy.transform.position - origin).sqrMagnitude;

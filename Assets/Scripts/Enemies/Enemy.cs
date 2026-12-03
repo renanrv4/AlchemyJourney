@@ -49,7 +49,7 @@ public class Enemy : MonoBehaviour
     // false = morre sem soltar reagentes (gotas, invocações)
     protected bool dropsReagents = true;
     protected Rigidbody2D Body => rb;
-    protected bool IsDead => isDead;
+    public bool IsDead => isDead;
     protected float HealthRatio => maxHealth > 0f ? currentHealth / maxHealth : 1f;
     public virtual bool IsBoss => false;
 
