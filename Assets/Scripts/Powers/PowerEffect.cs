@@ -6,4 +6,7 @@ using UnityEngine;
 public abstract class PowerEffect : MonoBehaviour
 {
     public abstract void Activate(CastContext context);
+
+    // raio da área onde o poder cai; 0 = não mostra o anel de mira
+    public virtual float LandingRadius => 0f;
 }

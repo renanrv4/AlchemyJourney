@@ -46,7 +46,7 @@ public class PlayerAim : MonoBehaviour
 
         foreach (Enemy enemy in Enemy.Active)
         {
-            if (enemy == null)
+            if (enemy == null || enemy.IsDead)
                 continue;
 
             float sqr = ((Vector2)enemy.transform.position - origin).sqrMagnitude;
@@ -70,12 +70,53 @@ public class PlayerAim : MonoBehaviour
         return MovementDirection;
     }
 
-    // ponto no chão: inimigo mais próximo dentro de 'range' > à frente do movimento
-    public Vector2 GetAutoAimPoint(float range)
+    // ponto no chão: centro do grupo mais denso de inimigos dentro de 'range' > à frente do movimento
+    public Vector2 GetAutoAimPoint(float range, float clusterRadius = 1.6f)
     {
-        if (TryFindNearestEnemy(range, out Enemy enemy))
-            return enemy.transform.position;
+        Vector2 origin = transform.position;
+        float rangeSqr = range * range;
+        float clusterSqr = clusterRadius * clusterRadius;
 
-        return (Vector2)transform.position + MovementDirection * range;
+        int bestCount = 0;
+        float bestDistSqr = float.MaxValue;
+        Vector2 best = origin + MovementDirection * range;
+
+        foreach (Enemy a in Enemy.Active)
+        {
+            if (a == null || a.IsDead)
+                continue;
+
+            Vector2 pa = a.transform.position;
+            float distSqr = (pa - origin).sqrMagnitude;
+            if (distSqr > rangeSqr)
+                continue;
+
+            // quantos inimigos estão perto deste, e o centro deles
+            int count = 0;
+            Vector2 sum = Vector2.zero;
+            foreach (Enemy b in Enemy.Active)
+            {
+                if (b == null || b.IsDead)
+                    continue;
+
+                Vector2 pb = b.transform.position;
+                if ((pb - pa).sqrMagnitude <= clusterSqr)
+                {
+                    count++;
+                    sum += pb;
+                }
+            }
+
+            // mais inimigos ganha; empate: o grupo mais perto do jogador
+            if (count > bestCount || (count == bestCount && distSqr < bestDistSqr))
+            {
+                bestCount = count;
+                bestDistSqr = distSqr;
+                best = sum / count;
+            }
+        }
+
+        // o centro do grupo pode passar um pouco do alcance
+        return origin + Vector2.ClampMagnitude(best - origin, range);
     }
 }
