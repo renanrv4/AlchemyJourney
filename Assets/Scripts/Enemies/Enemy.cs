@@ -17,6 +17,10 @@ public class Enemy : MonoBehaviour
     [Tooltip("Quanto recua depois de machucar o jogador (dá espaço para respirar).")]
     [SerializeField] private float contactRecoil = 7f;
 
+    [Header("Experiência")]
+    [Tooltip("XP que o jogador ganha ao derrotar este inimigo.")]
+    [SerializeField] protected int xpReward = 3;
+
     [Header("Reagent Drops")]
     [SerializeField] private ReagentDrop[] reagentDrops;
     [SerializeField] private GameObject reagentPickupPrefab;
@@ -43,6 +47,9 @@ public class Enemy : MonoBehaviour
     // todos os inimigos vivos (o spawner usa para contar e reposicionar)
     public static readonly List<Enemy> Active = new List<Enemy>();
     public event Action<Enemy> Died;
+    // qualquer inimigo derrotado (o PlayerLevel usa para dar XP)
+    public static event Action<Enemy> Killed;
+    public int XpReward => xpReward;
 
     // < 1 = recebe menos dano (armadura)
     protected float damageTakenMultiplier = 1f;
@@ -129,7 +136,7 @@ public class Enemy : MonoBehaviour
         if (playerHealth == null)
             return;
 
-        if (playerHealth.TakeDamage(contactDamage))
+        if (playerHealth.TakeDamage(ScaleDamage(contactDamage)))
         {
             nextContactTime = Time.time + contactCooldown;
             Knockback((Vector2)transform.position - (Vector2)playerHealth.transform.position, contactRecoil, 0.25f);
@@ -146,7 +153,14 @@ public class Enemy : MonoBehaviour
             return false;
 
         PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
-        return playerHealth != null && playerHealth.TakeDamage(amount);
+        return playerHealth != null && playerHealth.TakeDamage(ScaleDamage(amount));
+    }
+
+    // o dano no jogador cresce com o tempo, acompanhando a vida que ele ganha por nível
+    private static float ScaleDamage(float amount)
+    {
+        float multiplier = GameManager.Instance != null ? GameManager.Instance.GetDamageMultiplier() : 1f;
+        return Mathf.Round(amount * multiplier);
     }
 
     // dano em área nos outros inimigos (alquimia instável não escolhe lado)
@@ -372,6 +386,7 @@ public class Enemy : MonoBehaviour
         DropReagents();
         DropElixir();
         Died?.Invoke(this);
+        Killed?.Invoke(this);
 
         Destroy(gameObject);
     }

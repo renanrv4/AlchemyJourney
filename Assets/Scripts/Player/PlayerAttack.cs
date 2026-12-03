@@ -42,6 +42,7 @@ public class PlayerAttack : MonoBehaviour
     private Vector3 rightPosition;
 
     private PlayerAim aim;
+    private PlayerLevel level;
 
     private void Awake()
     {
@@ -52,6 +53,7 @@ public class PlayerAttack : MonoBehaviour
     private void Start()
     {
         rightPosition = attackPivot.transform.localPosition;
+        level = GetComponent<PlayerLevel>();
 
         attackObject.SetActive(false);
 
@@ -181,6 +183,7 @@ public class PlayerAttack : MonoBehaviour
         hitTargets.Clear();
 
         attackCollider.Overlap(filter, hitTargets);
+        float hitDamage = damage * (level != null ? level.DamageMultiplier : 1f);
         foreach (Collider2D target in hitTargets)
         {
             Enemy enemy = target.GetComponentInParent<Enemy>();
@@ -188,7 +191,7 @@ public class PlayerAttack : MonoBehaviour
             if (enemy == null)
                 continue;
 
-            enemy.TakeDamage(damage);
+            enemy.TakeDamage(hitDamage);
             enemy.Knockback((Vector2)enemy.transform.position - (Vector2)transform.position, knockbackForce);
         }
     }

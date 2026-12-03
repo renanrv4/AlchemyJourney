@@ -23,6 +23,7 @@ public class DewEnemy : Enemy
 
         isDroplet = true;
         dropsReagents = false;
+        xpReward = 1;
         baseHealth *= dropletHealthRatio;
         moveSpeed *= dropletSpeedMultiplier;
         contactDamage = Mathf.Max(1, Mathf.RoundToInt(contactDamage * 0.5f));
