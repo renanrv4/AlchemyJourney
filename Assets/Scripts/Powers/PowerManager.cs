@@ -19,6 +19,8 @@ public class PowerManager : MonoBehaviour
     private int[] levels;
     private float[] cooldownRemaining;
     private PlayerAim aim;
+    private LandingIndicator landingIndicator;
+    private int armedIndex = -1; // poder de área esperando o 2º aperto (-1 = nenhum)
     // avisa a interface quando algo muda (upgrade)
     public event Action OnPowersChanged;
 
@@ -53,10 +55,13 @@ public class PowerManager : MonoBehaviour
 
         for (int i = 0; i < levels.Length; i++)
             levels[i] = 0;
+
+        landingIndicator = LandingIndicator.Create();
     }
 
     private void Update()
-    {
+    {   
+        UpdateLandingIndicator();
         // jogo pausado (janela de poderes aberta): nada anda
         if (Time.timeScale == 0f)
             return;
@@ -249,7 +254,36 @@ public class PowerManager : MonoBehaviour
         return inventory.HasReagent(data.firstReagent, first)
             && inventory.HasReagent(data.secondReagent, second);
     }
+    // raio onde o poder cai (0 = não é de área); já inclui os bônus da árvore
+    private float GetLandingRadius(int index)
+    {
+        PowerEffect prefab = powers[index].effectPrefab;
+        return prefab != null ? prefab.LandingRadius * GetRadiusMultiplier(index) : 0f;
+    }
 
+    // o mesmo cálculo para o anel e para o lançamento de verdade
+    private Vector2 GetAimPoint(int index)
+    {
+        float landing = GetLandingRadius(index);
+        return landing > 0f
+            ? aim.GetAutoAimPoint(powers[index].castRange, landing)
+            : aim.GetAutoAimPoint(powers[index].castRange);
+    }
+
+    private void UpdateLandingIndicator()
+    {
+        if (landingIndicator == null)
+            return;
+
+        // livro/pausa aberta ou o poder deixou de estar pronto: cancela a preparação
+        if (Time.timeScale == 0f || (armedIndex >= 0 && !IsReady(armedIndex)))
+            armedIndex = -1;
+
+        if (armedIndex >= 0)
+            landingIndicator.Show(GetAimPoint(armedIndex), GetLandingRadius(armedIndex));
+        else
+            landingIndicator.Hide();
+    }
     // ---------- ações ----------
 
     public bool TryPurchase(int index)
@@ -319,6 +353,17 @@ public class PowerManager : MonoBehaviour
             return false;
         }
 
+        // poder de área: o 1º aperto só mostra o anel; o 2º aperto (mesma tecla) lança
+        if (GetLandingRadius(index) > 0f && armedIndex != index)
+        {
+            armedIndex = index;
+            Sound.Play("click");
+            return false;
+        }
+
+        // lançando qualquer poder, a preparação acaba
+        armedIndex = -1;
+
         PowerEffect effect = Instantiate(data.effectPrefab, transform.position, Quaternion.identity);
         effect.Activate(new CastContext
         {
@@ -327,10 +372,11 @@ public class PowerManager : MonoBehaviour
             damage = GetDamage(index),
             radiusMultiplier = GetRadiusMultiplier(index),
             aimDirection = aim.GetAutoAimDirection(data.castRange),
-            aimPoint = aim.GetAutoAimPoint(data.castRange),
+            aimPoint = GetAimPoint(index),
             durationMultiplier = 1f + GetModifiers(index).duration,
             extraCount = GetModifiers(index).extraCount,
         });
+
         cooldownRemaining[index] = GetCooldown(index);
         Sound.Play(data.castSound);
         return true;

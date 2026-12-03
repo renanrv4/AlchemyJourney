@@ -151,7 +151,7 @@ MonoBehaviour:
   cloudVisual: {fileID: 2731738595694920161}
   extraPuffs: 4
   spreadTime: 0.4
-  landSound: 
+  landSound: flask_break
 --- !u!1 &8008811714932222835
 GameObject:
   m_ObjectHideFlags: 0

@@ -50,6 +50,8 @@ public class UnstableFlaskPowerEffect : PowerEffect
         StartCoroutine(Run(context));
     }
 
+    public override float LandingRadius => radius;
+
     private IEnumerator Run(CastContext context)
     {
         Vector2 start = context.caster.position;
@@ -132,7 +134,7 @@ public class UnstableFlaskPowerEffect : PowerEffect
             return;
 
         if (cloudVisual.sprite == null)
-            cloudVisual.sprite = SoftPuffSprite();
+           cloudVisual.sprite = EffectSprites.SoftCircle();
 
         cloudBaseColor = cloudVisual.color;
         float spriteSize = Mathf.Max(0.01f, cloudVisual.sprite.bounds.size.x);
