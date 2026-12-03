@@ -11,6 +11,8 @@ public class GameManager : MonoBehaviour {
 
     private bool isGameOver;
 
+    public bool IsNewRecord { get; private set; }
+
     private void Awake() {
         if (Instance != null && Instance != this) {
             Destroy(gameObject);
@@ -39,6 +41,7 @@ public class GameManager : MonoBehaviour {
         if (isGameOver) return;
 
         isGameOver = true;
+        IsNewRecord = BestTime.Submit(SurvivalTime);
         Debug.Log($"Game Over! Survival time: {SurvivalTime:F1}s");
     }
 }
