@@ -14,15 +14,16 @@ public class AreaBlastPowerEffect : PowerEffect
     [SerializeField] private SpriteRenderer visual; // um sprite redondo que cresce e some
     [SerializeField] private float growDuration = 0.15f;
     [SerializeField] private float visualDuration = 1.0f;
-
-    public override void Activate(Transform caster, float damage)
+    private float scaledRadius;
+    public override void Activate(CastContext context)
     {
-        transform.position = caster.position;
-        
+        transform.position = context.caster.position;
+        scaledRadius = radius * context.radiusMultiplier;;
+            
         if (enemyLayers.value == 0)
             Debug.LogWarning("AreaBlastPowerEffect: 'Enemy Layers' está vazio, ninguém vai levar dano.");
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, radius * radiusMultiplier, enemyLayers);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, scaledRadius, enemyLayers);
         HashSet<Enemy> alreadyHit = new HashSet<Enemy>();
 
         foreach (Collider2D hit in hits)
@@ -33,7 +34,7 @@ public class AreaBlastPowerEffect : PowerEffect
             if (enemy == null || !alreadyHit.Add(enemy))
                 continue;
 
-            enemy.TakeDamage(damage);
+            enemy.TakeDamage(context.damage);
         }
 
         StartCoroutine(PlayVisual());
@@ -50,7 +51,7 @@ public class AreaBlastPowerEffect : PowerEffect
         Transform visualTransform = visual.transform;
 
         float spriteSize = Mathf.Max(0.01f, visual.sprite.bounds.size.x);
-        float targetScale = (radius * radiusMultiplier * 2f) / spriteSize;
+        float targetScale = (scaledRadius * 2f) / spriteSize;
 
         Color baseColor = visual.color;
 

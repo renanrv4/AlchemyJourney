@@ -37,18 +37,23 @@ public class PlayerAttack : MonoBehaviour
 
     private float cooldownTimer;
     private float clipLength = 1f;
-    private Camera cam;
     private bool isAttacking;
     private Vector2 aimDirection = Vector2.right;
-    private Vector2 movementAim = Vector2.right;
     private Vector3 rightPosition;
 
+    private PlayerAim aim;
+
+    private void Awake()
+    {
+        aim = GetComponent<PlayerAim>();
+        if (aim == null)
+            aim = gameObject.AddComponent<PlayerAim>();
+    }
     private void Start()
     {
         rightPosition = attackPivot.transform.localPosition;
 
         attackObject.SetActive(false);
-        cam = Camera.main;
 
         // duração real da animação, para acelerar até caber em attackDuration
         if (attackAnimator != null && attackAnimator.runtimeAnimatorController != null)
@@ -77,7 +82,7 @@ public class PlayerAttack : MonoBehaviour
         if (direction.sqrMagnitude < 0.01f) return;
 
         direction.Normalize();
-        movementAim = direction;
+        aim.SetMovementDirection(direction);
 
         // durante o golpe a mira fica travada no alvo
         if (isAttacking) return;
@@ -123,20 +128,9 @@ public class PlayerAttack : MonoBehaviour
             (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject());
 
         if (mouseAttack)
-            StartAttack(MouseDirection());
+             StartAttack(aim.CursorDirection());
         else if (keyAttack)
-            StartAttack(autoAim && TryFindNearestEnemy(out Vector2 toEnemy) ? toEnemy : movementAim);
-    }
-
-    private Vector2 MouseDirection()
-    {
-        if (cam == null || Mouse.current == null)
-            return movementAim;
-
-        Vector2 screen = Mouse.current.position.ReadValue();
-        Vector2 world = cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -cam.transform.position.z));
-        Vector2 direction = world - (Vector2)transform.position;
-        return direction.sqrMagnitude > 0.01f ? direction.normalized : movementAim;
+            StartAttack(autoAim ? aim.GetAutoAimDirection(autoAimRange) : aim.MovementDirection);
     }
 
     private void StartAttack(Vector2 direction)
@@ -170,32 +164,8 @@ public class PlayerAttack : MonoBehaviour
         attackObject.SetActive(false);
         isAttacking = false;
 
-        aimDirection = movementAim;
+        aimDirection = aim.MovementDirection;
         UpdateAttackDirection();
-    }
-
-    private bool TryFindNearestEnemy(out Vector2 direction)
-    {
-        direction = Vector2.zero;
-        float best = autoAimRange * autoAimRange;
-        Vector2 origin = transform.position;
-
-        foreach (Enemy enemy in Enemy.Active)
-        {
-            if (enemy == null)
-                continue;
-
-            Vector2 offset = (Vector2)enemy.transform.position - origin;
-            float sqr = offset.sqrMagnitude;
-
-            if (sqr < best && sqr > 0.0001f)
-            {
-                best = sqr;
-                direction = offset.normalized;
-            }
-        }
-
-        return direction != Vector2.zero;
     }
 
     public void DealDamage()
@@ -222,4 +192,7 @@ public class PlayerAttack : MonoBehaviour
             enemy.Knockback((Vector2)enemy.transform.position - (Vector2)transform.position, knockbackForce);
         }
     }
+
+    public bool IsAttacking => isAttacking;
+    public Vector2 AttackDirection => aimDirection;
 }

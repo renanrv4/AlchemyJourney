@@ -138,8 +138,12 @@ public class PlayerMovement : MonoBehaviour
             heldTime = 0f;
         }
 
-        previousMovement = movement;
-        UpdateAnimation(isMoving ? movement : lastDirection, isMoving);
+       // o golpe vira o personagem de verdade: depois do corte ele continua olhando para lá
+        bool attacking = playerAttack != null && playerAttack.IsAttacking;
+        if (attacking)
+            lastDirection = SnapToEightDirections(playerAttack.AttackDirection);
+
+        UpdateAnimation(attacking || !isMoving ? lastDirection : movement, isMoving);
         UpdateAnimationSpeed(isMoving);
         UpdateFootsteps(isMoving);
     }
@@ -243,5 +247,13 @@ public class PlayerMovement : MonoBehaviour
             animator.Play(state);
             currentState = state;
         }
+    }
+
+    // arredonda para uma das 8 direções das animações (componentes -1, 0 ou 1)
+    private static Vector2 SnapToEightDirections(Vector2 direction)
+    {
+        float step = Mathf.PI / 4f;
+        float angle = Mathf.Round(Mathf.Atan2(direction.y, direction.x) / step) * step;
+        return new Vector2(Mathf.Round(Mathf.Cos(angle)), Mathf.Round(Mathf.Sin(angle)));
     }
 }

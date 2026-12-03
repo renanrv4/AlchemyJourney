@@ -12,6 +12,9 @@ public class PowerData : ScriptableObject
     [TextArea(3, 6)] public string lore = "A história do poder.";
 
     [Header("Efeito (prefab que tem um script herdando de PowerEffect)")]
+    [Header("Mira")]
+    [Tooltip("Alcance da mira automática e distância máxima de lançamento (unidades).")]
+    public float castRange = 6f;
     public PowerEffect effectPrefab;
     [Tooltip("Som ao usar o poder: fire, ice... (nomes da tabela em Sound.cs). Vazio = sem som.")]
     public string castSound;

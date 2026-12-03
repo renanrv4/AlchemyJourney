@@ -15,7 +15,7 @@ public class PowerManager : MonoBehaviour
     private readonly List<int> unlockedPowers = new List<int>();
     private int[] levels;
     private float[] cooldownRemaining;
-
+    private PlayerAim aim;
     // avisa a interface quando algo muda (upgrade)
     public event Action OnPowersChanged;
 
@@ -24,6 +24,11 @@ public class PowerManager : MonoBehaviour
 
     private void Awake()
     {
+        aim = GetComponent<PlayerAim>();
+        
+        if (aim == null)    
+            aim = gameObject.AddComponent<PlayerAim>();
+        
         if (inventory == null)
             inventory = GetComponentInChildren<ReagentInventory>();
 
@@ -161,6 +166,11 @@ public class PowerManager : MonoBehaviour
         return IsValid(index) ? powers[index].GetCooldown(levels[index]) : 0f;
     }
 
+    public float GetRadiusMultiplier(int index)
+    {
+        return IsValid(index) ? powers[index].GetRadiusMultiplier(levels[index]) : 1f;
+    }
+
     public float GetCooldownRemaining(int index)
     {
         return IsValid(index) ? cooldownRemaining[index] : 0f;
@@ -290,9 +300,15 @@ public class PowerManager : MonoBehaviour
         }
 
         PowerEffect effect = Instantiate(data.effectPrefab, transform.position, Quaternion.identity);
-        effect.SetRadiusMultiplier(data.GetRadiusMultiplier(levels[index]));
-        effect.Activate(transform, GetDamage(index));
-
+        effect.Activate(new CastContext
+        {
+            caster = transform,
+            level = levels[index],
+            damage = GetDamage(index),
+            radiusMultiplier = GetRadiusMultiplier(index),
+            aimDirection = aim.GetAutoAimDirection(data.castRange),
+            aimPoint = aim.GetAutoAimPoint(data.castRange),
+        });
         cooldownRemaining[index] = GetCooldown(index);
         Sound.Play(data.castSound);
         return true;
