@@ -6,6 +6,8 @@ public class GameManager : MonoBehaviour {
     [Header("Difficulty Settings")]
     [SerializeField] private float healthIncreasePerMinute = 0.15f;
     [SerializeField] private float maxHealthMultiplier = 5f;
+    [SerializeField] private float damageIncreasePerMinute = 0.07f;
+    [SerializeField] private float maxDamageMultiplier = 2f;
 
     public float SurvivalTime { get; private set; }
 
@@ -34,6 +36,16 @@ public class GameManager : MonoBehaviour {
         return Mathf.Min(
             1f + elapsedMinutes * healthIncreasePerMinute,
             maxHealthMultiplier
+        );
+    }
+
+    // multiplica o dano que os inimigos causam no jogador
+    public float GetDamageMultiplier() {
+        float elapsedMinutes = SurvivalTime / 60f;
+
+        return Mathf.Min(
+            1f + elapsedMinutes * damageIncreasePerMinute,
+            maxDamageMultiplier
         );
     }
 
