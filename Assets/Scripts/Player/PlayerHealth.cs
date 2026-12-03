@@ -38,6 +38,9 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         CurrentHealth = maxHealth;
+
+        if (GetComponent<PlayerLevel>() == null)
+            gameObject.AddComponent<PlayerLevel>();
     }
 
     // devolve true se o dano foi aplicado (false se morto ou invulnerável)
@@ -65,6 +68,16 @@ public class PlayerHealth : MonoBehaviour
             return;
 
         CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
+        Changed?.Invoke();
+    }
+
+    // aumenta a vida máxima (subir de nível); não cura sozinho
+    public void IncreaseMaxHealth(float amount)
+    {
+        if (amount <= 0f)
+            return;
+
+        maxHealth += amount;
         Changed?.Invoke();
     }
 

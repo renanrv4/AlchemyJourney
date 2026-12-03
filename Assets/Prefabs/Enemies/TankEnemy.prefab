@@ -121,6 +121,7 @@ MonoBehaviour:
     dropChance: 0.6
   reagentPickupPrefab: {fileID: 522932907964403043, guid: ec6ad6daa5021a44cb81e946829a6d8a, type: 3}
   elixirChance: 0.07
+  xpReward: 6
   hitFlashColor: {r: 1, g: 0.12, b: 0.1, a: 1}
   hitFlashDuration: 0.2
   hitFlashStrength: 0.75
