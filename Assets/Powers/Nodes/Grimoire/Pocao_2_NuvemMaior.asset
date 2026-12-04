@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Pocao_2_NuvemMaior
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: Nuvem Maior
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 088c2bc5099945bcb6d2f07767e58a63, type: 3}
   description: "A nuvem t\xF3xica se espalha mais: +25% de \xE1rea."
+  lore: "Mais enxofre, mais sal, menos ju\u00edzo."
   kind: 1
   power: {fileID: 11400000, guid: ed4114fddb252a147a52f3a5bded907a, type: 2}
   tier: 2

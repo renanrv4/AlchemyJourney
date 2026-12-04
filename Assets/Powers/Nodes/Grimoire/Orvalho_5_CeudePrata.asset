@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Orvalho_5_CeudePrata
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: "C\xE9u de Prata"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 419c80079834493e81db754f5bdb3c7f, type: 3}
   description: "O c\xE9u inteiro chove prata: +25% de dano e +20% de \xE1rea."
+  lore: "No \u00e1pice da arte, o alquimista ergue as m\u00e3os e o c\u00e9u responde em prata."
   kind: 1
   power: {fileID: 11400000, guid: f40fb9c437890a8db98da139e4cf9321, type: 2}
   tier: 5

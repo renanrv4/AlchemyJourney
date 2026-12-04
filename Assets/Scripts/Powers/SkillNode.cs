@@ -31,6 +31,8 @@ public class SkillNode : ScriptableObject
     public string nodeName = "Novo Nó";
     public Sprite icon;
     [TextArea(2, 4)] public string description = "O que o nó faz.";
+    [Tooltip("História do nó, em itálico abaixo da descrição no Grimório. Nos nós Power aparece a lore do próprio poder.")]
+    [TextArea(2, 4)] public string lore = "";
 
     [Header("Tipo e posição")]
     [Tooltip("Power: aprende o poder (tier I). Upgrade: +1 nível (tiers II a V). Fusion: ensina um poder novo. Slot e Stone: nós de Ouro do topo.")]

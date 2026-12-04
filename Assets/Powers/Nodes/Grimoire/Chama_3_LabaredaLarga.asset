@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Chama_3_LabaredaLarga
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: Labareda Larga
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 14d43cf6be7b4b62b292346bc3cf9253, type: 3}
   description: "A explos\xE3o de fogo alcan\xE7a mais longe: +25% de \xE1rea."
+  lore: "Uma chama que cresce sem consumir nada: o fogo come\u00e7a a entender quem o acende."
   kind: 1
   power: {fileID: 11400000, guid: 56ecd8b406073772d8e84e63abcec6a3, type: 2}
   tier: 3

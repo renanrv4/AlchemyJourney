@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: LancaDeMercurio
   m_EditorClassIdentifier: Assembly-CSharp::PowerData
   powerName: "Lan\xE7a de Merc\xFArio"
-  icon: {fileID: 21300000, guid: 37267fe5c8f8481db20740b96475889d, type: 3}
+  icon: {fileID: 6420171913480447549, guid: 7faf6a817adcfec45891f921437fd550, type: 3}
   description: "Gotas de merc\xFArio voam at\xE9 os inimigos mais pr\xF3ximos."
-  lore: "Gotas de merc\xFArio voam at\xE9 os inimigos mais pr\xF3ximos."
+  lore: "Merc\u00fario n\u00e3o tem forma at\u00e9 algu\u00e9m lhe dar uma. Nas m\u00e3os do alquimista, o metal que foge de todo frasco aprende a voar em linha reta."
   castRange: 6
   effectPrefab: {fileID: 3141879521300158534, guid: d317d0d876b26ff488e82ca6ba04b524, type: 3}
   castSound: teleport

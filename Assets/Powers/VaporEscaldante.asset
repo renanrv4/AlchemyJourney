@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerData
   powerName: Vapor Escaldante
   icon: {fileID: 21300000, guid: 34a39be56fd54a878598ec4f6b922550, type: 3}
-  description: O que o poder faz.
-  lore: "A hist\xF3ria do poder."
+  description: "Uma nuvem de vapor fervente envolve o alquimista e queima todos os inimigos que entrarem nela enquanto durar."
+  lore: "Quando o fogo do enxofre encontra o orvalho, nenhum dos dois vence: os dois viram vapor. A primeira fus\u00e3o ensina que opostos, juntos, ficam mais fortes."
   castRange: 6
   effectPrefab: {fileID: 1323583679389541862, guid: daaf215a32d4919489d2a67433fce8d7, type: 3}
   castSound: 

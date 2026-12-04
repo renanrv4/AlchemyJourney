@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Pocao_4_MisturaVolatil
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: "Mistura Vol\xE1til"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 12e56b79c23b43c6a723df76c0f5e42e, type: 3}
   description: "Uma receita mais perigosa: +30% de dano e +25% de \xE1rea."
+  lore: "O caderno de quem inventou esta receita termina na p\u00e1gina seguinte."
   kind: 1
   power: {fileID: 11400000, guid: ed4114fddb252a147a52f3a5bded907a, type: 2}
   tier: 4

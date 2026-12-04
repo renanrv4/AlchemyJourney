@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Lanca_5_LancaViva
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: "Lan\xE7a Viva"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b4c17e8604ef46cbaa1e7bbd1b6c0a79, type: 3}
   description: "O merc\xFArio obedece \xE0 sua m\xE3o: +25% de dano e recarga 15%
     mais r\xE1pida."
+  lore: "O metal j\u00e1 n\u00e3o foge da m\u00e3o do alquimista: corre para onde ele olha."
   kind: 1
   power: {fileID: 11400000, guid: 684e9d4403745834f9b44541505c6d6f, type: 2}
   tier: 5

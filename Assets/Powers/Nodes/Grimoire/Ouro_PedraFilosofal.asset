@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Ouro_PedraFilosofal
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: Pedra Filosofal
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 92d8c72df39a473fbc6d908c13c304a5, type: 3}
   description: "O fim da Grande Obra. Use com X: 3 segundos sem levar dano. A Pedra se gasta, mas pode ser comprada de novo."
+  lore: "Nigredo, Albedo, Citrinitas, Rubedo. Ao fim das quatro etapas, a mat\u00e9ria se torna perfeita e, por um instante, nada pode toc\u00e1-la."
   kind: 4
   power: {fileID: 0}
   tier: 1

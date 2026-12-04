@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Orvalho_2_NevoaDensa
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: "N\xE9voa Densa"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0c200ecc4ae14b2eabb83ddac2833ec0, type: 3}
   description: 'O orvalho pesa sobre os inimigos: +20% de dano.'
+  lore: "Orvalho colhido em noite sem lua pesa o dobro, e cai com o mesmo peso sobre os inimigos."
   kind: 1
   power: {fileID: 11400000, guid: f40fb9c437890a8db98da139e4cf9321, type: 2}
   tier: 2

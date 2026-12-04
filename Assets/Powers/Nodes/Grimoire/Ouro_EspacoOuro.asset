@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Ouro_EspacoOuro
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: "Espa\xE7o de Ouro"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: f43d075fd8e64672a33b0f0c0f251835, type: 3}
   description: "Abre mais um espa\xE7o de poder, pago em Ouro. Escolha este ou o
     Espa\xE7o do N\xEDvel: s\xF3 um dos dois."
+  lore: "O ouro tamb\u00e9m abre portas: mais r\u00e1pido, e bem mais caro."
   kind: 3
   power: {fileID: 0}
   tier: 1

@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Chama_5_SolInterior
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: Sol Interior
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b24fb72858c8473e92db25e1aab1b949, type: 3}
   description: "Um pequeno sol nasce das suas m\xE3os: +40% de \xE1rea e +20% de
     dano."
+  lore: "Os antigos chamavam o enxofre de \"sol dos metais\". Quem chega aqui descobre que ele sempre esteve dentro de si."
   kind: 1
   power: {fileID: 11400000, guid: 56ecd8b406073772d8e84e63abcec6a3, type: 2}
   tier: 5

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Lanca_4_ChuvadeAgulhas
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: Chuva de Agulhas
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: e66b8a2a1a3c41a19380d0f353b34ff6, type: 3}
   description: "Mais duas gotas caem a cada lan\xE7amento."
+  lore: "Dizem que quem domina esta t\u00e9cnica nunca mais precisa de uma espada."
   kind: 1
   power: {fileID: 11400000, guid: 684e9d4403745834f9b44541505c6d6f, type: 2}
   tier: 4

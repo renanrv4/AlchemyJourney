@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Chama_2_BrasaViva
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: Brasa Viva
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: ab863886234c46bda345efe4b7c81ea4, type: 3}
   description: 'O enxofre queima mais quente: +15% de dano.'
+  lore: "O enxofre se lembra de cada fogo que j\u00e1 queimou e guarda o calor de todos eles."
   kind: 1
   power: {fileID: 11400000, guid: 56ecd8b406073772d8e84e63abcec6a3, type: 2}
   tier: 2

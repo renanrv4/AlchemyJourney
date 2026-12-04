@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Lanca_2_GotaExtra
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: Gota Extra
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8a343ac1711c48be839a4952d36b62e3, type: 3}
   description: "A lan\xE7a solta uma gota de merc\xFArio a mais."
+  lore: "O merc\u00fario nunca vem sozinho: onde cai uma gota, outra j\u00e1 est\u00e1 a caminho."
   kind: 1
   power: {fileID: 11400000, guid: 684e9d4403745834f9b44541505c6d6f, type: 2}
   tier: 2

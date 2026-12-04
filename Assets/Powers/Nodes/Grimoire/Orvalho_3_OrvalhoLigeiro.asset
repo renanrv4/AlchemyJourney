@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Orvalho_3_OrvalhoLigeiro
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: Orvalho Ligeiro
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 0a3032df457c49e5b75855a77acf074b, type: 3}
   description: "O orvalho se condensa mais r\xE1pido: recarga 15% menor."
+  lore: "O aprendiz espera o amanhecer. O mestre faz o orvalho nascer na palma da m\u00e3o."
   kind: 1
   power: {fileID: 11400000, guid: f40fb9c437890a8db98da139e4cf9321, type: 2}
   tier: 3

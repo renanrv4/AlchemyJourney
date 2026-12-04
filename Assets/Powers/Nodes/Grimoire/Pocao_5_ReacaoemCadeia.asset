@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Pocao_5_ReacaoemCadeia
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: "Rea\xE7\xE3o em Cadeia"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 2905cde916d541d08882ff9fed123d46, type: 3}
   description: "A mistura nunca para de reagir: +50% de dura\xE7\xE3o e recarga 15%
     menor."
+  lore: "Cada bolha que estoura acende a pr\u00f3xima. Ningu\u00e9m sabe como parar, e ningu\u00e9m quer."
   kind: 1
   power: {fileID: 11400000, guid: ed4114fddb252a147a52f3a5bded907a, type: 2}
   tier: 5

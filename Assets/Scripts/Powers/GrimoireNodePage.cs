@@ -151,7 +151,7 @@ public class GrimoireNodePage
 
         nameText.text = isBase ? power.powerName : shown.nodeName;
         descText.text = isBase ? power.description : shown.description;
-        loreText.text = isBase ? power.lore : "";
+        loreText.text = isBase ? power.lore : shown.lore;
 
         statsText.text = Stats(shown, power, index);
         statsBox.gameObject.SetActive(!string.IsNullOrEmpty(statsText.text));
