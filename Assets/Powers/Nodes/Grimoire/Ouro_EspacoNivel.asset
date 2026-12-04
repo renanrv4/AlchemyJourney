@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 703745294e32fb34ba8f429828f211b2, type: 3}
+  m_Name: Ouro_EspacoNivel
+  m_EditorClassIdentifier: Assembly-CSharp::SkillNode
+  nodeName: "Espa\xE7o do N\xEDvel"
+  icon: {fileID: 0}
+  description: "Abre mais um espa\xE7o de poder de gra\xE7a, mas pede um n\xEDvel
+    alto. Escolha este ou o Espa\xE7o de Ouro: s\xF3 um dos dois."
+  kind: 3
+  power: {fileID: 0}
+  tier: 1
+  requiredLevel: 1
+  requiredPowers: []
+  requiredNodes: []
+  requiredPlayerLevel: 10
+  cost: []
+  modifiers:
+    damage: 0
+    cooldown: 0
+    radius: 0
+    duration: 0
+    extraCount: 0
+  grantsPower: {fileID: 0}

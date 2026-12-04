@@ -53,8 +53,11 @@ public class PowerUI : MonoBehaviour
     [Header("Textos")]
     [SerializeField] private string windowTitle = "Livro de Poderes";
     [SerializeField] private string openButtonLabel = "Poderes [Tab]";
-    [SerializeField] private string closeHint = "Tab ou Esc para fechar";
-    [SerializeField] private string reagentsTitle = "Reagentes";
+
+    [Header("Símbolos dos reagentes")]
+    [Tooltip("Um símbolo por reagente, nesta ordem: Enxofre, Mercúrio, Sal, Orvalho, Ouro. " +
+             "Usados no HUD e no Grimório. Sem símbolo, aparece um losango na cor do reagente.")]
+    [SerializeField] private Sprite[] reagentIcons = new Sprite[5];
 
     private class HotbarSlot
     {
@@ -62,6 +65,7 @@ public class PowerUI : MonoBehaviour
         public Image cooldownOverlay;
         public Text cooldownText;
         public Text levelText;
+        public Image armedGlow; // aceso enquanto o poder de área espera o 2º aperto
         public bool wasReady = true;
         public float pulse;
     }
@@ -100,8 +104,7 @@ public class PowerUI : MonoBehaviour
     private WindowAnim anim = WindowAnim.None;
     private float animTime;
 
-    private Text bookReagentsText;
-    private Text hudReagentsText;
+    private ReagentStrip hudReagents;
 
     private float previousTimeScale = 1f;
 
@@ -596,10 +599,9 @@ public class PowerUI : MonoBehaviour
         PlaceFixed(reagentPlate.rectTransform, topRight, topRight, new Vector2(-30f, -122f), new Vector2(300f, 158f));
         reagentPlate.raycastTarget = false;
 
-        hudReagentsText = NewText("Text", reagentPlate.transform, "", 25, new Color(1f, 0.93f, 0.75f), TextAnchor.MiddleLeft);
-        Stretch(hudReagentsText.rectTransform, 20f);
-        hudReagentsText.lineSpacing = 0.95f;
-        AddOutline(hudReagentsText);
+        // dois reagentes por linha: [símbolo] quantidade
+        hudReagents = new ReagentStrip(this, reagentPlate.transform, "Reagents", new Vector2(110f, 40f), 2, 28, true);
+        Stretch(hudReagents.Rect, 14f);
 
         // aviso pulsante: há poder para comprar/melhorar (muita gente não descobre o Tab)
         powerHint = NewText("PowerHint", canvasRoot, "Poder disponível!  [Tab]", 30, readyColor, TextAnchor.MiddleCenter, FontStyle.Bold);
@@ -687,6 +689,12 @@ public class PowerUI : MonoBehaviour
 
             Text levelText = AddLevelBadge(border.transform, new Vector2(1f, 1f), new Vector2(10f, 10f));
 
+            // moldura brilhante em volta do slot quando o poder está armado (Frasco Instável)
+            Image armedGlow = NewImage("ArmedGlow", border.transform, readyColor, glowSprite != null ? glowSprite : plainFrame);
+            Stretch(armedGlow.rectTransform, -14f);
+            armedGlow.raycastTarget = false;
+            armedGlow.enabled = false;
+
             Image keyBadge = NewImage("KeyBadge", border.transform, new Color(0.30f, 0.22f, 0.14f), plainFrame);
             PlaceFixed(
                 keyBadge.rectTransform,
@@ -704,7 +712,8 @@ public class PowerUI : MonoBehaviour
                 border = border,
                 cooldownOverlay = overlay,
                 cooldownText = cooldownText,
-                levelText = levelText
+                levelText = levelText,
+                armedGlow = armedGlow
             });
         }
     }
@@ -887,11 +896,10 @@ public class PowerUI : MonoBehaviour
     private void BuildTreePages(RectTransform left, RectTransform right)
     {
         Text title = NewText("Title", left, windowTitle, 44, inkColor, TextAnchor.MiddleCenter, FontStyle.Bold, font);
-        PlaceTop(title.rectTransform, 0f, 58f);
+        PlaceTop(title.rectTransform, GrimoireTree.TitleTop, GrimoireTree.TitleHeight); // na altura do nome da página direita
 
         tree = new GrimoireTree(this, powerManager, left);
-        nodePage = new GrimoireNodePage(this, powerManager, right, reagentsTitle, closeHint);
-        bookReagentsText = nodePage.ReagentsText;
+        nodePage = new GrimoireNodePage(this, powerManager, right);
 
         tree.OnShownNodeChanged += nodePage.Show;
 
@@ -930,6 +938,16 @@ public class PowerUI : MonoBehaviour
             slot.cooldownOverlay.fillAmount = ready ? 0f : Mathf.Clamp01(remaining / total);
             slot.cooldownText.text = ready ? "" : remaining.ToString(remaining >= 10f ? "0" : "0.0");
             slot.border.color = SlotTint(ready);
+
+            // armado: a moldura acende e pulsa até o 2º aperto (ou até cancelar)
+            bool armed = powerManager.IsSlotArmed(i);
+            slot.armedGlow.enabled = armed;
+            if (armed)
+            {
+                float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 8f);
+                slot.armedGlow.color = new Color(readyColor.r, readyColor.g, readyColor.b, 0.55f + 0.45f * wave);
+                slot.border.rectTransform.localScale = Vector3.one * (1.06f + 0.04f * wave);
+            }
         }
     }
 
@@ -955,52 +973,51 @@ public class PowerUI : MonoBehaviour
 
     private void RefreshReagents()
     {
+        if (hudReagents == null)
+            return;
+
         // o ouro só aparece depois de encontrado: a placa cresce uma linha
-        if (reagentPlate != null)
-        {
-            bool hasGold = Inventory != null && Inventory.GetQuantity(ReagentType.Gold) > 0;
-            Vector2 size = reagentPlate.rectTransform.sizeDelta;
-            reagentPlate.rectTransform.sizeDelta = new Vector2(size.x, hasGold ? 192f : 158f);
-        }
+        List<ReagentStrip.Entry> entries = InventoryEntries(new Color(1f, 0.93f, 0.75f));
+        hudReagents.Set(entries);
 
-        if (hudReagentsText != null)
-            hudReagentsText.text = ReagentList(true, "\n");
-
-        if (bookReagentsText != null)
-            bookReagentsText.text = ReagentList(false, "     ");
+        Vector2 size = reagentPlate.rectTransform.sizeDelta;
+        reagentPlate.rectTransform.sizeDelta = new Vector2(size.x, hudReagents.HeightFor(entries.Count) + 28f);
     }
 
-    private string ReagentList(bool onDark, string separator)
+    internal int Have(ReagentType type) => Inventory != null ? Inventory.GetQuantity(type) : 0;
+
+    // a bolsa: todos os reagentes com a quantidade (o ouro só depois de encontrado)
+    internal List<ReagentStrip.Entry> InventoryEntries(Color textColor)
     {
-        string result = "";
+        List<ReagentStrip.Entry> entries = new List<ReagentStrip.Entry>();
 
-        for (int i = 0; i < AllReagents.Length; i++)
+        foreach (ReagentType type in AllReagents)
         {
-            ReagentType type = AllReagents[i];
-            int have = Inventory != null ? Inventory.GetQuantity(type) : 0;
-
+            int have = Have(type);
             if (type == ReagentType.Gold && have <= 0)
                 continue;
 
-            if (i > 0)
-                result += (!onDark && i % 2 == 0) ? "\n" : separator;
-
-            result += "<color=" + ReagentColor(type, onDark) + ">" + ReagentName(type) + "</color>  " + have;
+            entries.Add(new ReagentStrip.Entry(type, have.ToString(), textColor));
         }
 
-        return result;
+        return entries;
     }
 
-    internal string CostLine(ReagentType type, int needed)
+    // símbolo do reagente; sem arte, um losango na cor dele
+    internal void PaintReagentIcon(Image image, ReagentType type, bool onDark)
     {
-        int have = Inventory != null ? Inventory.GetQuantity(type) : 0;
-        string color = have >= needed ? "#2E6B2E" : "#A01828";
+        int index = (int)type;
+        Sprite sprite = reagentIcons != null && index < reagentIcons.Length ? reagentIcons[index] : null;
 
-        return "<color=" + color + ">   • " + needed + " " + ReagentName(type) +
-               "  (você tem " + have + ")</color>";
+        image.sprite = sprite;
+        image.preserveAspect = sprite != null;
+        image.color = sprite != null ? Color.white : ParseColor(ReagentColor(type, onDark));
+        image.rectTransform.localEulerAngles = new Vector3(0f, 0f, sprite != null ? 0f : 45f);
+        image.rectTransform.localScale = Vector3.one * (sprite != null ? 1f : 0.6f); // o losango gira e precisa caber
     }
 
-    private static string ReagentName(ReagentType type)
+    // nome do reagente (aparece ao passar o mouse no símbolo)
+    internal static string ReagentName(ReagentType type)
     {
         switch (type)
         {
@@ -1011,6 +1028,11 @@ public class PowerUI : MonoBehaviour
             case ReagentType.Gold: return "Ouro";
             default: return type.ToString();
         }
+    }
+
+    private static Color ParseColor(string hex)
+    {
+        return ColorUtility.TryParseHtmlString(hex, out Color color) ? color : Color.white;
     }
 
     private static string ReagentColor(ReagentType type, bool onDark)
@@ -1065,7 +1087,7 @@ public class PowerUI : MonoBehaviour
         return text;
     }
 
-    internal void AddDivider(RectTransform page, float y)
+    internal RectTransform AddDivider(RectTransform page, float y)
     {
         Vector2 top = new Vector2(0.5f, 1f);
 
@@ -1074,12 +1096,13 @@ public class PowerUI : MonoBehaviour
             Image ornament = NewImage("Divider", page, Color.white, dividerSprite);
             PlaceFixed(ornament.rectTransform, top, top, new Vector2(0f, y), new Vector2(340f, 30f));
             ornament.raycastTarget = false;
-            return;
+            return ornament.rectTransform;
         }
 
         Image line = NewImage("Divider", page, new Color(inkColor.r, inkColor.g, inkColor.b, 0.35f));
         PlaceTop(line.rectTransform, y - 12f, 3f, 70f);
         line.raycastTarget = false;
+        return line.rectTransform;
     }
 
     private RectTransform NewPage(string objectName, Transform parent, Rect area)

@@ -49,6 +49,8 @@ public class SkillNode : ScriptableObject
     public SkillNode[] requiredNodes;
     [Tooltip("Nível do jogador exigido (0 = nenhum). Enquanto o sistema de nível não existir, o nó aparece como \"em breve\".")]
     [Min(0)] public int requiredPlayerLevel;
+    [Tooltip("Nível que QUALQUER um dos poderes precisa ter (0 = nenhum). Ex.: a Pedra Filosofal pede um galho no nível 5.")]
+    [Min(0)] public int requiredAnyPowerLevel;
 
     [Header("Custo (pode incluir Ouro)")]
     public ReagentCost[] cost;

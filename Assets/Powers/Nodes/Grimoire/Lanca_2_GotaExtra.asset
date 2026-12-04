@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 703745294e32fb34ba8f429828f211b2, type: 3}
+  m_Name: Lanca_2_GotaExtra
+  m_EditorClassIdentifier: Assembly-CSharp::SkillNode
+  nodeName: Gota Extra
+  icon: {fileID: 0}
+  description: "A lan\xE7a solta uma gota de merc\xFArio a mais."
+  kind: 1
+  power: {fileID: 11400000, guid: 684e9d4403745834f9b44541505c6d6f, type: 2}
+  tier: 2
+  requiredLevel: 1
+  requiredPowers: []
+  requiredNodes: []
+  requiredPlayerLevel: 0
+  cost:
+  - type: 1
+    amount: 6
+  modifiers:
+    damage: 0
+    cooldown: 0
+    radius: 0
+    duration: 0
+    extraCount: 1
+  grantsPower: {fileID: 0}

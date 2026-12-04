@@ -4,22 +4,30 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Mapa da árvore do Grimório na página esquerda: um galho (coluna) por poder,
-// os tiers subindo a partir da raiz (a maestria, IV e V, em roxo),
-// as fusões entre colunas vizinhas e os nós de Ouro no topo.
+// Mapa da árvore do Grimório na página esquerda, desenhado como árvore genealógica:
+// a raiz embaixo sobe num tronco até uma barra que se divide em um galho (coluna) por poder,
+// os tiers sobem em linha reta (a maestria, IV e V, em roxo), cada fusão pende de uma barra
+// que une os dois pais, e os nós de Ouro (losangos) ficam no topo. Só linhas retas e em ângulo reto.
 // Passar o mouse mostra o nó na página direita; clicar deixa o nó escolhido.
 // Não é um componente: o PowerUI cria esta classe e chama Refresh (algo mudou) e Tick (todo frame).
 public class GrimoireTree
 {
     // posições em fração da página (0 = esquerda/embaixo, 1 = direita/em cima); índice = tier
-    private static readonly float[] TierY = { 0f, 0.17f, 0.315f, 0.455f, 0.605f, 0.745f };
-    private const float RootY = 0.05f;
-    private const float FusionY = 0.385f;
-    private const float GoldY = 0.865f;
+    private static readonly float[] TierY = { 0f, 0.09f, 0.2475f, 0.37f, 0.4925f, 0.615f }; // o tier I fica mais perto da barra
+    private const float BarY = 0.01f;   // barra onde o tronco se divide nos galhos
+    private const float SlotY = 0.725f; // os dois espaços de poder (+1), lado a lado
+    private const float StoneY = 0.80f; // a Pedra Filosofal, acima deles
 
-    private const float PowerNodeSize = 84f;
-    private const float NodeSize = 66f;
+    // as duas páginas se alinham: o título da esquerda na altura do nome da direita,
+    // e a raiz da árvore na altura da bolsa de reagentes (pixels, a partir do topo / do pé da página)
+    internal const float TitleTop = -34f;
+    internal const float TitleHeight = 64f;
+    internal const float FootY = -30f; // abaixo da área da página: a raiz desce até a borda do papel
+
+    private const float PowerNodeSize = 80f;
+    private const float NodeSize = 58f;
     private const float FusionSize = 50f;
+    private const float GoldSize = 54f;
     private const float RootSize = 34f;
     private const float LineWidth = 5f;
 
@@ -38,12 +46,11 @@ public class GrimoireTree
         public Text level; // só na base do galho (tier I): "Nv 2"
     }
 
-    // linha entre dois nós; from = null é a raiz
+    // um pedaço reto de linha; fica dourado quando isLit diz que o caminho dele foi comprado
     private class LineView
     {
         public Image image;
-        public SkillNode from;
-        public SkillNode to;
+        public Func<bool> isLit;
     }
 
     private readonly PowerUI ui;
@@ -106,9 +113,30 @@ public class GrimoireTree
         }
 
         int columns = data.branches.Length;
-        Vector2 rootPos = Pos(0.5f, RootY);
+        Vector2 rootPos = new Vector2(0.5f * size.x, FootY);
 
-        // galhos: raiz → tier I → II → ... → V (o nome do poder aparece ao passar o mouse)
+        // base de cada galho (tier I), para acender o tronco e a barra
+        SkillNode[] bases = data.branches.Select(p => p != null ? data.GetBranchNode(p, 1) : null).ToArray();
+
+        // tronco: raiz → barra (aceso quando qualquer poder foi aprendido)
+        AddLine(rootPos, Pos(0.5f, BarY), () => bases.Any(Bought));
+
+        // barra: um pedaço entre cada par de pontos vizinhos (raiz e colunas), sem sobrepor.
+        // Cada pedaço acende se algum galho além dele, do mesmo lado da raiz, já foi aprendido.
+        for (int c = 0; c < columns; c++)
+        {
+            float x = ColumnX(c, columns);
+            if (Mathf.Approximately(x, 0.5f))
+                continue;
+
+            int column = c;
+            bool left = x < 0.5f;
+            float inner = left ? Mathf.Min(0.5f, ColumnX(c + 1, columns)) : Mathf.Max(0.5f, ColumnX(c - 1, columns));
+            AddLine(Pos(inner, BarY), Pos(x, BarY),
+                () => Enumerable.Range(0, columns).Any(i => (left ? i <= column : i >= column) && Bought(bases[i])));
+        }
+
+        // galhos: barra → tier I → II → ... → V, em linha reta (o nome do poder aparece ao passar o mouse)
         for (int c = 0; c < columns; c++)
         {
             PowerData power = data.branches[c];
@@ -116,65 +144,67 @@ public class GrimoireTree
                 continue;
 
             float x = ColumnX(c, columns);
-            SkillNode below = null;
+            float fromY = BarY;
             foreach (SkillNode node in data.BranchNodes(power))
             {
-                Vector2 pos = Pos(x, TierY[Mathf.Clamp(node.tier, 1, SkillNode.MaxTier)]);
-                Vector2 from = below == null ? rootPos : views.First(v => v.node == below).frame.rectTransform.anchoredPosition;
-                AddLine(from, pos, below, node);
+                float y = TierY[Mathf.Clamp(node.tier, 1, SkillNode.MaxTier)];
+                SkillNode current = node;
+                AddLine(Pos(x, fromY), Pos(x, y), () => Bought(current));
 
                 bool isBase = node.kind == SkillNode.NodeKind.Power;
                 Sprite icon = node.icon != null ? node.icon : isBase ? power.icon : null;
-                AddNode(node, pos, isBase ? PowerNodeSize : NodeSize, GrimoireTree.Roman(node.tier), icon, false);
-                below = node;
+                AddNode(node, Pos(x, y), isBase ? PowerNodeSize : NodeSize, GrimoireTree.Roman(node.tier), icon, false);
+                fromY = y;
             }
         }
 
-        // fusões: entre as colunas dos dois pais, ligadas ao tier pedido de cada um
+        // fusões: uma barra une os dois pais no tier pedido, e a fusão pende do meio dela,
+        // entre aquele tier e o de cima
         foreach (SkillNode fusion in data.AllNodes.Where(n => n.IsFusion))
         {
             PowerData[] parents = (fusion.requiredPowers ?? new PowerData[0]).Where(p => p != null).Distinct().ToArray();
             int[] parentColumns = parents.Select(data.ColumnOf).Where(c => c >= 0).ToArray();
+            int tier = Mathf.Clamp(fusion.requiredLevel, 1, SkillNode.MaxTier - 1);
 
             float x = parentColumns.Length > 0 ? parentColumns.Average(c => ColumnX(c, columns)) : 0.5f;
-            Vector2 pos = Pos(x, FusionY);
+            float barY = TierY[tier];
+            float y = (TierY[tier] + TierY[tier + 1]) * 0.5f;
 
-            foreach (PowerData parent in parents)
+            SkillNode[] anchors = parents.Select(p => data.BranchNodes(p).LastOrDefault(n => n.tier <= tier)).ToArray();
+            foreach (SkillNode anchor in anchors)
             {
-                SkillNode anchor = data.BranchNodes(parent).LastOrDefault(n => n.tier <= Mathf.Max(1, fusion.requiredLevel));
-                NodeView anchorView = views.FirstOrDefault(v => v.node == anchor);
-                if (anchorView != null)
-                    AddLine(anchorView.frame.rectTransform.anchoredPosition, pos, anchor, fusion);
+                int column = data.ColumnOf(anchor != null ? anchor.power : null);
+                if (column < 0)
+                    continue;
+
+                SkillNode parentNode = anchor;
+                AddLine(Pos(ColumnX(column, columns), barY), Pos(x, barY), () => Bought(parentNode));
             }
 
+            SkillNode fusionNode = fusion;
+            AddLine(Pos(x, barY), Pos(x, y), () => Bought(fusionNode));
+
             Sprite icon = fusion.icon != null ? fusion.icon : fusion.grantsPower != null ? fusion.grantsPower.icon : null;
-            AddNode(fusion, pos, FusionSize, "F", icon, true);
+            AddNode(fusion, Pos(x, y), FusionSize, "F", icon, true);
         }
 
-        // nós de Ouro: uma fileira no topo
-        List<SkillNode> gold = data.AllNodes
-            .Where(n => n.kind == SkillNode.NodeKind.Slot || n.kind == SkillNode.NodeKind.Stone).ToList();
-        if (gold.Count > 0)
-            AddGoldBand();
-        for (int i = 0; i < gold.Count; i++)
+        // nós de Ouro no topo, em losango como as fusões: os espaços (+1) lado a lado, a Pedra acima deles
+        List<SkillNode> slots = data.AllNodes.Where(n => n.kind == SkillNode.NodeKind.Slot).ToList();
+        for (int i = 0; i < slots.Count; i++)
         {
-            string label = gold[i].kind == SkillNode.NodeKind.Slot ? "+1" : "P";
-            AddNode(gold[i], Pos((i + 1f) / (gold.Count + 1f), GoldY), NodeSize, label, gold[i].icon, false);
+            float x = slots.Count == 1 ? 0.5f : Mathf.Lerp(0.3f, 0.7f, i / (slots.Count - 1f));
+            AddNode(slots[i], Pos(x, SlotY), GoldSize, "+1", slots[i].icon, true);
         }
+
+        List<SkillNode> stones = data.AllNodes.Where(n => n.kind == SkillNode.NodeKind.Stone).ToList();
+        for (int i = 0; i < stones.Count; i++)
+            AddNode(stones[i], Pos((i + 1f) / (stones.Count + 1f), StoneY), GoldSize, "P", stones[i].icon, true);
 
         // a raiz por cima das linhas que saem dela
         Image rootImage = ui.NewImage("Root", nodesRoot, ui.ReadyColor, ui.SlotSprite);
         PowerUI.PlaceFixed(rootImage.rectTransform, Vector2.zero, Center, rootPos, Vector2.one * RootSize);
         rootImage.rectTransform.localEulerAngles = new Vector3(0f, 0f, 45f);
         rootImage.raycastTarget = false;
-    }
-
-    // faixa dourada atrás da fileira de nós de Ouro
-    private void AddGoldBand()
-    {
-        Image goldBand = ui.NewImage("GoldBand", linesRoot, new Color(ui.ReadyColor.r, ui.ReadyColor.g, ui.ReadyColor.b, 0.16f));
-        PowerUI.PlaceFixed(goldBand.rectTransform, Vector2.zero, Center, Pos(0.5f, GoldY), new Vector2(size.x, NodeSize + 26f));
-        goldBand.raycastTarget = false;
     }
 
     private Vector2 Pos(float x, float y) => new Vector2(x * size.x, y * size.y);
@@ -228,8 +258,10 @@ public class GrimoireTree
         views.Add(new NodeView { node = node, frame = frame, mark = mark, label = icon != null ? "" : label, level = level });
     }
 
-    // linha reta de centro a centro (os nós ficam por cima e escondem as pontas)
-    private void AddLine(Vector2 a, Vector2 b, SkillNode from, SkillNode to)
+    private bool Bought(SkillNode node) => node != null && powerManager.IsNodePurchased(node);
+
+    // pedaço de linha reta de a até b (os nós ficam por cima e escondem as pontas)
+    private void AddLine(Vector2 a, Vector2 b, Func<bool> isLit)
     {
         Image line = ui.NewImage("Line", linesRoot, Color.white);
         RectTransform rect = line.rectTransform;
@@ -238,12 +270,12 @@ public class GrimoireTree
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.zero;
         rect.pivot = new Vector2(0f, 0.5f);
-        rect.anchoredPosition = a;
-        rect.sizeDelta = new Vector2(delta.magnitude, LineWidth);
+        rect.anchoredPosition = a - delta.normalized * (LineWidth * 0.5f); // começa meia espessura antes
+        rect.sizeDelta = new Vector2(delta.magnitude + LineWidth, LineWidth); // + espessura: os cantos se fecham
         rect.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
         line.raycastTarget = false;
 
-        lines.Add(new LineView { image = line, from = from, to = to });
+        lines.Add(new LineView { image = line, isLit = isLit });
     }
 
     // ---------- seleção e mouse ----------
@@ -281,8 +313,7 @@ public class GrimoireTree
 
         foreach (LineView line in lines)
         {
-            bool lit = (line.from == null || powerManager.IsNodePurchased(line.from)) && powerManager.IsNodePurchased(line.to);
-            line.image.color = lit ? ui.ReadyColor : dim;
+            line.image.color = line.isLit() ? ui.ReadyColor : dim;
         }
 
         foreach (NodeView view in views)

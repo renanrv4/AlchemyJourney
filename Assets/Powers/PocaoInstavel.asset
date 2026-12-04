@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerData
   powerName: "Po\xE7\xE3o Inst\xE1vel"
   icon: {fileID: 21300000, guid: 37267fe5c8f8481db20740b96475889d, type: 3}
-  description: 'm experimento que deu errado: o frasco estoura em uma nuvem venenosa.'
+  description: 'Um experimento que deu errado: o frasco estoura em uma nuvem venenosa.'
   lore: "A hist\xF3ria do poder."
   castRange: 6
   effectPrefab: {fileID: 7094338448620884349, guid: 27c5850b440591641850d8549b5e800b, type: 3}
@@ -24,14 +24,6 @@ MonoBehaviour:
   baseCooldown: 7
   cooldownReductionPerLevel: 0.3
   minCooldown: 2
-  maxLevel: 10
   radiusGrowthPerLevel: 0
-  firstUnlockAmount: 5
-  secondUnlockAmount: 2
-  firstReagent: 0
-  firstBaseAmount: 3
-  secondReagent: 1
-  secondBaseAmount: 1
-  costGrowth: 1.5
-  nodes: []
+  statLabel: Dano
   fusionOnly: 0

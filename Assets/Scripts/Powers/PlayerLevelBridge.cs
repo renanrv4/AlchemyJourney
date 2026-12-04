@@ -2,9 +2,8 @@ using System;
 
 // Ponte para o sistema de nível do jogador (feito por outra pessoa). Não implementa nível nenhum:
 // só guarda de onde ler o nível, para o PowerManager não depender do outro sistema.
-// Quando esse sistema existir, basta uma linha nele (por exemplo no Start):
-//     PlayerLevelBridge.Provider = () => nivelAtual;
-// Enquanto ninguém preencher, a opção "Nível" da bifurcação de espaços fica bloqueada.
+// O PowerManager preenche o Provider no Start com o PlayerLevel do Player.
+// Enquanto ninguém preencher, os nós que pedem nível do jogador ficam travados ("em breve").
 public static class PlayerLevelBridge
 {
     public static Func<int> Provider;

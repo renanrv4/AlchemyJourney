@@ -20,19 +20,12 @@ public class PowerManager : MonoBehaviour
         Sealed        // fechado por uma escolha (outro galho ou outra fusão)
     }
 
-    // bifurcação do 3º espaço: só uma das duas opções por partida
-    public enum ExtraSlot { None, Gold, Level }
-
     [SerializeField] private ReagentInventory inventory;
     [SerializeField] private PowerData[] powers;
 
     [Header("Espaços de poder")]
-    [Tooltip("Quantos poderes dá para aprender antes de abrir o espaço extra.")]
+    [Tooltip("Quantos poderes dá para aprender antes de abrir o espaço extra (o nó Slot no topo da árvore dá +1).")]
     [SerializeField] private int baseSlots = 2;
-    [Tooltip("Custo em Ouro da opção 'Ouro' da bifurcação.")]
-    [SerializeField] private int goldSlotCost = 2;
-    [Tooltip("Nível do jogador exigido pela opção 'Nível' da bifurcação.")]
-    [SerializeField] private int levelSlotRequirement = 10;
 
     [Header("Árvore do Grimório")]
     [Tooltip("Asset com os galhos e todos os nós (Create > Alchemy > Grimoire Tree).")]
@@ -50,7 +43,7 @@ public class PowerManager : MonoBehaviour
     private PlayerAim aim;
     private LandingIndicator landingIndicator;
     private int armedIndex = -1; // poder de área esperando o 2º aperto (-1 = nenhum)
-    private ExtraSlot extraSlot = ExtraSlot.None;
+    private PlayerLevel playerLevel;
 
     // avisa a interface quando algo muda (compra, upgrade, nó, espaço)
     public event Action OnPowersChanged;
@@ -95,6 +88,33 @@ public class PowerManager : MonoBehaviour
             }
 
         landingIndicator = LandingIndicator.Create();
+    }
+
+    // o PlayerLevel (do sistema de nível do jogador) é criado pelo PlayerHealth no Awake,
+    // então a ligação com a ponte fica no Start, quando ele já existe
+    private void Start()
+    {
+        playerLevel = GetComponent<PlayerLevel>();
+        if (playerLevel == null)
+            return;
+
+        PlayerLevelBridge.Provider = () => playerLevel.Level;
+        playerLevel.LeveledUp += OnPlayerLeveledUp;
+    }
+
+    private void OnDestroy()
+    {
+        if (playerLevel == null)
+            return;
+
+        playerLevel.LeveledUp -= OnPlayerLeveledUp;
+        PlayerLevelBridge.Provider = null; // a ponte é estática: não deixa apontando para um Player destruído
+    }
+
+    // nós que pedem nível do jogador podem ter aberto: a interface redesenha
+    private void OnPlayerLeveledUp(int level)
+    {
+        OnPowersChanged?.Invoke();
     }
 
     private void Update()
@@ -175,6 +195,12 @@ public class PowerManager : MonoBehaviour
         return index >= 0 && index < unlockedPowers.Count
             ? GetCooldownRemaining(unlockedPowers[index])
             : 0f;
+    }
+
+    // o poder deste slot está "armado" (1º aperto de um poder de área, esperando o 2º)?
+    public bool IsSlotArmed(int slot)
+    {
+        return armedIndex >= 0 && slot >= 0 && slot < unlockedPowers.Count && unlockedPowers[slot] == armedIndex;
     }
 
     public bool IsUnlockedPowerReady(int index)
@@ -262,55 +288,14 @@ public class PowerManager : MonoBehaviour
 
     // ---------- espaços de poder ----------
 
-    public int MaxPowers => baseSlots + (extraSlot != ExtraSlot.None ? 1 : 0);
+    // o espaço extra vem de um nó Slot (só um por partida)
+    public bool ExtraSlotOpened => purchasedNodes.Any(n => n.kind == SkillNode.NodeKind.Slot);
+    public int MaxPowers => baseSlots + (ExtraSlotOpened ? 1 : 0);
 
     // poderes de fusão não ocupam espaço (vêm do nó, e só existe uma fusão por partida)
     public int LearnedPowerCount => unlockedPowers.Count(i => !powers[i].fusionOnly);
 
     public bool HasFreeSlot => LearnedPowerCount < MaxPowers;
-
-    public ExtraSlot ChosenExtraSlot => extraSlot;
-    public int GoldSlotCost => goldSlotCost;
-    public int LevelSlotRequirement => levelSlotRequirement;
-
-    public bool CanUnlockGoldSlot()
-    {
-        return extraSlot == ExtraSlot.None && inventory != null
-            && inventory.HasReagent(ReagentType.Gold, goldSlotCost);
-    }
-
-    public bool CanUnlockLevelSlot()
-    {
-        return extraSlot == ExtraSlot.None && PlayerLevelBridge.IsAvailable
-            && PlayerLevelBridge.Current >= levelSlotRequirement;
-    }
-
-    public bool TryUnlockGoldSlot()
-    {
-        if (!CanUnlockGoldSlot())
-            return false;
-
-        inventory.ConsumeReagent(ReagentType.Gold, goldSlotCost);
-        ChooseExtraSlot(ExtraSlot.Gold);
-        return true;
-    }
-
-    public bool TryUnlockLevelSlot()
-    {
-        if (!CanUnlockLevelSlot())
-            return false;
-
-        ChooseExtraSlot(ExtraSlot.Level);
-        return true;
-    }
-
-    private void ChooseExtraSlot(ExtraSlot choice)
-    {
-        extraSlot = choice; // a outra opção fica fechada pelo resto da partida
-        Sound.Play("upgrade");
-        Announce("Novo espaço de poder!");
-        OnPowersChanged?.Invoke();
-    }
 
     // ---------- aprender poderes (só pelos nós da árvore) ----------
 
@@ -413,7 +398,11 @@ public class PowerManager : MonoBehaviour
                 break;
             }
 
-            default: // Slot e Stone: as regras vêm na 4.2b
+            case SkillNode.NodeKind.Slot:
+                Announce("Novo espaço de poder!"); // MaxPowers já conta o nó comprado
+                break;
+
+            default: // Stone: o efeito vem na Fase 5
                 Announce(node.nodeName + "!");
                 break;
         }
@@ -425,8 +414,8 @@ public class PowerManager : MonoBehaviour
         if (node == null)
             return false;
 
-        // Slot e Stone ficam travados até a 4.2b
-        if (node.kind == SkillNode.NodeKind.Slot || node.kind == SkillNode.NodeKind.Stone)
+        // a Pedra Filosofal fica travada até a Fase 5 (ainda não faz nada)
+        if (node.kind == SkillNode.NodeKind.Stone)
             return false;
 
         if (node.IsBranchNode)
@@ -456,7 +445,16 @@ public class PowerManager : MonoBehaviour
             (!PlayerLevelBridge.IsAvailable || PlayerLevelBridge.Current < node.requiredPlayerLevel))
             return false;
 
+        if (!HasAnyBranchAtLevel(node.requiredAnyPowerLevel))
+            return false;
+
         return true;
+    }
+
+    // algum poder aprendido chegou a este nível (0 = sem exigência)
+    public bool HasAnyBranchAtLevel(int level)
+    {
+        return level <= 0 || unlockedPowers.Any(i => levels[i] >= level);
     }
 
     // nó do tier de baixo no mesmo galho (null no tier I, ou se ele falta na árvore)
@@ -473,6 +471,10 @@ public class PowerManager : MonoBehaviour
         // só uma fusão por partida
         if (node.IsFusion)
             return purchasedNodes.Any(n => n.IsFusion);
+
+        // bifurcação do espaço extra: comprar uma opção (Ouro ou Nível) fecha a outra
+        if (node.kind == SkillNode.NodeKind.Slot)
+            return ExtraSlotOpened;
 
         if (!node.IsBranchNode)
             return false;
@@ -692,12 +694,4 @@ public class PowerManager : MonoBehaviour
                   string.Join(", ", powers.Select((p, i) => p.powerName + " " + levels[i])));
     }
 
-    [ContextMenu("TESTE: abrir o espaço extra com Ouro")]
-    private void CheatGoldSlot()
-    {
-        bool opened = TryUnlockGoldSlot();
-        Debug.Log(opened
-            ? $"Espaço extra aberto. Poderes: {LearnedPowerCount}/{MaxPowers}"
-            : $"Não abriu: escolha atual = {extraSlot}, Ouro = {(inventory != null ? inventory.GetQuantity(ReagentType.Gold) : 0)}");
-    }
 }
