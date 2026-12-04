@@ -171,6 +171,18 @@ public class UnstableFlaskPowerEffect : PowerEffect
         if (cloudVisual == null)
             return;
 
+        // Ativa a nuvem e sua animação. O Update(0) aplica o 1º quadro na hora,
+        // para o tamanho abaixo sair do sprite de verdade (e não do círculo de reserva).
+        cloudVisual.enabled = true;
+        bool animated = cloudAnimator != null && cloudAnimatorController != null;
+
+        if (animated)
+        {
+            cloudAnimator.enabled = true;
+            cloudAnimator.Play(0, 0, 0f);
+            cloudAnimator.Update(0f);
+        }
+
         if (cloudVisual.sprite == null)
             cloudVisual.sprite = EffectSprites.SoftCircle();
 
@@ -179,20 +191,11 @@ public class UnstableFlaskPowerEffect : PowerEffect
         float spriteSize = Mathf.Max(0.01f, cloudVisual.sprite.bounds.size.x);
         float fullSize = cloudRadius * 2f / spriteSize;
 
-        // Ativa a nuvem e sua animação
-        cloudVisual.enabled = true;
+        // Baforada principal (a arte animada é vista de lado: não gira)
+        AddPuff(cloudVisual, Vector2.zero, fullSize, !animated);
 
-        if (cloudAnimator != null)
-        {
-            cloudAnimator.enabled = true;
-            cloudAnimator.Play(0, 0, 0f);
-        }
-
-        // Baforada principal
-        AddPuff(cloudVisual, Vector2.zero, fullSize);
-
-        // Baforadas menores em volta
-        for (int i = 0; i < extraPuffs; i++)
+        // Baforadas menores em volta: só na nuvem de reserva (a arte animada já é a nuvem inteira)
+        for (int i = 0; i < (animated ? 0 : extraPuffs); i++)
         {
             SpriteRenderer copy = Instantiate(cloudVisual, transform);
 
@@ -207,7 +210,7 @@ public class UnstableFlaskPowerEffect : PowerEffect
         }
     }
 
-    private void AddPuff(SpriteRenderer renderer, Vector2 offset, float size)
+    private void AddPuff(SpriteRenderer renderer, Vector2 offset, float size, bool spins = true)
     {
         renderer.transform.localPosition = offset;
         renderer.transform.localScale = Vector3.zero;
@@ -218,7 +221,7 @@ public class UnstableFlaskPowerEffect : PowerEffect
             offset = offset,
             size = size,
             phase = Random.Range(0f, Mathf.PI * 2f),
-            spin = Random.Range(-25f, 25f),
+            spin = spins ? Random.Range(-25f, 25f) : 0f,
         });
     }
 

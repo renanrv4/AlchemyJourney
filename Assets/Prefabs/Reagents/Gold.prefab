@@ -130,8 +130,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ReagentPickup
   reagentType: 0
   quantity: 1
-  magnetRadius: 3
+  magnetRadius: 1.75
   pickupRadius: 0.5
   magnetStartSpeed: 4
   magnetAcceleration: 25
   goldColor: {r: 1, g: 0.82, b: 0.25, a: 1}
+  typeSprites:
+  - {fileID: 21300000, guid: e08c6ab910f04adebd7299c9c1c135d5, type: 3}
+  - {fileID: 21300000, guid: e8623d74caf94bdab8916347345fa590, type: 3}
+  - {fileID: 21300000, guid: bb3e4b63977f491ea3f38102838c49d9, type: 3}
+  - {fileID: 21300000, guid: 08a99d5af4fc4db4aa45930a8d8a39a5, type: 3}
+  - {fileID: 21300000, guid: d9aab8c129ee4884b798f42969e81113, type: 3}
+  bobHeight: 0.06
+  bobSpeed: 0.8

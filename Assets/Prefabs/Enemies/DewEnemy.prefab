@@ -133,7 +133,7 @@ MonoBehaviour:
   barWidth: 1
   barHeight: 0.12
   barOffset: 0.1
-  dropletPrefab: {fileID: 522932907964403043, guid: ec6ad6daa5021a44cb81e946829a6d8a, type: 3}
+  dropletPrefab: {fileID: 5095424562367638809, guid: 31da3f9558f8457a985688e5334d1f43, type: 3}
   dropletCount: 2
   dropletHealthRatio: 0.35
   dropletSpeedMultiplier: 1.5

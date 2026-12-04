@@ -8,12 +8,27 @@ using UnityEngine.UI;
 public class PlayerHUD : MonoBehaviour
 {
     private const float BarWidth = 300f;
-    private const float BarHeight = 30f;
+    private const float HudTop = 104f;  // distância do topo da tela até a barra de vida
+    private const float BarGap = 8f;    // espaço entre a barra de vida e a de XP
 
     private const float XpBarHeight = 28f;
     private const float BadgeWidth = 72f;
-    private const float BadgeHeight = 66f;
     private const float BarX = 24f + BadgeWidth + 8f; // barras ao lado do selo
+
+    [Header("Barra de vida")]
+    [Tooltip("Altura da barra de vida. A barra de XP e o selo de nível se ajustam sozinhos. Só vale ao iniciar o Play.")]
+    [SerializeField] private float healthBarHeight = 36f;
+    [Tooltip("Tamanho da fonte do texto 100/100. Só vale ao iniciar o Play.")]
+    [SerializeField] private int healthFontSize = 28;
+    [Tooltip("Texto da barra de vida em negrito (mais fácil de ler). Só vale ao iniciar o Play.")]
+    [SerializeField] private bool healthTextBold = true;
+    [Tooltip("Cor da barra com a vida cheia (mais escura, para o texto se destacar).")]
+    [SerializeField] private Color healthFullColor = new Color(0.24f, 0.58f, 0.22f);
+    [Tooltip("Cor da barra com a vida baixa.")]
+    [SerializeField] private Color healthLowColor = new Color(0.70f, 0.13f, 0.13f);
+
+    // o selo cobre a barra de vida + o espaço + a barra de XP
+    private float BadgeHeight => healthBarHeight + BarGap + XpBarHeight;
 
     private PlayerHealth health;
     private PlayerLevel level;
@@ -100,7 +115,7 @@ public class PlayerHUD : MonoBehaviour
         float target = health.CurrentHealth / Mathf.Max(1f, health.MaxHealth);
         shownRatio = Mathf.MoveTowards(shownRatio, target, Time.unscaledDeltaTime * 1.5f);
         fill.anchorMax = new Vector2(shownRatio, 1f);
-        fillImage.color = Color.Lerp(new Color(0.85f, 0.15f, 0.15f), new Color(0.35f, 0.8f, 0.3f), Mathf.InverseLerp(0.25f, 0.75f, shownRatio));
+        fillImage.color = Color.Lerp(healthLowColor, healthFullColor, Mathf.InverseLerp(0.25f, 0.75f, shownRatio));
     }
 
     private void Refresh()
@@ -110,7 +125,8 @@ public class PlayerHUD : MonoBehaviour
             return;
         }
 
-        label.text = "Vida  " + Mathf.CeilToInt(health.CurrentHealth) + " / " + Mathf.CeilToInt(health.MaxHealth);
+        // só os números ("100/100"); a cor e a posição já dizem que é a vida
+        label.text = Mathf.CeilToInt(health.CurrentHealth) + "/" + Mathf.CeilToInt(health.MaxHealth);
     }
 
     private void BuildHealthBar(Transform parent)
@@ -118,8 +134,8 @@ public class PlayerHUD : MonoBehaviour
         RectTransform frame = UIKit.NewRect("HealthBar", parent);
         frame.anchorMin = frame.anchorMax = new Vector2(0f, 1f);
         frame.pivot = new Vector2(0f, 1f);
-        frame.anchoredPosition = new Vector2(BarX, -104f);
-        frame.sizeDelta = new Vector2(BarWidth, BarHeight);
+        frame.anchoredPosition = new Vector2(BarX, -HudTop);
+        frame.sizeDelta = new Vector2(BarWidth, healthBarHeight);
         Image back = frame.gameObject.AddComponent<Image>();
         back.color = new Color(0.09f, 0.06f, 0.05f, 0.92f);
         back.raycastTarget = false;
@@ -132,8 +148,14 @@ public class PlayerHUD : MonoBehaviour
         fillImage = fill.gameObject.AddComponent<Image>();
         fillImage.raycastTarget = false;
 
-        label = UIKit.Label(frame, "", false, 24, TextAnchor.MiddleCenter, UIKit.Paper, Vector2.zero, new Vector2(BarWidth, BarHeight));
+        label = UIKit.Label(frame, "", false, healthFontSize, TextAnchor.MiddleCenter, UIKit.Paper, Vector2.zero,
+            new Vector2(BarWidth, healthBarHeight), healthTextBold ? FontStyle.Bold : FontStyle.Normal);
         UIKit.Stretch(label.rectTransform);
+
+        // sombra por baixo do contorno, para o texto destacar da cor da barra
+        Shadow shadow = label.gameObject.AddComponent<Shadow>();
+        shadow.effectColor = new Color(0f, 0f, 0f, 0.6f);
+        shadow.effectDistance = new Vector2(0f, -3f);
     }
 
     private void RefreshLevel()
@@ -157,7 +179,7 @@ public class PlayerHUD : MonoBehaviour
         levelBadge = UIKit.NewRect("LevelBadge", parent);
         levelBadge.anchorMin = levelBadge.anchorMax = new Vector2(0f, 1f);
         levelBadge.pivot = new Vector2(0.5f, 0.5f); // cresce a partir do centro
-        levelBadge.anchoredPosition = new Vector2(24f + BadgeWidth * 0.5f, -104f - BadgeHeight * 0.5f);
+        levelBadge.anchoredPosition = new Vector2(24f + BadgeWidth * 0.5f, -HudTop - BadgeHeight * 0.5f);
         levelBadge.sizeDelta = new Vector2(BadgeWidth, BadgeHeight);
         Image border = levelBadge.gameObject.AddComponent<Image>();
         border.color = UIKit.Gold;
@@ -181,7 +203,7 @@ public class PlayerHUD : MonoBehaviour
         RectTransform frame = UIKit.NewRect("XpBar", parent);
         frame.anchorMin = frame.anchorMax = new Vector2(0f, 1f);
         frame.pivot = new Vector2(0f, 1f);
-        frame.anchoredPosition = new Vector2(BarX, -142f);
+        frame.anchoredPosition = new Vector2(BarX, -HudTop - healthBarHeight - BarGap); // logo abaixo da barra de vida
         frame.sizeDelta = new Vector2(BarWidth, XpBarHeight);
         Image back = frame.gameObject.AddComponent<Image>();
         back.color = new Color(0.09f, 0.06f, 0.05f, 0.92f);
