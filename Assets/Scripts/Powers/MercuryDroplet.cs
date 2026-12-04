@@ -12,11 +12,17 @@ public class MercuryDroplet : MonoBehaviour
     [SerializeField] private float hitRadius = 0.3f;
     [SerializeField] private float lifetime = 1.6f;
     [SerializeField] private LayerMask enemyLayers; // a mesma layer Enemy usada no AreaBlast
+    [SerializeField] private float projectileSize = 7f;
 
     private Vector2 direction = Vector2.right;
     private float damage;
     private Enemy target;
     private float age;
+
+    private void Awake()
+    {
+        transform.localScale = Vector3.one * projectileSize;
+    }
 
     public void Launch(Vector2 startDirection, float damage)
     {
@@ -35,6 +41,7 @@ public class MercuryDroplet : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
         // escolhe (ou troca) o alvo se o atual morreu
         if (target == null || target.IsDead)
@@ -48,6 +55,7 @@ public class MercuryDroplet : MonoBehaviour
         }
 
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
         Collider2D hit = Physics2D.OverlapCircle(transform.position, hitRadius, enemyLayers);
         Enemy enemy = hit != null ? hit.GetComponentInParent<Enemy>() : null;
