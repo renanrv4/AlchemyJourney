@@ -132,9 +132,10 @@ MonoBehaviour:
     maxQuantity: 10
     dropChance: 1
   - reagentType: 4
-    minQuantity: 3
-    maxQuantity: 5
-    dropChance: 1
+    minQuantity: 1
+    maxQuantity: 1
+    dropChance: 0.6
+    guaranteeAfterMiss: 1
   reagentPickupPrefab: {fileID: 5228216541255533777, guid: 1e7c641d11885c9479911790a698d289, type: 3}
   elixirChance: 0.07
   xpReward: 60

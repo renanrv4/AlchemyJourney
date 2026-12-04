@@ -18,6 +18,11 @@ public class UnstableFlaskPowerEffect : PowerEffect
     [SerializeField] private float duration = 3f;
     [SerializeField] private float tickInterval = 0.5f;
     [SerializeField] private LayerMask enemyLayers; // a mesma layer Enemy de sempre
+    [Tooltip("Velocidade dos inimigos dentro da nuvem (0.5 = metade, 1 = sem lentidão).")]
+    [Range(0f, 1f)]
+    [SerializeField] private float slowFactor = 0.5f;
+    [Tooltip("Segundos que a lentidão ainda dura depois que o inimigo sai da nuvem.")]
+    [SerializeField] private float slowLinger = 0.25f;
 
     [Header("Visual")]
     [SerializeField] private RuntimeAnimatorController flaskAnimatorController;
@@ -140,12 +145,30 @@ public class UnstableFlaskPowerEffect : PowerEffect
                 nextTick += tickInterval;
             }
 
+            SlowInside(cloudRadius);
             UpdateCloud(elapsed, cloudDuration);
             elapsed += Time.deltaTime;
             yield return null;
         }
 
         Destroy(gameObject);
+    }
+
+    // a cada quadro renova uma lentidão curta em quem está dentro: sai da nuvem, logo volta ao normal
+    private void SlowInside(float cloudRadius)
+    {
+        if (slowFactor >= 1f)
+            return;
+
+        Vector2 center = transform.position;
+        foreach (Enemy enemy in Enemy.Active)
+        {
+            if (enemy == null || enemy.IsDead)
+                continue;
+
+            if (((Vector2)enemy.transform.position - center).sqrMagnitude <= cloudRadius * cloudRadius)
+                enemy.ApplySlow(slowFactor, slowLinger);
+        }
     }
 
     private void DamageInside(float cloudRadius, float damage)

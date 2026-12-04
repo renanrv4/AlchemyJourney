@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour {
         }
 
         Instance = this;
+        DropPity.ResetRun(); // partida nova: o azar acumulado dos drops raros começa do zero
     }
 
     private void Update() {

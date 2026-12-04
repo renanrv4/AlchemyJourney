@@ -17,6 +17,9 @@ public class PlayerHealth : MonoBehaviour
 
     private bool isDead;
     private float invulnerableUntil;
+    private float shieldUntil; // Pedra Filosofal: invulnerável sem piscar (a aura dourada mostra)
+
+    public bool IsShielded => !isDead && Time.time < shieldUntil;
     private SpriteRenderer spriteRenderer;
 
     private void Start()
@@ -46,7 +49,7 @@ public class PlayerHealth : MonoBehaviour
     // devolve true se o dano foi aplicado (false se morto ou invulnerável)
     public bool TakeDamage(float amount)
     {
-        if (isDead || amount <= 0f || Time.time < invulnerableUntil)
+        if (isDead || amount <= 0f || Time.time < invulnerableUntil || IsShielded)
             return false;
 
         invulnerableUntil = Time.time + invulnerabilityTime;
@@ -60,6 +63,15 @@ public class PlayerHealth : MonoBehaviour
             Die();
 
         return true;
+    }
+
+    // nenhum dano entra por 'seconds' segundos (todo dano no jogador passa por TakeDamage)
+    public void GrantShield(float seconds)
+    {
+        if (isDead || seconds <= 0f)
+            return;
+
+        shieldUntil = Mathf.Max(shieldUntil, Time.time + seconds);
     }
 
     public void Heal(float amount)

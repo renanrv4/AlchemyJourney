@@ -26,7 +26,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject reagentPickupPrefab;
 
     [Header("Elixir (cura)")]
-    [Tooltip("Chance de soltar um Elixir que cura o jogador. Chefes sempre soltam 2.")]
+    [Tooltip("Chance de soltar um Elixir que cura o jogador. DESLIGADO: a chamada de DropElixir em Die está comentada.")]
     [SerializeField, Range(0f, 1f)] private float elixirChance = 0.07f;
 
     [Header("Hit Flash")]
@@ -64,6 +64,11 @@ public class Enemy : MonoBehaviour
     private Rigidbody2D rb;
     private float nextContactTime;
     private float knockbackTimer;
+
+    // lentidão (nuvem do Frasco...): multiplica a velocidade enquanto o tempo não acaba
+    private float slowFactor = 1f;
+    private float slowTimer;
+    public bool IsSlowed => slowTimer > 0f;
 
     private static Material hitFlashMaterial;
     private SpriteRenderer bodyRenderer;
@@ -194,6 +199,27 @@ public class Enemy : MonoBehaviour
         }
 
         MoveTowardsPlayer();
+
+        // depois que cada tipo de inimigo escolheu a velocidade (perseguir, investida...), a lentidão reduz
+        if (slowTimer > 0f)
+        {
+            slowTimer -= Time.fixedDeltaTime;
+            rb.linearVelocity *= slowFactor;
+            if (slowTimer <= 0f)
+                slowFactor = 1f;
+        }
+    }
+
+    // deixa o inimigo mais lento por 'duration' segundos (factor 0.5 = metade da velocidade).
+    // Várias lentidões ao mesmo tempo: vale a mais forte.
+    public void ApplySlow(float factor, float duration)
+    {
+        if (isDead || duration <= 0f)
+            return;
+
+        factor = Mathf.Clamp01(factor);
+        slowFactor = slowTimer > 0f ? Mathf.Min(slowFactor, factor) : factor;
+        slowTimer = Mathf.Max(slowTimer, duration);
     }
 
     // empurra o inimigo (golpe de espada, recuo depois de acertar o jogador). Chefes não são empurrados.
@@ -384,7 +410,8 @@ public class Enemy : MonoBehaviour
 
         isDead = true;
         DropReagents();
-        DropElixir();
+        // nenhum inimigo solta Elixir (curava demais). Para voltar, descomente a linha abaixo.
+        // DropElixir();
         Died?.Invoke(this);
         Killed?.Invoke(this);
 
@@ -396,7 +423,9 @@ public class Enemy : MonoBehaviour
         if (!dropsReagents)
             return;
 
-        int count = IsBoss ? 2 : (Random.value < elixirChance ? 1 : 0);
+        // chefes não soltam Elixir: os 2 frascos curavam demais. Para voltar, troque pela linha comentada.
+        // int count = IsBoss ? 2 : (Random.value < elixirChance ? 1 : 0);
+        int count = IsBoss ? 0 : (Random.value < elixirChance ? 1 : 0);
 
         for (int i = 0; i < count; i++)
             ElixirPickup.Spawn(transform.position);
@@ -409,7 +438,16 @@ public class Enemy : MonoBehaviour
 
         foreach (ReagentDrop drop in reagentDrops)
         {
-            if (Random.value > drop.dropChance)
+            bool dropped = Random.value <= drop.dropChance;
+
+            // drop raro com garantia: depois de uma falha, o próximo sai com certeza
+            if (drop.guaranteeAfterMiss)
+            {
+                dropped = dropped || DropPity.IsOwed(drop.reagentType);
+                DropPity.Record(drop.reagentType, dropped);
+            }
+
+            if (!dropped)
                 continue;
 
             int quantity = Random.Range(

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillNode
   nodeName: Pedra Filosofal
   icon: {fileID: 0}
-  description: O fim da Grande Obra.
+  description: "O fim da Grande Obra. Use com X: 3 segundos sem levar dano. A Pedra se gasta, mas pode ser comprada de novo."
   kind: 4
   power: {fileID: 0}
   tier: 1

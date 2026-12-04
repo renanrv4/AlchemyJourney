@@ -59,6 +59,10 @@ public class PowerUI : MonoBehaviour
              "Usados no HUD e no Grimório. Sem símbolo, aparece um losango na cor do reagente.")]
     [SerializeField] private Sprite[] reagentIcons = new Sprite[5];
 
+    [Header("Pedra Filosofal")]
+    [Tooltip("Ícone do espaço da Pedra ao lado da barra de poderes (aparece só com uma Pedra na bolsa). Vazio = losango dourado.")]
+    [SerializeField] private Sprite stoneIcon;
+
     private class HotbarSlot
     {
         public Image border;
@@ -76,6 +80,10 @@ public class PowerUI : MonoBehaviour
         (ReagentType[])Enum.GetValues(typeof(ReagentType));
 
     private readonly List<HotbarSlot> hotbarSlots = new List<HotbarSlot>();
+
+    // espaço da Pedra Filosofal, à esquerda da barra (só aparece com uma Pedra na bolsa)
+    private RectTransform stoneSlot;
+    private Image stoneGlow;
     private readonly List<RectTransform> gridCells = new List<RectTransform>();
 
     private Transform canvasRoot;
@@ -277,6 +285,7 @@ public class PowerUI : MonoBehaviour
     {
         UpdatePowerHint();
         UpdateHotbar();
+        UpdateStoneSlot();
         UpdateFit();
         UpdateWindowAnimation();
         UpdateIdle();
@@ -716,6 +725,77 @@ public class PowerUI : MonoBehaviour
                 armedGlow = armedGlow
             });
         }
+
+        BuildStoneSlot(bar, Mathf.Max(1, count) * (size + gap) * 0.5f + 24f + size * 0.5f + 20f, size);
+    }
+
+    // espaço dourado da Pedra Filosofal, à esquerda da barra, com a tecla embaixo
+    private void BuildStoneSlot(RectTransform bar, float offsetX, float size)
+    {
+        stoneSlot = NewRect("StoneSlot", bar);
+        PlaceFixed(stoneSlot, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-offsetX, 0f), new Vector2(size, size));
+
+        stoneGlow = NewImage("Glow", stoneSlot, readyColor, glowSprite != null ? glowSprite : plainFrame);
+        Stretch(stoneGlow.rectTransform, -16f);
+        stoneGlow.raycastTarget = false;
+
+        Image plate = NewImage("Plate", stoneSlot, new Color(0.09f, 0.06f, 0.05f, 0.95f), plainFrame);
+        Stretch(plate.rectTransform, -8f);
+        plate.raycastTarget = false;
+
+        Image border = NewImage("Border", stoneSlot, artSlots ? Color.white : readyColor, slotSprite);
+        Stretch(border.rectTransform);
+        border.raycastTarget = false;
+
+        Button button = border.gameObject.AddComponent<Button>();
+        button.targetGraphic = border;
+        button.transition = Selectable.Transition.None;
+        button.onClick.AddListener(() => powerManager.TryUseStone());
+        border.raycastTarget = true;
+
+        if (stoneIcon != null)
+        {
+            Image icon = NewImage("Icon", stoneSlot, Color.white, stoneIcon);
+            Stretch(icon.rectTransform, artSlots ? 15f : 9f);
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+        }
+        else
+        {
+            // sem arte: losango dourado com um "P"
+            Image gem = NewImage("Gem", stoneSlot, readyColor);
+            PlaceFixed(gem.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.one * size * 0.42f);
+            gem.rectTransform.localEulerAngles = new Vector3(0f, 0f, 45f);
+            gem.raycastTarget = false;
+            Text p = NewText("P", stoneSlot, "P", 34, new Color(0.25f, 0.14f, 0.05f), TextAnchor.MiddleCenter, FontStyle.Bold, font);
+            Stretch(p.rectTransform);
+        }
+
+        Image keyBadge = NewImage("KeyBadge", stoneSlot, new Color(0.30f, 0.22f, 0.14f), plainFrame);
+        PlaceFixed(keyBadge.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0f, -8f), new Vector2(40f, 40f));
+        keyBadge.raycastTarget = false;
+        Text keyText = NewText("Key", keyBadge.transform, powerManager.StoneKey.ToString(), 23, readyColor, TextAnchor.MiddleCenter, FontStyle.Bold);
+        Stretch(keyText.rectTransform);
+        AddOutline(keyText);
+
+        stoneSlot.gameObject.SetActive(powerManager.HasStone);
+    }
+
+    // a Pedra na bolsa: o espaço aparece e pulsa, chamando atenção para a tecla
+    private void UpdateStoneSlot()
+    {
+        if (stoneSlot == null)
+            return;
+
+        bool held = powerManager.HasStone;
+        if (stoneSlot.gameObject.activeSelf != held)
+            stoneSlot.gameObject.SetActive(held);
+        if (!held)
+            return;
+
+        float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 4f);
+        stoneGlow.color = new Color(readyColor.r, readyColor.g, readyColor.b, 0.45f + 0.55f * wave);
+        stoneSlot.localScale = Vector3.one * (1f + 0.05f * wave);
     }
 
     private void BuildWindow()

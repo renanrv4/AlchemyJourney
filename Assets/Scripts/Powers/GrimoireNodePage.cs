@@ -331,13 +331,7 @@ public class GrimoireNodePage
         if (!powerManager.HasAnyBranchAtLevel(node.requiredAnyPowerLevel))
             missing.Add("um poder no nível " + node.requiredAnyPowerLevel);
 
-        string text = missing.Count > 0 ? "Requer " + string.Join(", ", missing.Distinct()) : "";
-
-        // a Pedra Filosofal ainda não faz nada (Fase 5)
-        if (node.kind == SkillNode.NodeKind.Stone)
-            text = string.IsNullOrEmpty(text) ? "Em breve." : text + "\nEm breve.";
-
-        return text;
+        return missing.Count > 0 ? "Requer " + string.Join(", ", missing.Distinct()) : "";
     }
 
     // ---------- arrumação ----------

@@ -232,7 +232,7 @@ public static class GrimoireNodeGenerator
         {
             stone.kind = SkillNode.NodeKind.Stone;
             stone.nodeName = "Pedra Filosofal";
-            stone.description = "O fim da Grande Obra.";
+            stone.description = "O fim da Grande Obra. Use com X: 3 segundos sem levar dano. A Pedra se gasta, mas pode ser comprada de novo.";
             stone.requiredPlayerLevel = 8;
             stone.requiredAnyPowerLevel = SkillNode.MaxTier; // algum galho no tier V
             stone.cost = new[] { Cost(ReagentType.Gold, 3) };

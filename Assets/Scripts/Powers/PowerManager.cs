@@ -33,8 +33,11 @@ public class PowerManager : MonoBehaviour
     [Tooltip("Tier onde começa a maestria: só UM galho por partida chega nele. 4 = só um galho passa do tier III.")]
     [SerializeField] private int masteryTier = 4;
 
-    [Header("Teste (remover no fim da Fase 4)")]
-    [SerializeField] private SkillNode[] debugNodes;
+    [Header("Pedra Filosofal")]
+    [Tooltip("Tecla que usa a Pedra Filosofal (comprada no topo da árvore).")]
+    [SerializeField] private Key stoneKey = Key.X;
+    [Tooltip("Segundos de invulnerabilidade que a Pedra dá.")]
+    [SerializeField] private float stoneDuration = 3f;
 
     private readonly List<int> unlockedPowers = new List<int>();
     private readonly HashSet<SkillNode> purchasedNodes = new HashSet<SkillNode>();
@@ -94,6 +97,10 @@ public class PowerManager : MonoBehaviour
     // então a ligação com a ponte fica no Start, quando ele já existe
     private void Start()
     {
+        // brilho acima da cabeça enquanto houver uma Pedra Filosofal na bolsa
+        if (GetComponent<StoneGlint>() == null)
+            gameObject.AddComponent<StoneGlint>();
+
         playerLevel = GetComponent<PlayerLevel>();
         if (playerLevel == null)
             return;
@@ -145,6 +152,34 @@ public class PowerManager : MonoBehaviour
             if (pressed)
                 TryUseSlot(i);
         }
+
+        if (Keyboard.current[stoneKey].wasPressedThisFrame)
+            TryUseStone();
+    }
+
+    // ---------- Pedra Filosofal ----------
+    // Comprar o nó Stone = ter uma Pedra na bolsa. Usar consome a Pedra e o nó volta a poder ser comprado.
+
+    public Key StoneKey => stoneKey;
+    public float StoneDuration => stoneDuration;
+    public bool HasStone => HeldStone != null;
+    private SkillNode HeldStone => purchasedNodes.FirstOrDefault(n => n.kind == SkillNode.NodeKind.Stone);
+
+    public bool TryUseStone()
+    {
+        SkillNode stone = HeldStone;
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        if (stone == null || health == null || health.IsDead)
+            return false;
+
+        health.GrantShield(stoneDuration);
+        PhilosopherStoneAura.Spawn(transform, stoneDuration);
+        purchasedNodes.Remove(stone);
+
+        Sound.Play("upgrade");
+        Announce("Pedra Filosofal!");
+        OnPowersChanged?.Invoke();
+        return true;
     }
 
     private static readonly Key[] AltKeys = { Key.Q, Key.E, Key.R, Key.F };
@@ -402,8 +437,8 @@ public class PowerManager : MonoBehaviour
                 Announce("Novo espaço de poder!"); // MaxPowers já conta o nó comprado
                 break;
 
-            default: // Stone: o efeito vem na Fase 5
-                Announce(node.nodeName + "!");
+            default: // Stone: fica na bolsa até usar
+                Announce(node.nodeName + "!"); // o espaço da Pedra aparece ao lado da barra
                 break;
         }
     }
@@ -412,10 +447,6 @@ public class PowerManager : MonoBehaviour
     public bool ArePrerequisitesMet(SkillNode node)
     {
         if (node == null)
-            return false;
-
-        // a Pedra Filosofal fica travada até a Fase 5 (ainda não faz nada)
-        if (node.kind == SkillNode.NodeKind.Stone)
             return false;
 
         if (node.IsBranchNode)
@@ -651,26 +682,6 @@ public class PowerManager : MonoBehaviour
 
         foreach (ReagentType type in Enum.GetValues(typeof(ReagentType)))
             inventory.AddReagent(type, 20);
-    }
-
-    [ContextMenu("TESTE: comprar os Debug Nodes em ordem")]
-    private void CheatBuyDebugNodes()
-    {
-        if (debugNodes == null || debugNodes.Length == 0)
-        {
-            Debug.LogWarning("Coloque nós na lista Debug Nodes do PowerManager.");
-            return;
-        }
-
-        foreach (SkillNode node in debugNodes)
-        {
-            if (node == null)
-                continue;
-
-            NodeStatus before = GetNodeStatus(node);
-            bool bought = TryPurchaseNode(node);
-            Debug.Log(bought ? $"Comprou '{node.nodeName}'." : $"Não comprou '{node.nodeName}': {before}");
-        }
     }
 
     [ContextMenu("TESTE: listar os nós da árvore")]
