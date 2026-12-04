@@ -20,15 +20,20 @@ public class UnstableFlaskPowerEffect : PowerEffect
     [SerializeField] private LayerMask enemyLayers; // a mesma layer Enemy de sempre
 
     [Header("Visual")]
-    [SerializeField] private SpriteRenderer flaskVisual; // filho: o frasco voando
-    [Tooltip("Filho: a nuvem. Deixe o Sprite vazio para usar a fumaça suave gerada pelo script.")]
-    [SerializeField] private SpriteRenderer cloudVisual;
+    [SerializeField] private RuntimeAnimatorController flaskAnimatorController;
+    [SerializeField] private RuntimeAnimatorController cloudAnimatorController;
     [Tooltip("Baforadas extras em volta da principal, para parecer nuvem e não um disco.")]
     [SerializeField] private int extraPuffs = 4;
     [Tooltip("Tempo para a nuvem se espalhar depois que o frasco quebra.")]
     [SerializeField] private float spreadTime = 0.4f;
     [Tooltip("Som quando o frasco quebra (nomes da tabela em Sound.cs). Vazio = sem som.")]
     [SerializeField] private string landSound = "";
+
+    private SpriteRenderer flaskVisual;
+    private Animator flaskAnimator;
+
+    private SpriteRenderer cloudVisual;
+    private Animator cloudAnimator;
 
     private struct Puff
     {
@@ -41,6 +46,32 @@ public class UnstableFlaskPowerEffect : PowerEffect
 
     private readonly List<Puff> puffs = new List<Puff>();
     private Color cloudBaseColor;
+
+    private void Awake()
+    {
+        // Frasco
+        GameObject flask = new GameObject("FlaskVisual");
+        flask.transform.SetParent(transform, false);
+
+        flaskVisual = flask.AddComponent<SpriteRenderer>();
+        flaskVisual.sortingOrder = 10;
+
+        flaskAnimator = flask.AddComponent<Animator>();
+        flaskAnimator.runtimeAnimatorController = flaskAnimatorController;
+
+        // Nuvem
+        GameObject cloud = new GameObject("CloudVisual");
+        cloud.transform.SetParent(transform, false);
+
+        cloudVisual = cloud.AddComponent<SpriteRenderer>();
+        cloudVisual.sortingOrder = 5;
+
+        cloudAnimator = cloud.AddComponent<Animator>();
+        cloudAnimator.runtimeAnimatorController = cloudAnimatorController;
+
+        cloudVisual.enabled = false;
+        cloudAnimator.enabled = false;
+    }
 
     public override void Activate(CastContext context)
     {
@@ -65,16 +96,23 @@ public class UnstableFlaskPowerEffect : PowerEffect
         float t = 0f;
         while (t < 1f)
         {
-            t = Mathf.Min(1f, t + Time.deltaTime / Mathf.Max(0.01f, flightTime));
+            t = Mathf.Min(
+                1f,
+                t + Time.deltaTime / Mathf.Max(0.01f, flightTime)
+            );
 
             Vector2 ground = Vector2.Lerp(start, end, t);
-            float height = arcHeight * 4f * t * (1f - t); // parábola: 0 no começo e no fim, máximo no meio
+            float height = arcHeight * 4f * t * (1f - t);
 
-            if (flaskVisual != null)
-            {
-                flaskVisual.transform.position = ground + Vector2.up * height;
-                flaskVisual.transform.Rotate(0f, 0f, spinSpeed * Time.deltaTime);
-            }
+            transform.position = ground;
+
+            flaskVisual.transform.localPosition = Vector3.up * height;
+
+            flaskVisual.transform.Rotate(
+                0f,
+                0f,
+                spinSpeed * Time.deltaTime
+            );
 
             yield return null;
         }
@@ -83,6 +121,7 @@ public class UnstableFlaskPowerEffect : PowerEffect
         transform.position = end;
         if (flaskVisual != null)
             flaskVisual.enabled = false;
+            flaskAnimator.enabled = false;
 
         Sound.Play(landSound);
 
@@ -127,29 +166,44 @@ public class UnstableFlaskPowerEffect : PowerEffect
     }
 
     // ---------- visual da nuvem ----------
-
     private void BuildCloud(float cloudRadius)
     {
         if (cloudVisual == null)
             return;
 
         if (cloudVisual.sprite == null)
-           cloudVisual.sprite = EffectSprites.SoftCircle();
+            cloudVisual.sprite = EffectSprites.SoftCircle();
 
         cloudBaseColor = cloudVisual.color;
+
         float spriteSize = Mathf.Max(0.01f, cloudVisual.sprite.bounds.size.x);
         float fullSize = cloudRadius * 2f / spriteSize;
 
-        // baforada principal no centro
+        // Ativa a nuvem e sua animação
         cloudVisual.enabled = true;
+
+        if (cloudAnimator != null)
+        {
+            cloudAnimator.enabled = true;
+            cloudAnimator.Play(0, 0, 0f);
+        }
+
+        // Baforada principal
         AddPuff(cloudVisual, Vector2.zero, fullSize);
 
-        // baforadas menores em volta, copiando a principal
+        // Baforadas menores em volta
         for (int i = 0; i < extraPuffs; i++)
         {
             SpriteRenderer copy = Instantiate(cloudVisual, transform);
+
+            // As cópias não precisam de Animator individual
             Vector2 offset = Random.insideUnitCircle * cloudRadius * 0.45f;
-            AddPuff(copy, offset, fullSize * Random.Range(0.5f, 0.7f));
+
+            AddPuff(
+                copy,
+                offset,
+                fullSize * Random.Range(0.5f, 0.7f)
+            );
         }
     }
 

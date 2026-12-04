@@ -147,8 +147,8 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 64
-  flaskVisual: {fileID: 4596809101836934972}
-  cloudVisual: {fileID: 2731738595694920161}
+  flaskAnimatorController: {fileID: 9100000, guid: d213f4286fc1cd94e86d7c9d4cab6a04, type: 2}
+  cloudAnimatorController: {fileID: 9100000, guid: d2bcc338d95a4ec4da71f3b20a03bf68, type: 2}
   extraPuffs: 4
   spreadTime: 0.4
   landSound: flask_break

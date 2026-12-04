@@ -1,0 +1,2145 @@
+fileFormatVersion: 2
+guid: b52ae46e893b2544a848a62ee80088dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8311080669338973020
+    second: potion-3633c216_0
+  - first:
+      213: 6091684943617488294
+    second: potion-3633c216_1
+  - first:
+      213: 6424649998422286961
+    second: potion-3633c216_2
+  - first:
+      213: -3130448953123595189
+    second: potion-3633c216_3
+  - first:
+      213: 276911733690389352
+    second: potion-3633c216_4
+  - first:
+      213: 7014767358903231326
+    second: potion-3633c216_5
+  - first:
+      213: -5093507812581654786
+    second: potion-3633c216_6
+  - first:
+      213: -5795647163741649659
+    second: potion-3633c216_7
+  - first:
+      213: -1196640826313608430
+    second: potion-3633c216_8
+  - first:
+      213: 2975533461682776054
+    second: potion-3633c216_9
+  - first:
+      213: 4758231384540625984
+    second: potion-3633c216_10
+  - first:
+      213: 8119529891524020502
+    second: potion-3633c216_11
+  - first:
+      213: 4689880756878409491
+    second: potion-3633c216_12
+  - first:
+      213: 2014063202056542870
+    second: potion-3633c216_13
+  - first:
+      213: -5659044017792716655
+    second: potion-3633c216_14
+  - first:
+      213: -2934172237303541230
+    second: potion-3633c216_15
+  - first:
+      213: -4530867154307224231
+    second: potion-3633c216_16
+  - first:
+      213: 2097011470109257236
+    second: potion-3633c216_17
+  - first:
+      213: 5111749009879952268
+    second: potion-3633c216_18
+  - first:
+      213: 53976575349121570
+    second: potion-3633c216_19
+  - first:
+      213: -3782455527045915459
+    second: potion-3633c216_20
+  - first:
+      213: -5869218213163583922
+    second: potion-3633c216_21
+  - first:
+      213: 4093366692773557491
+    second: potion-3633c216_22
+  - first:
+      213: 6777557031121105237
+    second: potion-3633c216_23
+  - first:
+      213: 7909466094535398320
+    second: potion-3633c216_24
+  - first:
+      213: -7661045030130424414
+    second: potion-3633c216_25
+  - first:
+      213: 4324136443265683717
+    second: potion-3633c216_26
+  - first:
+      213: -159590814317172971
+    second: potion-3633c216_27
+  - first:
+      213: -5564214306088922815
+    second: potion-3633c216_28
+  - first:
+      213: 3777065892405754112
+    second: potion-3633c216_29
+  - first:
+      213: -1884124348994038095
+    second: potion-3633c216_30
+  - first:
+      213: 7967413219083026055
+    second: potion-3633c216_31
+  - first:
+      213: 199914193591557205
+    second: potion-3633c216_32
+  - first:
+      213: 954404875599297687
+    second: potion-3633c216_33
+  - first:
+      213: 9089690955873856816
+    second: potion-3633c216_34
+  - first:
+      213: 8990712262576836231
+    second: potion-3633c216_35
+  - first:
+      213: -3760120306182853497
+    second: potion-3633c216_36
+  - first:
+      213: -1834787812155447157
+    second: potion-3633c216_37
+  - first:
+      213: -4254847164501590997
+    second: potion-3633c216_38
+  - first:
+      213: 4290714930156087927
+    second: potion-3633c216_39
+  - first:
+      213: -3546982643600634222
+    second: potion-3633c216_40
+  - first:
+      213: 2529067183394640385
+    second: potion-3633c216_41
+  - first:
+      213: -372007258032769032
+    second: potion-3633c216_42
+  - first:
+      213: 5246295181175558539
+    second: potion-3633c216_43
+  - first:
+      213: -2283237512792146747
+    second: potion-3633c216_44
+  - first:
+      213: -8590775081789887286
+    second: potion-3633c216_45
+  - first:
+      213: 4165135070227245104
+    second: potion-3633c216_46
+  - first:
+      213: 1041615373453346567
+    second: potion-3633c216_47
+  - first:
+      213: -4992797008222797609
+    second: potion-3633c216_48
+  - first:
+      213: 8344676119092862687
+    second: potion-3633c216_49
+  - first:
+      213: -8298013279511083436
+    second: potion-3633c216_50
+  - first:
+      213: 8516830771506006703
+    second: potion-3633c216_51
+  - first:
+      213: 6563616336355149706
+    second: potion-3633c216_52
+  - first:
+      213: -9052992254635516957
+    second: potion-3633c216_53
+  - first:
+      213: -441009957628086610
+    second: potion-3633c216_54
+  - first:
+      213: -4117295277912455493
+    second: potion-3633c216_55
+  - first:
+      213: -4223055025859890478
+    second: potion-3633c216_56
+  - first:
+      213: -688102132997197348
+    second: potion-3633c216_57
+  - first:
+      213: 4173010036135185304
+    second: potion-3633c216_58
+  - first:
+      213: -8680653041117060198
+    second: potion-3633c216_59
+  - first:
+      213: -235011992445662057
+    second: potion-3633c216_60
+  - first:
+      213: 2370939474950014497
+    second: potion-3633c216_61
+  - first:
+      213: -876758103716480532
+    second: potion-3633c216_62
+  - first:
+      213: 7934601599096802311
+    second: potion-3633c216_63
+  - first:
+      213: 218162006493084057
+    second: potion-3633c216_64
+  - first:
+      213: -310096721819332561
+    second: potion-3633c216_65
+  - first:
+      213: 1935964694658671023
+    second: potion-3633c216_66
+  - first:
+      213: 289757480283700241
+    second: potion-3633c216_67
+  - first:
+      213: -2905912787393931500
+    second: potion-3633c216_68
+  - first:
+      213: -5365082656906321271
+    second: potion-3633c216_69
+  - first:
+      213: 4834296563406249551
+    second: potion-3633c216_70
+  - first:
+      213: -5586330566634188167
+    second: potion-3633c216_71
+  - first:
+      213: 46896861243161823
+    second: potion-3633c216_72
+  - first:
+      213: 5484723616909031285
+    second: potion-3633c216_73
+  - first:
+      213: 8559892982773859805
+    second: potion-3633c216_74
+  - first:
+      213: 5270738493063258160
+    second: potion-3633c216_75
+  - first:
+      213: -2713338389441092179
+    second: potion-3633c216_76
+  - first:
+      213: 5528443173165738978
+    second: potion-3633c216_77
+  - first:
+      213: 7335368728214938853
+    second: potion-3633c216_78
+  - first:
+      213: 6666214284044659102
+    second: potion-3633c216_79
+  - first:
+      213: 3480625318149007690
+    second: potion-3633c216_80
+  - first:
+      213: -9151527709913754660
+    second: potion-3633c216_81
+  - first:
+      213: 2135806336600377267
+    second: potion-3633c216_82
+  - first:
+      213: 2685672348372140290
+    second: potion-3633c216_83
+  - first:
+      213: 270263910335255798
+    second: potion-3633c216_84
+  - first:
+      213: 1743492796727517803
+    second: potion-3633c216_85
+  - first:
+      213: 5867775751924676714
+    second: potion-3633c216_86
+  - first:
+      213: 8249150413829690686
+    second: potion-3633c216_87
+  - first:
+      213: -3980426326530774597
+    second: potion-3633c216_88
+  - first:
+      213: 881940052283806113
+    second: potion-3633c216_89
+  - first:
+      213: 7939258019949629130
+    second: potion-3633c216_90
+  - first:
+      213: -1200847823996048574
+    second: potion-3633c216_91
+  - first:
+      213: 7231894317527920475
+    second: potion-3633c216_92
+  - first:
+      213: 2868743508909197110
+    second: potion-3633c216_93
+  - first:
+      213: 7671519886520856545
+    second: potion-3633c216_94
+  - first:
+      213: -896234287049982068
+    second: potion-3633c216_95
+  - first:
+      213: 7668274921255083431
+    second: potion-3633c216_96
+  - first:
+      213: -7960088761764059656
+    second: potion-3633c216_97
+  - first:
+      213: 6673833534367909319
+    second: potion-3633c216_98
+  - first:
+      213: -16944434951798606
+    second: potion-3633c216_99
+  - first:
+      213: -2327580197094619599
+    second: potion-3633c216_100
+  - first:
+      213: 1135690983242164131
+    second: potion-3633c216_101
+  - first:
+      213: -2433879941093748801
+    second: potion-3633c216_102
+  - first:
+      213: 2413214701988240471
+    second: potion-3633c216_103
+  - first:
+      213: -6088423295834653753
+    second: potion-3633c216_104
+  - first:
+      213: 2979204063036836302
+    second: potion-3633c216_105
+  - first:
+      213: 4834402585643557934
+    second: potion-3633c216_106
+  - first:
+      213: -7519807887218088997
+    second: potion-3633c216_107
+  - first:
+      213: 5556775524218324424
+    second: potion-3633c216_108
+  - first:
+      213: -6874351454864874494
+    second: potion-3633c216_109
+  - first:
+      213: -6949419804016953059
+    second: potion-3633c216_110
+  - first:
+      213: 2868766245478185155
+    second: potion-3633c216_111
+  - first:
+      213: -8492518361234389087
+    second: potion-3633c216_112
+  - first:
+      213: -4748253367535954940
+    second: potion-3633c216_113
+  - first:
+      213: -7531106482808536208
+    second: potion-3633c216_114
+  - first:
+      213: 6279230247366097118
+    second: potion-3633c216_115
+  - first:
+      213: 953343264086417854
+    second: potion-3633c216_116
+  - first:
+      213: -8670294390652783422
+    second: potion-3633c216_117
+  - first:
+      213: -6878093959839021875
+    second: potion-3633c216_118
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: unstable_flask_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 937da457a78e6ea4385176f969a370b1
+      internalID: 929897414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f870cce267a3df48b33db35e729652c
+      internalID: 2024660881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1524b37b2fb6a834b9a13b7d9f674296
+      internalID: -692215391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_3
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0d091563b47cc049af6a6ebff65a03c
+      internalID: -1305583202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_4
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f247733eb37071d4aaac97d421f68c95
+      internalID: -1059609288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_5
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c84a42e8019f9274dbc0b3111903b05a
+      internalID: 831813052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_6
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 984fd6ff4296051409f7f66a5de07949
+      internalID: 1777515516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_7
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80a1ef87a3bfb354a996c9208da55239
+      internalID: -1149411544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_8
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc9473303595c334faebafb630e274c9
+      internalID: -599856412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_9
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 504
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03a0d41de85ac174fb114555ed266dff
+      internalID: 916549595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fc94519357ec614da67d58fe282d741
+      internalID: 1630827878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_11
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 137edc9c6567f6e4681cd8aaa03610f2
+      internalID: 523828511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_12
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a0933d66a1e030488e74810d5d3de08
+      internalID: 1313942048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_13
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c81fec4682881804da3213d527db2539
+      internalID: -1449442425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_14
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da3e9d09bfa8afc408cb1223a4ce1b1c
+      internalID: -627893432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_15
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84e6f6a6464471d429af14066c90b275
+      internalID: -1556668496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_16
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78473a761cc7cfa42a13952575f29197
+      internalID: 1228683495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_17
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83ae5b2133fa144438f716e89cd184a7
+      internalID: -987617227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_18
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce3011e2d6becda40a66799f27b6db99
+      internalID: 568826283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_19
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 432
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48310d47e67a3604fad9cda3a0b59ac4
+      internalID: -1723613421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 386095b8ed1d1274588f40f13bc2aada
+      internalID: -1671491949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_21
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a18facbb02aa7634aa38fe2ec355278a
+      internalID: -1681644324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_22
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1eb9b3179d90134c83db0ba1640764f
+      internalID: 1898249653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_23
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3133c6fc646fd9249828e4fb3ce2ccfc
+      internalID: 541622311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_24
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98a52471b7fedf3458f2fa1f91e13ee3
+      internalID: 865021454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_25
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dce6f456263d55449e0b763f0cc0883
+      internalID: -550200480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_26
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b10e85d0ef0e4a6479197dbd932614b4
+      internalID: -632158389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_27
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dccc9b3257d8c9a478fe9ef5372d68c8
+      internalID: -1193138788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_28
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2baac45f4aff3f488970b3d6a66c478
+      internalID: -1882949259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_29
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 360
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8eb1df996a00a64a992594d0bebd5a6
+      internalID: -1883893281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd86417dff13ec441a6766b504aefe10
+      internalID: 883930078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_31
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07ebc731dd5417b4d80e7fb9cfafb711
+      internalID: -1720206008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_32
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 354106fe966da55498f1b4a1b3d680db
+      internalID: 1864292152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_33
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fd51e9f4c0ac6a4fa344030076cd5fe
+      internalID: -649414614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_34
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e34afaf25168e2242b49c6be75f1d681
+      internalID: -2006353994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_35
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99f883cb9a6648b4fbea82b51d9ed7bb
+      internalID: -1901371082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_36
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f5b242174a23df4eb1c748cdd7092af
+      internalID: -1742038024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_37
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfb0f751bea0b38438ac21776b63985a
+      internalID: -1070172370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_38
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78bee913120202d4faa69e382c703f10
+      internalID: 1418983867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_39
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 288
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de7e3a0dbef95ba4292d6478222e463d
+      internalID: -715714198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05b7e7bf0e97e89448822f69d6da214a
+      internalID: 1902864457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_41
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cc8b56d16173294b8b86f78c9b3e293
+      internalID: -1721373447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_42
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 672667b472f50954e9c1f99c2b5f71bb
+      internalID: -802211475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_43
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c30b8c785dbec408124cc367835eca
+      internalID: -1011010428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_44
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a5e28aba4547aa43b48e5c140d3d713
+      internalID: 979991272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_45
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 141b616ce51a72849a389bfa85944e24
+      internalID: 198375582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_46
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a10c38fc18fc2794ca12307d048848ee
+      internalID: 574652191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_47
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26266771425873f4d88ec85e200f41bb
+      internalID: 1542565581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_48
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18cc8b557d08e2542b329873e4b33657
+      internalID: -449248658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_49
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 216
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a0da97048fb38a40826c599c7127bc5
+      internalID: -712469779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4899ef115a5ca4e44b614f1cd6c36380
+      internalID: 1805626680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_51
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeb5c0b482fef284ebcd027f9e141b1e
+      internalID: -53296091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_52
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fb48cb3b7e2813428d44301981b037f
+      internalID: -660603985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_53
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9459f735d545ac4cb32c20b7029ebe8
+      internalID: -1833087044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_54
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dd0daccf45831c4999e552401a26d25
+      internalID: -1786705891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_55
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd8592424093a3b48986fd66957608a8
+      internalID: 1318536713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_56
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ed4795008a39f341a86f9b960770e94
+      internalID: 357512372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_57
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63f66c0c57ff0404b85495fb09f8ec37
+      internalID: -562051868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_58
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a5199bff6fe55544858b9e62ed0bc83
+      internalID: 305474018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_59
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 144
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2404015deadd8374ab51a95e5f55dca5
+      internalID: 1843118515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87558be6facac544a8fda44ba8919546
+      internalID: 1143308359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_61
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b41c81a336e824147bcc4edc69c6166f
+      internalID: -1365669351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_62
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b186e6a617fb7bf42bb5bee624941336
+      internalID: -1513104810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_63
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21c967c28750b294a97139445583654e
+      internalID: -1103307931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_64
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d1eaffa90b31d54c908345d39c0022c
+      internalID: 281527948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_65
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96445768032da9d479457b1070635ef5
+      internalID: -589301959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_66
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87b2bbfd87574a746ae70d772313ebb7
+      internalID: -1359223876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_67
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97ccd15668f637e4286e90d29436d39a
+      internalID: 1328732872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_68
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b83d68614bf83ba4aafa3f981757e229
+      internalID: 1189711904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_69
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 72
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7631a103bc2bac14299fea42eef4bfb5
+      internalID: -1364688044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c38a36eac7c8144b9eedad79567dc8f
+      internalID: -1083788391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unstable_flask_71
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 56
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b299cfa5d063fcc46a601fbf65fa35fd
+      internalID: -109578054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: aa54528e9adb2bd4cb17e08fb3dbe73a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":56.0,"y":72.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      unstable_flask_0: 929897414
+      unstable_flask_1: 2024660881
+      unstable_flask_10: 1630827878
+      unstable_flask_11: 523828511
+      unstable_flask_12: 1313942048
+      unstable_flask_13: -1449442425
+      unstable_flask_14: -627893432
+      unstable_flask_15: -1556668496
+      unstable_flask_16: 1228683495
+      unstable_flask_17: -987617227
+      unstable_flask_18: 568826283
+      unstable_flask_19: -1723613421
+      unstable_flask_2: -692215391
+      unstable_flask_20: -1671491949
+      unstable_flask_21: -1681644324
+      unstable_flask_22: 1898249653
+      unstable_flask_23: 541622311
+      unstable_flask_24: 865021454
+      unstable_flask_25: -550200480
+      unstable_flask_26: -632158389
+      unstable_flask_27: -1193138788
+      unstable_flask_28: -1882949259
+      unstable_flask_29: -1883893281
+      unstable_flask_3: -1305583202
+      unstable_flask_30: 883930078
+      unstable_flask_31: -1720206008
+      unstable_flask_32: 1864292152
+      unstable_flask_33: -649414614
+      unstable_flask_34: -2006353994
+      unstable_flask_35: -1901371082
+      unstable_flask_36: -1742038024
+      unstable_flask_37: -1070172370
+      unstable_flask_38: 1418983867
+      unstable_flask_39: -715714198
+      unstable_flask_4: -1059609288
+      unstable_flask_40: 1902864457
+      unstable_flask_41: -1721373447
+      unstable_flask_42: -802211475
+      unstable_flask_43: -1011010428
+      unstable_flask_44: 979991272
+      unstable_flask_45: 198375582
+      unstable_flask_46: 574652191
+      unstable_flask_47: 1542565581
+      unstable_flask_48: -449248658
+      unstable_flask_49: -712469779
+      unstable_flask_5: 831813052
+      unstable_flask_50: 1805626680
+      unstable_flask_51: -53296091
+      unstable_flask_52: -660603985
+      unstable_flask_53: -1833087044
+      unstable_flask_54: -1786705891
+      unstable_flask_55: 1318536713
+      unstable_flask_56: 357512372
+      unstable_flask_57: -562051868
+      unstable_flask_58: 305474018
+      unstable_flask_59: 1843118515
+      unstable_flask_6: 1777515516
+      unstable_flask_60: 1143308359
+      unstable_flask_61: -1365669351
+      unstable_flask_62: -1513104810
+      unstable_flask_63: -1103307931
+      unstable_flask_64: 281527948
+      unstable_flask_65: -589301959
+      unstable_flask_66: -1359223876
+      unstable_flask_67: 1328732872
+      unstable_flask_68: 1189711904
+      unstable_flask_69: -1364688044
+      unstable_flask_7: -1149411544
+      unstable_flask_70: -1083788391
+      unstable_flask_71: -109578054
+      unstable_flask_8: -599856412
+      unstable_flask_9: 916549595
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
