@@ -9,13 +9,23 @@ public class VitalElixirPowerEffect : PowerEffect
     [SerializeField] private float tickInterval = 0.5f;
 
     [Header("Visual")]
-    [Tooltip("Filho: brilho em volta do jogador. Deixe o Sprite vazio para usar o brilho suave gerado por código.")]
-    [SerializeField] private SpriteRenderer glow;
     [Tooltip("Diâmetro do brilho, em unidades.")]
-    [SerializeField] private float glowSize = 1.8f;
+    [SerializeField] private float glowSize = 2.4f;
 
     private Color glowBaseColor;
+    private SpriteRenderer glow;
+    private Animator glowAnimator;
 
+    private void Awake()
+    {
+        glow = GetComponent<SpriteRenderer>();
+        glowAnimator = GetComponent<Animator>();
+
+        if (glow.sprite == null)
+            glow.sprite = EffectSprites.SoftCircle();
+
+        glowBaseColor = glow.color;
+    }
 
     public override void Activate(CastContext context)
     {
