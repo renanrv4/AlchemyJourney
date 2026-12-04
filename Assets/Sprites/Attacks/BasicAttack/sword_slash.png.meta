@@ -1,25 +1,61 @@
 fileFormatVersion: 2
-guid: 3c708b57de8b42f429c1b1486aedee76
+guid: 3c25a23c11a6dfe4b9996b96ded41a8a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4727448840723575544
-    second: sword-slash-32px_strip7_0
+      213: 7773031391787181946
+    second: sprite-sheet_0
   - first:
-      213: 9198649807773002880
-    second: sword-slash-32px_strip7_1
+      213: -1426790471357470633
+    second: sprite-sheet_1
   - first:
-      213: -3463709274039580245
-    second: sword-slash-32px_strip7_2
+      213: -2506210909196879853
+    second: sprite-sheet_2
   - first:
-      213: 4687040648675001865
-    second: sword-slash-32px_strip7_3
+      213: -8907015550746980148
+    second: sprite-sheet_3
   - first:
-      213: -3746133439594054137
-    second: sword-slash-32px_strip7_4
+      213: -3085487725770422062
+    second: sprite-sheet_4
   - first:
-      213: 7963922002621568080
-    second: sword-slash-32px_strip7_5
+      213: -7371053094594084745
+    second: sprite-sheet_5
+  - first:
+      213: -3062665138650254500
+    second: sprite-sheet_6
+  - first:
+      213: -1924591734268745998
+    second: sprite-sheet_7
+  - first:
+      213: 2940483688060090369
+    second: sprite-sheet_8
+  - first:
+      213: 4123475054659131201
+    second: sprite-sheet_9
+  - first:
+      213: -7328016140542092180
+    second: sprite-sheet_10
+  - first:
+      213: 573168479056981123
+    second: sprite-sheet_11
+  - first:
+      213: -2052979034590239150
+    second: sprite-sheet_12
+  - first:
+      213: -599754731956233123
+    second: sprite-sheet_13
+  - first:
+      213: 8364850724636403409
+    second: sprite-sheet_14
+  - first:
+      213: -6650122099543898603
+    second: sprite-sheet_15
+  - first:
+      213: -4952747364788223248
+    second: sprite-sheet_16
+  - first:
+      213: -4558533973277291694
+    second: sprite-sheet_17
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,13 +164,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sword-slash_0
+      name: sprite-sheet_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 22
-        width: 20
-        height: 9
+        x: 0
+        y: 64
+        width: 104
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,20 +179,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 80dc6d2935ab46eb0800000000000000
-      internalID: -4727448840723575544
+      spriteID: a776f671eda5fdb60800000000000000
+      internalID: 7773031391787181946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sword-slash_1
+      name: sprite-sheet_1
       rect:
         serializedVersion: 2
-        x: 36
-        y: 3
-        width: 20
-        height: 28
+        x: 104
+        y: 64
+        width: 104
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -165,20 +201,152 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 08c668d734b28af70800000000000000
-      internalID: 9198649807773002880
+      spriteID: 75863d130a5033ce0800000000000000
+      internalID: -1426790471357470633
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sword-slash_2
+      name: sprite-sheet_2
       rect:
         serializedVersion: 2
-        x: 69
+        x: 208
+        y: 64
+        width: 104
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3187c11e476283dd0800000000000000
+      internalID: -2506210909196879853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprite-sheet_3
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 64
+        width: 104
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc098d84c8ce36480800000000000000
+      internalID: -8907015550746980148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprite-sheet_4
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 64
+        width: 104
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d840a2d2452e25d0800000000000000
+      internalID: -3085487725770422062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprite-sheet_5
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 64
+        width: 104
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7700d249342c4b990800000000000000
+      internalID: -7371053094594084745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprite-sheet_6
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 64
+        width: 104
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5377c8784a3f75d0800000000000000
+      internalID: -3062665138650254500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprite-sheet_7
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 64
+        width: 104
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6224db30a7a45e0800000000000000
+      internalID: -1924591734268745998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sprite-sheet_8
+      rect:
+        serializedVersion: 2
+        x: 0
         y: 0
-        width: 19
-        height: 30
+        width: 104
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -187,20 +355,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ba905ab44ce6eefc0800000000000000
-      internalID: -3463709274039580245
+      spriteID: 108f6aeb552bec820800000000000000
+      internalID: 2940483688060090369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sword-slash_3
+      name: sprite-sheet_9
       rect:
         serializedVersion: 2
-        x: 100
+        x: 104
         y: 0
-        width: 20
-        height: 22
+        width: 104
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -209,20 +377,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 906071013a6bb0140800000000000000
-      internalID: 4687040648675001865
+      spriteID: 147542117b6893930800000000000000
+      internalID: 4123475054659131201
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sword-slash_4
+      name: sprite-sheet_10
       rect:
         serializedVersion: 2
-        x: 131
+        x: 208
         y: 0
-        width: 21
-        height: 11
+        width: 104
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -231,20 +399,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 70eb8cb0c7f030cc0800000000000000
-      internalID: -3746133439594054137
+      spriteID: c6cd8aa4528ad4a90800000000000000
+      internalID: -7328016140542092180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sword-slash_5
+      name: sprite-sheet_11
       rect:
         serializedVersion: 2
-        x: 159
+        x: 312
         y: 0
-        width: 19
-        height: 6
+        width: 104
+        height: 64
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -253,30 +421,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0541d21edd8858e60800000000000000
-      internalID: 7963922002621568080
+      spriteID: 38c64a6e1bd44f700800000000000000
+      internalID: 573168479056981123
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: sword_slash_6
+      name: sprite-sheet_12
       rect:
         serializedVersion: 2
-        x: 194
+        x: 416
         y: 0
-        width: 11
-        height: 6
+        width: 104
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 546cd52e23006d1469680ac69464159f
-      internalID: 1728828484
+      spriteID: 256ace7f17a5283e0800000000000000
+      internalID: -2052979034590239150
       vertices: []
       indices: 
       edges: []
@@ -285,7 +453,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: d93656852ed44bf44a8d79e3df0b01ea
+    spriteID: ad6ffd537bc5d54499e3f5879653d30c
     internalID: 0
     vertices: []
     indices: 
@@ -293,16 +461,23 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":104.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      2: -4727448840723575544
-      sword-slash_0: -4727448840723575544
-      sword-slash_1: 9198649807773002880
-      sword-slash_2: -3463709274039580245
-      sword-slash_3: 4687040648675001865
-      sword-slash_4: -3746133439594054137
-      sword-slash_5: 7963922002621568080
-      sword_slash_6: 1728828484
+      sprite-sheet_0: 7773031391787181946
+      sprite-sheet_1: -1426790471357470633
+      sprite-sheet_10: -7328016140542092180
+      sprite-sheet_11: 573168479056981123
+      sprite-sheet_12: -2052979034590239150
+      sprite-sheet_2: -2506210909196879853
+      sprite-sheet_3: -8907015550746980148
+      sprite-sheet_4: -3085487725770422062
+      sprite-sheet_5: -7371053094594084745
+      sprite-sheet_6: -3062665138650254500
+      sprite-sheet_7: -1924591734268745998
+      sprite-sheet_8: 2940483688060090369
+      sprite-sheet_9: 4123475054659131201
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

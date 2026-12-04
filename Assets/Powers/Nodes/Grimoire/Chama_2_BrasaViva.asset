@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 703745294e32fb34ba8f429828f211b2, type: 3}
+  m_Name: Chama_2_BrasaViva
+  m_EditorClassIdentifier: Assembly-CSharp::SkillNode
+  nodeName: Brasa Viva
+  icon: {fileID: 21300000, guid: ab863886234c46bda345efe4b7c81ea4, type: 3}
+  description: 'O enxofre queima mais quente: +15% de dano.'
+  lore: "O enxofre se lembra de cada fogo que j\u00e1 queimou e guarda o calor de todos eles."
+  kind: 1
+  power: {fileID: 11400000, guid: 56ecd8b406073772d8e84e63abcec6a3, type: 2}
+  tier: 2
+  requiredLevel: 1
+  requiredPowers: []
+  requiredNodes: []
+  requiredPlayerLevel: 0
+  cost:
+  - type: 0
+    amount: 6
+  modifiers:
+    damage: 0.15
+    cooldown: 0
+    radius: 0
+    duration: 0
+    extraCount: 0
+  grantsPower: {fileID: 0}

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28f37f006f3aea1f7ba7d6a92ce43286, type: 3}
+  m_Name: ElixirVital
+  m_EditorClassIdentifier: Assembly-CSharp::PowerData
+  powerName: Elixir Vital
+  icon: {fileID: -8068218826817937774, guid: 0930e09cacd155b42beb523b97910ecf, type: 3}
+  description: "Po\xE7\xE3o que fecha feridas aos poucos."
+  lore: "Sal para fixar, orvalho para dar vida. \u00c9 a primeira receita que todo aprendiz copia no Grim\u00f3rio, e a \u00faltima que esquece."
+  castRange: 6
+  effectPrefab: {fileID: 458013528064508904, guid: 4b0a604765c0bc74493b5079978106e2, type: 3}
+  castSound: pickup
+  baseDamage: 25
+  damagePerLevel: 6
+  baseCooldown: 18
+  cooldownReductionPerLevel: 0.5
+  minCooldown: 10
+  radiusGrowthPerLevel: 0
+  statLabel: Cura
+  fusionOnly: 0

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28f37f006f3aea1f7ba7d6a92ce43286, type: 3}
+  m_Name: PocaoInstavel
+  m_EditorClassIdentifier: Assembly-CSharp::PowerData
+  powerName: "Po\xE7\xE3o Inst\xE1vel"
+  icon: {fileID: -176853833989031229, guid: 189bef8b9503cb445859f0199a48100d, type: 3}
+  description: 'Um experimento que deu errado: o frasco estoura em uma nuvem venenosa.'
+  lore: "Sal e enxofre nunca deveriam dividir o mesmo frasco. Nenhum alquimista admite ter descoberto isso na pr\u00e1tica, mas todos guardam a receita."
+  castRange: 6
+  effectPrefab: {fileID: 7094338448620884349, guid: 27c5850b440591641850d8549b5e800b, type: 3}
+  castSound: 
+  baseDamage: 15
+  damagePerLevel: 4
+  baseCooldown: 7
+  cooldownReductionPerLevel: 0.3
+  minCooldown: 2
+  radiusGrowthPerLevel: 0
+  statLabel: Dano
+  fusionOnly: 0

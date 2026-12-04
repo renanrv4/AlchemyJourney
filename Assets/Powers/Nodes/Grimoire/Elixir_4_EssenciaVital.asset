@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 703745294e32fb34ba8f429828f211b2, type: 3}
+  m_Name: Elixir_4_EssenciaVital
+  m_EditorClassIdentifier: Assembly-CSharp::SkillNode
+  nodeName: "Ess\xEAncia Vital"
+  icon: {fileID: 21300000, guid: 56890d16f1184f3995363edbd5d9b493, type: 3}
+  description: "A ess\xEAncia da vida, destilada: +30% de cura."
+  lore: "Destilado sete vezes, o orvalho deixa no frasco s\u00f3 o que mant\u00e9m algo vivo."
+  kind: 1
+  power: {fileID: 11400000, guid: 3e8bf1c64fd80d94c920f3a66c936ec3, type: 2}
+  tier: 4
+  requiredLevel: 1
+  requiredPowers: []
+  requiredNodes: []
+  requiredPlayerLevel: 0
+  cost:
+  - type: 2
+    amount: 9
+  - type: 3
+    amount: 4
+  modifiers:
+    damage: 0.3
+    cooldown: 0
+    radius: 0
+    duration: 0
+    extraCount: 0
+  grantsPower: {fileID: 0}

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 703745294e32fb34ba8f429828f211b2, type: 3}
+  m_Name: Ouro_EspacoOuro
+  m_EditorClassIdentifier: Assembly-CSharp::SkillNode
+  nodeName: "Espa\xE7o de Ouro"
+  icon: {fileID: 21300000, guid: f43d075fd8e64672a33b0f0c0f251835, type: 3}
+  description: "Abre mais um espa\xE7o de poder, pago em Ouro. Escolha este ou o
+    Espa\xE7o do N\xEDvel: s\xF3 um dos dois."
+  lore: "O ouro tamb\u00e9m abre portas: mais r\u00e1pido, e bem mais caro."
+  kind: 3
+  power: {fileID: 0}
+  tier: 1
+  requiredLevel: 1
+  requiredPowers: []
+  requiredNodes: []
+  requiredPlayerLevel: 5
+  cost:
+  - type: 4
+    amount: 2
+  modifiers:
+    damage: 0
+    cooldown: 0
+    radius: 0
+    duration: 0
+    extraCount: 0
+  grantsPower: {fileID: 0}
