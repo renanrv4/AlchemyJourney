@@ -141,12 +141,14 @@ MonoBehaviour:
   flightTime: 0.45
   arcHeight: 1.2
   spinSpeed: 720
-  radius: 1.6
+  radius: 2.5
   duration: 3
   tickInterval: 0.5
   enemyLayers:
     serializedVersion: 2
     m_Bits: 64
+  slowFactor: 0.5
+  slowLinger: 0.25
   flaskAnimatorController: {fileID: 9100000, guid: d213f4286fc1cd94e86d7c9d4cab6a04, type: 2}
   cloudAnimatorController: {fileID: 9100000, guid: d2bcc338d95a4ec4da71f3b20a03bf68, type: 2}
   extraPuffs: 4
